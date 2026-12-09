@@ -602,3 +602,4 @@ body.has-cheats .hero-meta { top: calc(6.2rem + 44px); }
 .letter-lead em { font-family: inherit; }
 .sky-day .nav:not(.is-scrolled) .nav-mark { color: #fff; }
 .nav-cv { white-space: nowrap; } @media (max-width: 420px) { .nav-cv { padding: .4rem .7rem; } .nav { gap: .6rem; } }
+@media (max-width: 420px) { .nav { padding-left: 1rem; padding-right: 1rem; } .nav-mark { font-size: 1.3rem; } .nav .mode-toggle button { width: 24px; } .nav-burger { padding: .3rem; } }
