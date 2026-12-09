@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e16">
+  <meta name="robots" content="noindex">
+  <title>Lost in the mountains · Shekhar Luitel</title>
+  <link rel="icon" href="/images/logosashwatum.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Mansalva&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/night.css?v=3">
+  <style>
+    .lost { min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden;
+      background:
+        radial-gradient(1px 1px at 12% 18%, #f4f1ea, transparent), radial-gradient(1px 1px at 28% 42%, #f4f1ea, transparent),
+        radial-gradient(1.5px 1.5px at 44% 12%, #ffd9b3, transparent), radial-gradient(1px 1px at 63% 33%, #f4f1ea, transparent),
+        radial-gradient(1px 1px at 78% 15%, #f4f1ea, transparent), radial-gradient(1.5px 1.5px at 88% 40%, #f4f1ea, transparent),
+        radial-gradient(1px 1px at 35% 25%, #f4f1ea, transparent), radial-gradient(1px 1px at 55% 22%, #ffd9b3, transparent),
+        radial-gradient(1px 1px at 8% 35%, #f4f1ea, transparent), radial-gradient(1px 1px at 93% 22%, #f4f1ea, transparent),
+        linear-gradient(#05070d, #0e1424 60%, #1e1e2c); }
+    .lost svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh; }
+    .lost-code { font-family: var(--serif); font-weight: 300; font-size: clamp(7rem, 28vw, 20rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255, 217, 179, .7); position: relative; }
+    .lost-note { font-family: var(--hand); color: var(--peach); font-size: clamp(1.4rem, 3vw, 2rem); transform: rotate(-2deg); margin: 1rem 0 .4rem; position: relative; }
+    .lost-sub { color: var(--mist); max-width: 30rem; margin: 0 auto 2rem; position: relative; }
+    .lost-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .lost-links a { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: .7rem 1.2rem; transition: all .3s; }
+    .lost-links a:first-child { background: var(--peach); color: var(--night); border-color: var(--peach); }
+    .lost-links a:hover { border-color: var(--peach); color: var(--peach); }
+    .lost-links a:first-child:hover { color: var(--night); filter: brightness(1.05); }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="lost">
+    <div class="lost-code">404</div>
+    <p class="lost-note">you wandered off the trail.</p>
+    <p class="lost-sub">This path isn't on the map. Maybe it moved, maybe it never existed. Either way, the way back is easy.</p>
+    <div class="lost-links">
+      <a href="/">back to base camp</a>
+      <a href="/blog/">read the notes</a>
+      <a href="/resume/">see the CV</a>
+    </div>
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 210 L90 150 L150 175 L240 95 L300 140 L360 110 L430 160 L520 60 L580 120 L640 90 L720 150 L800 80 L880 130 L960 100 L1040 160 L1120 120 L1200 150 L1200 300 L0 300Z" fill="#1c2436"/>
+      <path d="M520 60 L545 85 L530 82 L515 92 L500 80Z M800 80 L822 102 L808 98 L792 106 L780 96Z" fill="rgba(244,241,234,.5)"/>
+      <path d="M0 250 L120 215 L260 240 L380 200 L520 235 L660 205 L800 238 L940 210 L1080 240 L1200 220 L1200 300 L0 300Z" fill="#0f1522"/>
+      <path d="M0 280 L200 262 L400 278 L600 258 L800 276 L1000 262 L1200 274 L1200 300 L0 300Z" fill="#0a0e16"/>
+    </svg>
+  </main>
+</body>
+</html>

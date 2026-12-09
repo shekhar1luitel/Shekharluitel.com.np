@@ -150,7 +150,9 @@
   };
   const visibleWatch = (el, cb) => new IntersectionObserver(([en]) => cb(en.isIntersecting)).observe(el);
 
-  /* ---------------- HERO: himalayan night sky ---------------- */
+  window.__sky = new URLSearchParams(location.search).get('sky');
+
+  /* ---------------- HERO: himalayan sky (live, Nepal time) ---------------- */
   (function hero() {
     const cv = $('#sky'); if (!cv) return;
     let ctx, W, H, stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
@@ -181,11 +183,12 @@
       }));
       // far → near: snowy Himalaya, hills, hills, city ridge
       ridges = [
-        { pts: ridge(8, 0.55, 0.9), base: 0.62, amp: 0.30, z: 0.15, top: '#4a5470', bot: '#141b2b', snow: true },
-        { pts: ridge(7, 0.5, 0.7), base: 0.72, amp: 0.16, z: 0.35, top: '#1c2436', bot: '#111725' },
-        { pts: ridge(7, 0.5, 0.6), base: 0.80, amp: 0.12, z: 0.6, top: '#121927', bot: '#0d121d' },
-        { pts: ridge(6, 0.45, 0.5), base: 0.88, amp: 0.08, z: 1, top: '#0b1019', bot: '#0a0e16' },
+        { pts: ridge(8, 0.55, 0.9), base: 0.62, amp: 0.30, z: 0.15, top: '#4a5470', bot: '#141b2b', dtop: '#b4c6d8', dbot: '#8399b0', snow: true },
+        { pts: ridge(7, 0.5, 0.7), base: 0.72, amp: 0.16, z: 0.35, top: '#1c2436', bot: '#111725', dtop: '#7f93aa', dbot: '#647a93' },
+        { pts: ridge(7, 0.5, 0.6), base: 0.80, amp: 0.12, z: 0.6, top: '#121927', bot: '#0d121d', dtop: '#5a6d82', dbot: '#495b6f' },
+        { pts: ridge(6, 0.45, 0.5), base: 0.88, amp: 0.08, z: 1, top: '#0b1019', bot: '#0a0e16', dtop: '#3a4858', dbot: '#2c3844' },
       ];
+      ridgeCols = null;
       const front = ridges[3];
       lights = Array.from({ length: Math.round(W / 9) }, () => {
         const x = Math.random();
@@ -210,65 +213,143 @@
       return best;
     };
 
+    // ---- live sky: follows the real time in Nepal ----
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
+    const NIGHT = ['#05070d', '#0e1424', '#1e1e2c', '#2a2230'];
+    // [hour, sky stops top→bottom, star alpha, daylight]
+    const KEYS = [
+      [0, NIGHT, 1, 0], [4.8, NIGHT, 1, 0],
+      [5.8, ['#141a33', '#2c3157', '#7a5470', '#e5946b'], 0.45, 0.25],
+      [7, ['#4f7fb3', '#8ab6d9', '#d6e4ec', '#f4e2c8'], 0, 0.85],
+      [9, ['#2f6fb0', '#6fa8dc', '#b9d8ee', '#e8f1f6'], 0, 1],
+      [16, ['#3a73ad', '#79acd6', '#c6dcea', '#f1ead9'], 0, 1],
+      [17.6, ['#3b5f95', '#8b8fb5', '#e8a77f', '#ffbf7a'], 0, 0.7],
+      [18.6, ['#1d2147', '#4d3e6b', '#c7685a', '#f39a5c'], 0.3, 0.35],
+      [19.6, ['#0a0f22', '#171c38', '#3a2c48', '#5a3a45'], 0.8, 0.05],
+      [21, NIGHT, 1, 0], [24, NIGHT, 1, 0],
+    ];
+    const PRESET = { night: 23, dawn: 6.2, day: 12, sunset: 18.3, dusk: 18.3 };
+    const phaseName = (h) => h < 5 ? 'night' : h < 6.8 ? 'dawn' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 19.2 ? 'sunset' : h < 21 ? 'evening' : 'night';
+    const skyAt = (h) => {
+      let i = 0; while (KEYS[i + 1][0] < h) i++;
+      const [h0, s0, a0, d0] = KEYS[i], [h1, s1, a1, d1] = KEYS[i + 1], k = (h - h0) / (h1 - h0 || 1);
+      return { h, stops: s0.map((c, j) => mix(c, s1[j], k)), starA: lerp(a0, a1, k), day: lerp(d0, d1, k) };
+    };
+    let sky = skyAt(23), skyTarget = sky;
+    const readSky = () => {
+      const ov = window.__sky;
+      const n = npTime(), h = PRESET[ov] ?? n.getHours() + n.getMinutes() / 60;
+      skyTarget = skyAt(h);
+      body.classList.toggle('sky-day', skyTarget.day > 0.5);
+      const lab = $('#sky-phase');
+      if (lab) lab.textContent = ov && PRESET[ov] ? `sky: ${ov} (preview)` : `live sky · ${phaseName(h)} in Nepal`;
+      const note = $('.hero-note');
+      if (note) {
+        const ph = phaseName(h);
+        note.textContent = ph === 'dawn' ? 'up before the deploys ☼'
+          : ph === 'morning' || ph === 'afternoon' ? 'builds backends, one chiya at a time ☀'
+          : ph === 'sunset' ? 'shipping before the sun goes down ◐'
+          : 'builds backends while the city sleeps ☾';
+      }
+      const hint = $('#hero-hint-text');
+      if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'drag across the sky to draw a constellation' : 'the stars come out after 7 PM Nepal time';
+    };
+    window.__skyRefresh = readSky;
+    readSky(); sky = skyTarget; setInterval(readSky, 60000);
+    let ridgeCols = null;
+    const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
+
     const frame = () => {
       if (!running) return;
       t += 1 / 60;
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
+      // ease toward the target sky (smooth when switching presets)
+      if (sky !== skyTarget) {
+        const k = 0.04;
+        sky = { h: skyTarget.h, starA: lerp(sky.starA, skyTarget.starA, k), day: lerp(sky.day, skyTarget.day, k),
+                stops: sky.stops.map((c, i) => { const A = c.match(/\d+/g).map(Number), B = skyTarget.stops[i].match(/\d+/g).map(Number); return `rgb(${A.map((v, j) => Math.round(v + (B[j] - v) * k + Math.sign(B[j] - v) * 0.5)).join(',')})`; }) };
+        if (Math.abs(sky.day - skyTarget.day) < 0.004 && Math.abs(sky.starA - skyTarget.starA) < 0.004) sky = skyTarget;
+        ridgeCols = null;
+      }
+      if (!ridgeCols) colorRidges();
+      const D = sky.day, SA = sky.starA;
 
       // sky
       const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#05070d'); g.addColorStop(0.55, '#0e1424'); g.addColorStop(0.85, '#1e1e2c'); g.addColorStop(1, '#2a2230');
+      sky.stops.forEach((c, i) => g.addColorStop([0, 0.55, 0.85, 1][i], c));
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      // moon
-      const mxp = W * 0.8 + smx * 8, myp = H * 0.22 + smy * 5, mr = Math.max(26, Math.min(W, H) * 0.045);
-      const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
-      glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#ffe9d2'; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(10,14,22,.14)';
-      ctx.beginPath(); ctx.arc(mxp - mr * .3, myp - mr * .2, mr * .22, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(mxp + mr * .35, myp + mr * .3, mr * .14, 0, 7); ctx.fill();
-
-      // stars
-      for (const s of stars) {
-        const [x, y] = starPos(s);
-        let a = 0.45 + 0.55 * Math.sin(t * s.sp + s.ph) * 0.5 + 0.25;
-        const hd = Math.hypot(x - hoverX, y - hoverY);
-        if (hd < 140) a = Math.min(1, a + (1 - hd / 140) * 0.8);
-        ctx.fillStyle = s.warm ? `rgba(255,217,179,${a})` : `rgba(244,241,234,${a})`;
-        ctx.beginPath(); ctx.arc(x, y, s.r * (hd < 140 ? 1 + (1 - hd / 140) * 0.8 : 1), 0, 7); ctx.fill();
+      // sun — arcs from east (left) to west (right) across the day
+      if (D > 0.02) {
+        const p = Math.max(0, Math.min(1, (sky.h - 5.8) / 13.2)), lift = Math.sin(Math.PI * p);
+        const sx = W * (0.12 + 0.76 * p) + smx * 6, sy = H * (0.62 - (W < 700 ? 0.4 : 0.48) * lift) + smy * 4, sr = Math.max(22, Math.min(W, H) * 0.04);
+        const warm = 1 - Math.min(1, lift * 1.6);
+        ctx.globalAlpha = Math.min(1, D * 1.4);
+        const sg = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 9);
+        sg.addColorStop(0, warm > 0.4 ? 'rgba(255,170,100,.55)' : 'rgba(255,245,220,.6)'); sg.addColorStop(1, 'rgba(255,230,200,0)');
+        ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = mix('#fff8e8', '#ffab66', warm); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
       }
 
-      // hover web
-      if (hoverX > -900 && !current) {
+      // moon
+      if (SA > 0.02) {
+        ctx.globalAlpha = Math.min(1, SA * 1.2);
+        const mxp = W * 0.8 + smx * 8, myp = H * 0.22 + smy * 5, mr = Math.max(26, Math.min(W, H) * 0.045);
+        const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
+        glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffe9d2'; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(10,14,22,.14)';
+        ctx.beginPath(); ctx.arc(mxp - mr * .3, myp - mr * .2, mr * .22, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(mxp + mr * .35, myp + mr * .3, mr * .14, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // stars
+      if (SA > 0.02) {
+        for (const s of stars) {
+          const [x, y] = starPos(s);
+          let a = 0.45 + 0.55 * Math.sin(t * s.sp + s.ph) * 0.5 + 0.25;
+          const hd = Math.hypot(x - hoverX, y - hoverY);
+          if (hd < 140) a = Math.min(1, a + (1 - hd / 140) * 0.8);
+          a *= SA;
+          ctx.fillStyle = s.warm ? `rgba(255,217,179,${a})` : `rgba(244,241,234,${a})`;
+          ctx.beginPath(); ctx.arc(x, y, s.r * (hd < 140 ? 1 + (1 - hd / 140) * 0.8 : 1), 0, 7); ctx.fill();
+        }
+      }
+
+      // hover web (night only)
+      if (hoverX > -900 && !current && SA > 0.3) {
         ctx.lineWidth = 0.6;
         for (const s of stars) {
           const [x, y] = starPos(s), d = Math.hypot(x - hoverX, y - hoverY);
           if (d < 120) {
-            ctx.strokeStyle = `rgba(255,217,179,${(1 - d / 120) * 0.35})`;
+            ctx.strokeStyle = `rgba(255,217,179,${(1 - d / 120) * 0.35 * SA})`;
             ctx.beginPath(); ctx.moveTo(hoverX, hoverY); ctx.lineTo(x, y); ctx.stroke();
           }
         }
       }
 
-      // user constellations
+      // user constellations (white in daylight so they read on blue)
+      const ink = D > 0.5 ? '255,255,255' : '255,217,179';
       const drawPath = (c, alpha) => {
         if (c.pts.length < 1) return;
-        ctx.strokeStyle = `rgba(255,217,179,${alpha * 0.8})`; ctx.lineWidth = 1.1;
+        ctx.strokeStyle = `rgba(${ink},${alpha * 0.8})`; ctx.lineWidth = 1.1;
         ctx.beginPath();
         c.pts.forEach((s, i) => { const [x, y] = starPos(s); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
         ctx.stroke();
         c.pts.forEach((s) => {
           const [x, y] = starPos(s);
-          ctx.fillStyle = `rgba(255,233,210,${alpha})`;
+          ctx.fillStyle = `rgba(255,240,225,${alpha})`;
           ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
-          ctx.strokeStyle = `rgba(255,217,179,${alpha * 0.4})`;
+          ctx.strokeStyle = `rgba(${ink},${alpha * 0.4})`;
           ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.stroke();
         });
         if (c.name && c.pts.length > 2) {
           const [x, y] = starPos(c.pts[c.pts.length - 1]);
-          ctx.fillStyle = `rgba(255,217,179,${alpha})`;
+          ctx.fillStyle = `rgba(${ink},${alpha})`;
           ctx.font = '20px Mansalva, cursive';
           ctx.fillText(c.name, x + 12, y - 10);
         }
@@ -277,8 +358,12 @@
       drawn.forEach((c) => drawPath(c, Math.min(1, c.life * 2)));
       if (current) drawPath(current, 1);
 
-      // shooting stars
-      if (!reduced && Math.random() < 0.004) {
+      // shooting stars (dark sky only)
+      if (window.__meteors > 0) {
+        const burst = Math.min(window.__meteors, 3); window.__meteors -= burst;
+        for (let b = 0; b < burst; b++) if (Math.random() < 0.5) shooters.push({ x: rand(0.2, 1.1) * W, y: rand(-0.05, 0.35) * H, vx: rand(-12, -6), vy: rand(3, 6), life: 1 });
+      }
+      if (!reduced && SA > 0.6 && Math.random() < 0.004) {
         shooters.push({ x: rand(0.1, 0.9) * W, y: rand(0.02, 0.3) * H, vx: rand(-9, -5), vy: rand(2.5, 4.5), life: 1 });
       }
       shooters = shooters.filter((s) => (s.life -= 0.02) > 0);
@@ -291,7 +376,7 @@
       }
 
       // mountains
-      for (const rg of ridges) {
+      ridges.forEach((rg, ri) => {
         const off = smx * rg.z * 40, n = 160;
         let minY = H;
         ctx.beginPath(); ctx.moveTo(-60, H);
@@ -301,30 +386,42 @@
         }
         ctx.lineTo(W + 60, H); ctx.closePath();
         const mg = ctx.createLinearGradient(0, minY, 0, H * rg.base + 20);
-        mg.addColorStop(0, rg.top); mg.addColorStop(1, rg.bot);
+        mg.addColorStop(0, ridgeCols[ri][0]); mg.addColorStop(1, ridgeCols[ri][1]);
         ctx.fillStyle = mg; ctx.fill();
         if (rg.snow) {
-          // moonlit snow on the highest peaks
+          // snow on the highest peaks: moonlit at night, bright by day
           ctx.save(); ctx.clip();
           const sg = ctx.createLinearGradient(0, minY, 0, minY + H * 0.09);
-          sg.addColorStop(0, 'rgba(244,241,234,.55)'); sg.addColorStop(1, 'rgba(244,241,234,0)');
+          sg.addColorStop(0, `rgba(250,250,252,${0.55 + 0.4 * D})`); sg.addColorStop(1, 'rgba(244,241,234,0)');
           ctx.fillStyle = sg; ctx.fillRect(0, minY, W, H * 0.09);
           ctx.restore();
         }
+      });
+
+      // haze: warm city glow at night, valley fog by day (keeps hero text readable)
+      const hz = ctx.createLinearGradient(0, H * 0.7, 0, H);
+      hz.addColorStop(0, 'rgba(255,155,94,0)'); hz.addColorStop(1, `rgba(255,155,94,${0.07 * (1 - D)})`);
+      ctx.fillStyle = hz; ctx.fillRect(0, H * 0.7, W, H * 0.3);
+      if (D > 0.02) {
+        ctx.save();
+        ctx.translate(W * 0.22, H * 0.78); ctx.scale(1, 0.55);
+        const R = Math.max(W, H) * 0.75;
+        const fog = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+        fog.addColorStop(0, `rgba(240,243,246,${0.9 * D})`); fog.addColorStop(0.55, `rgba(236,240,244,${0.6 * D})`); fog.addColorStop(1, 'rgba(236,240,244,0)');
+        ctx.fillStyle = fog; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+        ctx.restore();
       }
 
-      // haze above city
-      const hz = ctx.createLinearGradient(0, H * 0.7, 0, H);
-      hz.addColorStop(0, 'rgba(255,155,94,0)'); hz.addColorStop(1, 'rgba(255,155,94,.07)');
-      ctx.fillStyle = hz; ctx.fillRect(0, H * 0.7, W, H * 0.3);
-
-      // city lights on the nearest ridge
-      for (const l of lights) {
-        const off = smx * l.ridge.z * 40;
-        const x = -60 + l.x * (W + 120) + off, y = ridgeY(l.ridge, l.x) + smy * 10 + l.dy;
-        const a = 0.55 + 0.45 * Math.sin(t * 1.3 + l.ph) * (Math.sin(t * 0.37 + l.ph * 3) > 0.92 ? 0 : 1);
-        ctx.fillStyle = l.hue === 32 ? `rgba(255,196,140,${a})` : `rgba(190,220,255,${a * 0.8})`;
-        ctx.fillRect(x, y, l.r, l.r);
+      // city lights on the nearest ridge (fade out in daylight)
+      const LA = Math.max(0, 1 - D * 1.6);
+      if (LA > 0.02) {
+        for (const l of lights) {
+          const off = smx * l.ridge.z * 40;
+          const x = -60 + l.x * (W + 120) + off, y = ridgeY(l.ridge, l.x) + smy * 10 + l.dy;
+          const a = LA * (0.55 + 0.45 * Math.sin(t * 1.3 + l.ph) * (Math.sin(t * 0.37 + l.ph * 3) > 0.92 ? 0 : 1));
+          ctx.fillStyle = l.hue === 32 ? `rgba(255,196,140,${a})` : `rgba(190,220,255,${a * 0.8})`;
+          ctx.fillRect(x, y, l.r, l.r);
+        }
       }
 
       requestAnimationFrame(frame);
@@ -489,48 +586,256 @@
     visibleWatch(cv, (v) => { const was = running; running = v; if (v && !was) frame(); });
   })();
 
-  /* ---------------- terminal (press ~) ---------------- */
+  /* ---------------- terminal (press ~) ----------------
+     Answers almost anything, a little sarcastically.
+     Secret commands are deliberately NOT listed in `help`. */
   (function terminal() {
     const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
     if (!term) return;
     const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const print = (html) => { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; };
+    const print = (h) => { out.insertAdjacentHTML('beforeend', h + '\n'); out.scrollTop = out.scrollHeight; };
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const C = (s) => `<span class="c">${s}</span>`, M = (s) => `<span class="m">${s}</span>`;
+    const L = (href, txt, ext = true) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${txt}</a>`;
+    const MAIL = 'shekharluitelofficial@gmail.com';
+
+    /* ---- effects ---- */
+    const toast = (msg) => {
+      $$('.toast').forEach((x) => x.remove());
+      const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg;
+      document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200);
+    };
+    const meteors = (n = 40) => { window.__meteors = (window.__meteors || 0) + n; };
+    const rain = (chars, n = 40) => {
+      if (reduced) return;
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('span'); s.className = 'rain'; s.textContent = pick(chars);
+        s.style.left = `${Math.random() * 100}vw`; s.style.animationDuration = `${2 + Math.random() * 2.5}s`;
+        s.style.animationDelay = `${Math.random() * 1.2}s`; s.style.fontSize = `${18 + Math.random() * 22}px`;
+        document.body.appendChild(s); setTimeout(() => s.remove(), 5500);
+      }
+    };
+    const setSky = (v) => { window.__sky = v; window.__skyRefresh?.(); };
+
+    /* ---- the commands people find in `help` ---- */
     const cmds = {
-      help: () => '<span class="m">commands:</span> whoami  stack  work  writing  contact  resume  sky  time  clear  exit',
-      whoami: () => 'Shekhar Luitel — full stack developer (mid backend, jr frontend) @ Veda App, Nepal.\n3+ years · PHP · Laravel · Symfony · React · MySQL',
-      stack: () => 'backend  : PHP 8, Laravel, Symfony, CodeIgniter\nfrontend : React, Vue, JS ES6+, Tailwind\ndata     : MySQL, Redis, query tuning\ntools    : Git, Docker, Arch/Omarchy, Jira, Bitbucket',
-      work: () => '01 <a href="https://veda-app.com" target="_blank" rel="noopener">veda-app.com</a>          core SaaS + mobile APIs\n02 <a href="https://inventory.ingrails.com" target="_blank" rel="noopener">inventory.ingrails.com</a> multi-tenant ERP\n03 <a href="https://aabhyas.app/" target="_blank" rel="noopener">aabhyas.app</a>            exam prep for Nepal',
-      writing: () => { location.href = '/blog/'; return 'opening /blog/ …'; },
-      contact: () => 'email    : <a href="mailto:shekharluitelofficial@gmail.com">shekharluitelofficial@gmail.com</a>\nlinkedin : <a href="https://www.linkedin.com/in/shekhar-luitel33/" target="_blank" rel="noopener">shekhar-luitel33</a>\nphone    : +977 9846684310',
-      resume: () => { open('/resume/', '_blank'); return 'opening resume in a new tab …'; },
-      sky: () => { close(); scrollTo({ top: 0, behavior: 'smooth' }); return ''; },
-      time: () => `${$('#hero-clock').textContent} — ${statusFor(npTime().getHours())}`,
-      sudo: () => 'nice try. this incident will be reported to the DBA.',
+      help: () => `${M('things you can type:')}
+  ${C('whoami')}     who is this guy        ${C('stack')}      what he works with
+  ${C('work')}       things he shipped      ${C('writing')}    the blog
+  ${C('contact')}    how to reach him       ${C('resume')}     the boring PDF version
+  ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
+  ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
+${M('or just ask something. "are you hiring?", "laravel or symfony?", "tabs or spaces?"')}
+${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`,
+      whoami: () => `you? a visitor with good taste in websites.
+${M('me:')} Shekhar Luitel. full stack developer (mid backend, junior frontend, honest about both) @ Veda App, Nepal.
+3+ years of PHP, Laravel, Symfony, React & MySQL. Started as an intern in 2023, still here, now with more opinions.`,
+      stack: () => `backend   PHP 8 · Laravel · Symfony · CodeIgniter   ${M('# where i live')}
+frontend  React · Vue · JS ES6+ · Tailwind          ${M('# where i visit')}
+data      MySQL · Redis · EXPLAIN, a lot of EXPLAIN
+tools     Git · Docker · Arch/Omarchy · Jira · Bitbucket
+${M('not on the list: wordpress plugins at 2am. we don’t talk about that.')}`,
+      work: () => `01 ${L('https://veda-app.com', 'veda-app.com')}           core SaaS + mobile APIs for hundreds of schools
+02 ${L('https://inventory.ingrails.com', 'inventory.ingrails.com')} multi-tenant ERP (Symfony + React)
+03 ${L('https://aabhyas.app/', 'aabhyas.app')}             exam prep for Nepal
+04 ${L('https://www.youtube.com/@sashwat_um', 'Sashwat UM')}              youtube, 600+ subscribers
+${M('the code is in private orgs. no, you can’t see it. yes, it has tests. some.')}`,
+      writing: () => { setTimeout(() => { location.href = '/blog/'; }, 700); return 'opening the blog… bring chiya, some posts are long.'; },
+      blog: () => cmds.writing(),
+      contact: () => `email     ${L('mailto:' + MAIL, MAIL, false)}
+linkedin  ${L('https://www.linkedin.com/in/shekhar-luitel33/', 'shekhar-luitel33')}
+phone     +977 9846684310   ${M('(whatsapp works. calls at 3am do not.)')}`,
+      resume: () => { open('/resume/', '_blank'); return 'opened the CV in a new tab. it’s the same person, just in a tie.'; },
+      cv: () => cmds.resume(),
+      neofetch: () => `${C('        /\\         ')}  ${C('shekhar')}@${C('nepal')}
+${C('       /  \\        ')}  ----------------
+${C('      /\\   \\       ')}  ${C('OS')}       Arch Linux (Omarchy), btw
+${C('     /  __  \\      ')}  ${C('Host')}     Veda App (वेद)
+${C('    /  (  )  \\     ')}  ${C('Uptime')}   3+ years in production
+${C('   / __|  |__\\\\    ')}  ${C('Shell')}    zsh + one very lazy git alias
+${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React, MySQL
+                      ${C('Fuel')}     chiya (milk tea), 4 cups/day
+                      ${C('Location')} Biratnagar ↔ Lalitpur
+                      ${C('Bugs')}     yes`,
+      ls: () => `about.txt  stack.md  work/  blog/  resume.pdf  ${M('.secrets/')}`,
+      'ls -a': () => cmds.ls(),
+      'ls -la': () => cmds.ls(),
+      pwd: () => '/home/shekhar/probably-the-office',
+      date: () => `${npTime().toDateString()}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
+      time: () => cmds.date(),
+      history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
+      sky: (a) => {
+        const ok = ['day', 'night', 'dawn', 'sunset', 'live'];
+        if (!a) return `usage: sky day | night | dawn | sunset | live  ${M('(the sky follows real Nepal time by default)')}`;
+        if (!ok.includes(a)) return `"${esc(a)}" is not a sky. try day, night, dawn, sunset or live.`;
+        setSky(a === 'live' ? null : a); close(); scrollTo({ top: 0, behavior: 'smooth' });
+        return null;
+      },
       clear: () => { out.innerHTML = ''; return null; },
       exit: () => { close(); return null; },
+      cd: (a) => !a || a === '~' ? 'you are already home.' : a === '..' ? 'there is no "up" from here. this is the top. the summit. 8848m.' : `cd: ${esc(a)}: no such directory (but i like your optimism)`,
+      cat: (a) => !a ? 'cat what? (try: cat about.txt)'
+        : /about/.test(a) ? 'Shekhar. Builds backends in Nepal. Likes clean schemas, quiet APIs and strong chiya. Dislikes N+1 queries and Friday deploys.'
+        : /stack/.test(a) ? cmds.stack()
+        : /resume/.test(a) ? 'binary file. try `resume` instead, it opens like a normal document.'
+        : /secret/.test(a) ? 'Permission denied. nice try though.'
+        : `cat: ${esc(a)}: no such file. the cat is confused. 🐈`,
+      echo: (a, raw) => esc(raw.replace(/^echo\s*/i, '')) || '…',
+      man: (a) => a ? `no manual entry for ${esc(a)}. it’s a portfolio, not a distro.` : 'what manual page do you want? (there aren’t any. try help.)',
+      ping: () => 'PONG. 40ms. not bad for a server in Nepal.',
+      vim: () => 'you are now stuck in vim. just kidding. (type :q to leave, as is tradition)',
+      ':q': () => { close(); return null; },
+      ':wq': () => { close(); return null; },
+      emacs: () => 'that’s a whole operating system, and this is a small terminal.',
+      nano: () => 'respectable choice. no judgement here.',
+      git: (a) => a === 'blame' ? 'it was me. it’s always me.' : a === 'push' ? 'pushing to production on a… what day is it? fine. pushed.' : a === 'status' ? 'on branch main. your branch is ahead by 1 portfolio.' : 'git what? (status, blame, push. i have opinions on all three.)',
+      npm: () => 'installing 1,284 packages to print "hello"… done. 3 vulnerabilities. as usual.',
+      composer: () => 'composer install… ✓ vendor/ is now bigger than the project. normal.',
+      php: () => 'PHP is not dead. it is serving your school’s attendance right now.',
+      exit_: null,
     };
+    delete cmds.exit_;
+
+    /* ---- secret commands: deliberately not in help ---- */
+    const secrets = {
+      iddqd: () => { meteors(80); toast('✦ god mode enabled'); return `${C('GOD MODE ON.')} you are invincible.\n${M('production is not. please still write tests.')}`; },
+      idkfa: () => { toast('✦ all weapons unlocked'); return 'all weapons: PHP, Laravel, Symfony, React, MySQL, EXPLAIN, coffee… no wait, chiya.'; },
+      momo: () => { rain(['🥟'], 46); toast('🥟 momo rain'); return 'momo delivery incoming. jhol achar not included.'; },
+      chiya: async () => {
+        print('brewing chiya…');
+        for (const s of ['[■□□□□] boiling water', '[■■□□□] adding tea leaves', '[■■■□□] milk', '[■■■■□] sugar (two spoons, don’t argue)', '[■■■■■] done']) { await sleep(450); print(M(s)); }
+        rain(['☕'], 14);
+        return 'here you go ☕. now the code will compile.';
+      },
+      everest: () => { setSky('dawn'); meteors(20); toast('🏔 summit reached'); close(); scrollTo({ top: 0, behavior: 'smooth' }); return null; },
+      'sudo make me a sandwich': () => 'okay. 🥪',
+      'make me a sandwich': () => 'what? make it yourself.',
+      'rm -rf /': async () => {
+        for (const f of ['/var/www/veda', '/etc/nginx', '/home/shekhar/chiya-recipes', '/usr/bin/php', '/boot']) { await sleep(320); print(M(`removing ${f} …`)); }
+        await sleep(500);
+        return `${C('just kidding.')} backups exist. probably. please don’t try this on a real server.`;
+      },
+      'rm -rf': () => secrets['rm -rf /'](),
+      'hire shekhar': () => {
+        setTimeout(() => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Let’s work together')}`; }, 600);
+        toast('📬 excellent decision');
+        return 'opening your email client. best command you’ve typed today.';
+      },
+      sashwat: () => { meteors(30); return `${C('you found the creator’s code.')}\nSashwat UM is where I teach on YouTube → ${L('https://www.youtube.com/@sashwat_um', 'youtube.com/@sashwat_um')}\n${M('subscribing gives +10 karma. scientifically proven.')}`; },
+      xyzzy: () => 'nothing happens. (it’s an old adventure-game thing. you’re clearly a person of culture.)',
+      42: () => 'yes. but what was the question?',
+      'friday deploy': () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); return 'NO.'; },
+      konami: () => 'you know what to do. ↑ ↑ ↓ ↓ ← → ← → b a (outside the terminal)',
+    };
+
+    /* ---- natural-language-ish answers ---- */
+    const talk = [
+      [/\b(hi|hello|hey|namaste|namaskar|yo)\b/, () => pick(['namaste 🙏. type help, or just ask me something.', 'hello! you found the terminal. most people just scroll.', 'hey. coffee or chiya? (correct answer: chiya)'])],
+      [/hir(e|ing)|job|work with|freelance|available|opportunit/, () => `Full-time at Veda App right now, but open to interesting consulting, architecture chats and good conversations.\nfastest route → ${L('mailto:' + MAIL, MAIL, false)} ${M('(or type the secret command… you’ll figure it out)')}`],
+      [/salary|rate|price|cost|charge|money/, () => 'depends on the problem. a weird legacy codebase costs extra. emotional damages.'],
+      [/laravel.*symfony|symfony.*laravel/, () => 'Laravel when you want to ship by friday. Symfony when it has to survive for ten years. I use both, so I’m contractually unable to pick.'],
+      [/\blaravel\b/, () => 'Laravel: queues, events, Eloquent. it’s like PHP went to therapy and came back nicer.'],
+      [/\bsymfony\b/, () => 'Symfony: DI containers, Doctrine, and strong opinions. powers the inventory ERP.'],
+      [/\breact\b/, () => 'React: yes. I write it. the frontend team also lets me, which is nice of them.'],
+      [/\b(mysql|sql|database|query|index)\b/, () => 'MySQL is my comfort zone. first answer to "why is it slow?": EXPLAIN. second answer: an index. third answer: also an index.'],
+      [/wordpress/, () => 'we don’t say that word here. (fine, yes, I can.)'],
+      [/\b(java|python|golang|go|rust|c\+\+|node)\b/, () => 'good languages. I mostly speak PHP and JavaScript, and a bit of Nepali-flavoured SQL.'],
+      [/tabs.*spaces|spaces.*tabs/, () => 'spaces. 4 of them. PSR-12 said so, and I don’t argue with standards documents.'],
+      [/\b(ai|chatgpt|gpt|claude|copilot|llm)\b/, () => 'AI writes code fast. somebody still has to know why it’s wrong. that’s the job now.'],
+      [/\b(bug|error|broken|500)\b/, () => 'have you tried turning it off and on again? no? me neither. I read the logs.'],
+      [/deploy|production|prod\b/, () => 'deploy rules: never on friday, always with a rollback, and announce it in the channel first.'],
+      [/coffee/, () => 'coffee is fine. chiya is better. this is not up for debate.'],
+      [/\b(tea|chai)\b/, () => 'you mean chiya. type it. go on.'],
+      [/\b(age|old)\b/, () => 'old enough to have deployed on a friday once. young enough to never do it again.'],
+      [/where|location|live|from/, () => 'Biratnagar and Lalitpur, Nepal. 26.45°N, 87.27°E. the mountains in the header are (artistically) real.'],
+      [/github|source|repo|code/, () => 'most of my code lives in private company orgs. this site’s code? view-source. I won’t stop you.'],
+      [/linkedin/, () => `${L('https://www.linkedin.com/in/shekhar-luitel33/', 'linkedin.com/in/shekhar-luitel33')} — 600+ followers, mostly Atlassian community folks.`],
+      [/atlassian|jira|confluence|bitbucket|community/, () => 'regular at Atlassian Community Kathmandu & ACE Lalitpur. I also volunteer sometimes. scroll to "out in the community".'],
+      [/joke|funny|lol|haha/, () => pick(['why do backend devs hate nature? too many bugs and no logs.', 'a SQL query walks into a bar, goes up to two tables and asks: "can I JOIN you?"', 'there are 10 kinds of people: those who understand binary, and those who don’t.'])],
+      [/\b(love|marry|date)\b/, () => 'flattered. but I’m in a committed relationship with my terminal.'],
+      [/thank/, () => 'anytime. 🙏'],
+      [/weather|rain|cold|hot/, () => 'look at the sky up top. it follows real Nepal time. close enough to a forecast.'],
+      [/secret|cheat|easter|hidden/, () => 'secrets? in a portfolio? I would never. (try things. classic game cheat codes are a good start.)'],
+      [/who.*(made|built|design)|how.*(made|built)/, () => 'hand-built with vanilla JS, canvas and CSS. no framework, no template. the mountains are randomly generated every visit.'],
+    ];
+
+    const unknown = (raw) => {
+      const all = Object.keys(cmds);
+      const near = all.find((c) => lev(raw.split(' ')[0], c) <= 2);
+      if (near) return `command not found: ${esc(raw)}. did you mean ${C(near)}? ${M('(typos happen. I once wrote $tihs.)')}`;
+      return pick([
+        `command not found: ${esc(raw)}. bold of you to assume this terminal does that.`,
+        `${esc(raw)}? I asked the database. it returned 0 rows.`,
+        `"${esc(raw)}" — interesting. not supported. try ${C('help')}.`,
+        `404: command "${esc(raw)}" not found. even the server is confused.`,
+        `I don’t know "${esc(raw)}", but I respect the confidence.`,
+      ]);
+    };
+    const lev = (a, b) => {
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    };
+
+    const run = async (raw) => {
+      const low = raw.toLowerCase().trim().replace(/\s+/g, ' ');
+      const [name, ...rest] = low.split(' ');
+      const arg = rest.join(' ');
+      if (secrets[low]) return secrets[low]();
+      if (low.startsWith('sudo')) return low === 'sudo' ? 'sudo what?' : 'nice try. this incident will be reported to the DBA.';
+      if (cmds[low]) return cmds[low](arg, raw);
+      if (cmds[name]) return cmds[name](arg, raw);
+      for (const [re, fn] of talk) if (re.test(low)) return fn();
+      return unknown(raw);
+    };
+
+    /* ---- input, history, tab-complete ---- */
+    const hist = []; let hi = 0;
     const openT = () => {
       term.hidden = false;
-      if (!out.textContent) print('<span class="m">shekhar@nepal — tiny shell. type</span> <span class="c">help</span>');
+      if (!out.textContent) print(`${M('shekhar@nepal — tiny shell. type')} ${C('help')}${M(', or just ask something.')}`);
       setTimeout(() => input.focus(), 30);
     };
     const close = () => { term.hidden = true; };
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const raw = input.value.trim(); input.value = '';
-      if (!raw) return;
-      print(`<span class="c">$</span> ${esc(raw)}`);
-      const fn = cmds[raw.toLowerCase().split(/\s+/)[0]];
-      const res = fn ? fn() : `command not found: ${esc(raw)} — try <span class="c">help</span>`;
-      if (res) print(res);
+      if (!raw) return print(M('…you pressed enter on nothing. very zen.'));
+      hist.push(raw); hi = hist.length;
+      print(`${C('$')} ${esc(raw)}`);
+      input.disabled = true;
+      try { const res = await run(raw); if (res) print(res); } finally { input.disabled = false; input.focus(); }
     });
-    $('#term-open').addEventListener('click', openT);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && hi > 0) { input.value = hist[--hi]; e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; e.preventDefault(); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        const m = Object.keys(cmds).filter((c) => c.startsWith(input.value.toLowerCase()) && !c.startsWith(':'));
+        if (m.length === 1) input.value = m[0] + ' ';
+        else if (m.length > 1) print(M(m.join('  ')));
+      }
+    });
+    $('#term-open')?.addEventListener('click', openT);
     $('#term-close').addEventListener('click', close);
     term.addEventListener('click', (e) => { if (e.target === term) close(); });
+
+    /* ---- konami code, anywhere on the page ---- */
+    const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    let kp = 0;
     addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !term.hidden) return close();
       const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
-      if ((e.key === '~' || e.key === '`') && !typing) { e.preventDefault(); term.hidden ? openT() : close(); }
+      if ((e.key === '~' || e.key === '`') && !typing) { e.preventDefault(); term.hidden ? openT() : close(); return; }
+      if (typing) return;
+      kp = e.key.toLowerCase() === KON[kp] ? kp + 1 : (e.key.toLowerCase() === KON[0] ? 1 : 0);
+      if (kp === KON.length) {
+        kp = 0; setSky('night'); meteors(120); rain(['✦', '★', '✧'], 50);
+        toast('↑↑↓↓←→←→BA — <b>cheat activated:</b> meteor shower');
+      }
     });
   })();
 })();
