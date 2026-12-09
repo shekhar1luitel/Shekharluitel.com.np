@@ -1,0 +1,66 @@
+/* Site-wide day/night mode. Runs in <head> before paint.
+   Default: follows real Nepal time ("live"). Override: ?sky=… or localStorage "sky-mode".
+   Also injects the ☀ / ☾ / ⟳ switch into the nav on every page. */
+(function () {
+  var root = document.documentElement;
+  function current() {
+    var o = null;
+    try { o = localStorage.getItem('sky-mode'); } catch (e) {}
+    var q = new URLSearchParams(location.search).get('sky');
+    if (q) o = q === 'live' ? null : q;
+    return o;
+  }
+  function apply() {
+    var o = current();
+    var P = { night: 23, dawn: 6.2, day: 12, sunset: 18.3 };
+    var n = new Date(Date.now() + (345 + new Date().getTimezoneOffset()) * 60000);
+    var h = o && P[o] != null ? P[o] : n.getHours() + n.getMinutes() / 60;
+    // daylight curve — same keyframes as the hero sky in night.js
+    var K = [[0, 0], [4.8, 0], [5.8, .25], [7, .85], [9, 1], [16, 1], [17.6, .7], [18.6, .35], [19.6, .05], [21, 0], [24, 0]];
+    var i = 0; while (K[i + 1][0] < h) i++;
+    var k = (h - K[i][0]) / (K[i + 1][0] - K[i][0] || 1), d = K[i][1] + (K[i + 1][1] - K[i][1]) * k;
+    root.classList.toggle('day', d > 0.5);
+    root.setAttribute('data-mode', o || 'live');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = d > 0.5 ? '#efe9dd' : '#0a0e16';
+  }
+  window.__modeApply = apply;
+  apply();
+
+  // fallback switch for pages without night.js (articles, CV)
+  function basicSwitch(v, ev) {
+    var val = !v || v === 'live' ? null : v;
+    try { val ? localStorage.setItem('sky-mode', val) : localStorage.removeItem('sky-mode'); } catch (e) {}
+    if (new URLSearchParams(location.search).has('sky')) { var u = new URL(location.href); u.searchParams.delete('sky'); history.replaceState(null, '', u); }
+    root.style.setProperty('--vx', ev && ev.clientX != null ? ev.clientX + 'px' : '50%');
+    root.style.setProperty('--vy', ev && ev.clientY != null ? ev.clientY + 'px' : '0px');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
+  }
+
+  var css = '.mode-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--line,rgba(128,128,128,.3));background:rgba(128,128,128,.08)}.nav .mode-toggle{margin-left:1.4rem}'
+    + '.mode-toggle button{width:30px;height:26px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.65;transition:background .3s,opacity .3s,color .3s}'
+    + '.mode-toggle button:hover{opacity:1}'
+    + 'html:not(.day) .mode-toggle [data-m="night"]{background:#ffd9b3;color:#0a0e16;opacity:1}'
+    + 'html.day .mode-toggle [data-m="day"]{background:#b45a1e;color:#fbf8f2;opacity:1}'
+    + '.nav .mode-toggle + .nav-cv{margin-left:.6rem}'
+    + '.mode-toggle--float{position:fixed;top:14px;right:14px;z-index:70;background:rgba(10,14,22,.8);color:#f4f1ea;backdrop-filter:blur(8px)}'
+    + '@media (max-width:900px){.nav .mode-toggle{margin-left:auto}.nav .mode-toggle + .nav-cv{margin-left:.4rem}.mode-toggle button{width:26px}}'
+    + '@media print{.mode-toggle{display:none}}';
+
+  function mount() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var t = document.createElement('div');
+    t.className = 'mode-toggle'; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Day or night mode');
+    t.innerHTML = '<button type="button" data-m="day" title="Morning mode" aria-label="Morning mode">☀</button>'
+      + '<button type="button" data-m="night" title="Night mode" aria-label="Night mode">☾</button>';
+    var nav = document.querySelector('.nav'), cv = nav && nav.querySelector('.nav-cv');
+    if (nav && cv) nav.insertBefore(t, cv);
+    else { t.classList.add('mode-toggle--float'); document.body.appendChild(t); }
+    t.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      (window.__switchMode || basicSwitch)(b.getAttribute('data-m'), e);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();

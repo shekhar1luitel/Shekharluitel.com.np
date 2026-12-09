@@ -521,3 +521,84 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .hub-head { margin-bottom: 2.4rem; }
   .hub-search input { font-size: 1.15rem; }
 }
+
+/* ==========================================================
+   DAY MODE — whole site goes light when the sky is day
+   ========================================================== */
+html.day {
+  --night: #efe9dd; --night-2: #e9e2d4; --night-3: #ddd4c4;
+  --mist: #5b6169; --paper-2: #3a3f45; --line: rgba(29, 33, 36, .14);
+  --peach: #b45a1e; --ember: #d9772f;
+}
+html.day body { color: #1d2124; }
+html.day .grain { opacity: .035; }
+html.day .cursor-ring { border-color: rgba(180, 90, 30, .5); }
+html.day .cursor-ring.is-hover { background: rgba(180, 90, 30, .08); }
+html.day .nav.is-scrolled { background: rgba(239, 233, 221, .85); }
+html.day .nav-links a:hover, html.day .nav-links a.is-active, html.day .nav-cv { color: #1d2124; }
+html.day .nav-burger span { background: #1d2124; }
+html.day .sky-day .nav:not(.is-scrolled) .nav-burger span, html.day.sky-day .nav:not(.is-scrolled) .nav-burger span { background: #fff; }
+html.day .marquee span { -webkit-text-stroke-color: rgba(29, 33, 36, .4); }
+html.day .marquee span:hover { color: var(--peach); -webkit-text-stroke-color: var(--peach); }
+html.day .letter { background-color: #fbf8f2; box-shadow: 0 40px 90px -35px rgba(70, 45, 20, .35), 0 0 0 1px rgba(0, 0, 0, .04); }
+html.day .letter-wrap { background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(217, 119, 47, .1), transparent 70%); }
+html.day .sky-stage { background: radial-gradient(ellipse at 50% 120%, rgba(255, 155, 94, .16), transparent 60%), #0b1019; border-color: rgba(29, 33, 36, .2); box-shadow: 0 30px 70px -30px rgba(40, 30, 20, .45); }
+html.day .star-card { color: #f4f1ea; }
+html.day .star-card-desc { color: #a9b0bf; }
+html.day .star-card-group { color: #ffd9b3; }
+html.day .log-year { -webkit-text-stroke-color: rgba(29, 33, 36, .35); }
+html.day .log-entry--edu .log-year { -webkit-text-stroke-color: rgba(29, 33, 36, .2); }
+html.day .work-row::before, html.day .hub-row > a::before { background: linear-gradient(90deg, rgba(180, 90, 30, .07), transparent); }
+html.day .work-preview { box-shadow: 0 30px 70px -25px rgba(40, 30, 20, .5); }
+html.day .pin--photo, html.day .pin--ticket { box-shadow: 0 25px 50px -22px rgba(60, 40, 20, .45); }
+html.day .note { box-shadow: 0 22px 45px -22px rgba(60, 40, 20, .4); }
+html.day .note:nth-child(3n+1) { background: #fbf8f2; }
+html.day .note:hover { box-shadow: 0 30px 60px -22px rgba(60, 40, 20, .5); }
+html.day .hub-search { border-bottom-color: rgba(29, 33, 36, .3); }
+html.day .hub-search input, html.day .chip:hover, html.day .hub-title { color: #1d2124; }
+html.day .chip.is-on { color: #fbf8f2; }
+html.day .hub-thumb { filter: grayscale(.3); }
+html.day .hub-thumb--empty { background: #fbf8f2; box-shadow: 0 10px 25px -12px rgba(60, 40, 20, .4); }
+html.day .contact { background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(217, 119, 47, .16), transparent 70%); }
+html.day .toast { background: #1d2124; color: #f4f1ea; }
+html.day .loader-word { color: #b45a1e; }
+@media (max-width: 900px) {
+  html.day .nav-links { background: #efe9dd; }
+  html.day .nav-links a { color: #1d2124; }
+}
+
+/* smooth mode switch */
+html.mode-anim, html.mode-anim body, html.mode-anim body * { transition: background-color .9s ease, color .9s ease, border-color .9s ease, box-shadow .9s ease, -webkit-text-stroke-color .9s ease !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: mode-reveal 1s cubic-bezier(.22, 1, .36, 1); }
+@keyframes mode-reveal { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 0)); } to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 0)); } }
+
+/* ---------- cheat bar (unlocked by typing 123) ---------- */
+.cheatbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 44px; display: flex; align-items: center; gap: .9rem;
+  padding: 0 clamp(.8rem, 3vw, 2rem); background: #070a10; color: #f4f1ea; border-bottom: 1px solid rgba(255, 217, 179, .25);
+  font-family: var(--mono); font-size: .7rem; overflow-x: auto; scrollbar-width: none; animation: drop .5s var(--ease);
+}
+.cheatbar::-webkit-scrollbar { display: none; }
+@keyframes drop { from { transform: translateY(-100%); } }
+.cb-title { color: #ffd9b3; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.cb-group { display: flex; gap: .35rem; padding-left: .9rem; border-left: 1px solid rgba(244, 241, 234, .15); }
+.cheatbar button { white-space: nowrap; background: rgba(244, 241, 234, .06); border: 1px solid rgba(244, 241, 234, .14); color: #e9e3d6; font: inherit; border-radius: 99px; padding: .32rem .7rem; transition: all .25s; }
+.cheatbar button:hover { border-color: #ffd9b3; color: #ffd9b3; }
+.cheatbar button.is-on { background: #ffd9b3; color: #0a0e16; border-color: #ffd9b3; }
+.cheatbar .cb-x { margin-left: auto; background: none; border-color: transparent; }
+body.has-cheats .nav { top: 44px; }
+body.has-cheats .hero-meta { top: calc(6.2rem + 44px); }
+@media (max-width: 900px) { body.has-cheats .hero-meta { top: calc(5rem + 44px); } }
+
+/* letter in handwriting (Kalam also covers Devanagari: वेद) */
+.letter-body { font-family: "Kalam", var(--hand); font-weight: 400; font-size: 1.16rem; line-height: 34px; color: #2c3136; }
+.letter-body p { margin-bottom: 1.06rem; }
+.letter-lead { font-family: "Kalam", var(--hand); font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.55; color: #1d2124; }
+.letter-lead em { font-style: normal; color: #b45a1e; text-decoration: underline wavy rgba(180, 90, 30, .45); text-underline-offset: 4px; }
+.letter-body strong { font-weight: 700; color: #1d2124; }
+.letter-body code { font-family: var(--mono); font-size: .78em; }
+@media (max-width: 700px) { .letter-body { font-size: 1.08rem; line-height: 30px; } .letter-lead { font-size: 1.3rem; } }
+.letter-lead em { font-family: inherit; }
+.sky-day .nav:not(.is-scrolled) .nav-mark { color: #fff; }
+.nav-cv { white-space: nowrap; } @media (max-width: 420px) { .nav-cv { padding: .4rem .7rem; } .nav { gap: .6rem; } }

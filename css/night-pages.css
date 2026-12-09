@@ -179,3 +179,29 @@ a { color: var(--peach); }
   .nav-mark { font-size: 1.35rem; }
   .foot { flex-direction: column; }
 }
+
+/* ---------- DAY MODE (follows Nepal time / chosen mode) ---------- */
+html.day, html.day[data-theme="dark"], html.day[data-theme="light"] {
+  --night: #efe9dd; --mist: #5b6169; --line: rgba(29, 33, 36, .13); --peach: #b45a1e; --ember: #d9772f;
+  --bg-body: #efe9dd; --bg-surface: #f6f1e7; --bg-surface-elevated: #fbf8f2; --bg-card: rgba(251, 248, 242, .9);
+  --border-subtle: rgba(29, 33, 36, .12); --border-active: rgba(180, 90, 30, .4);
+  --text-primary: #1d2124; --text-secondary: #3a3f45; --text-muted: #5b6169;
+  --accent-cyan: #b45a1e; --accent-indigo: #d9772f; --accent-amber: #b45a1e; --glow-cyan: rgba(180, 90, 30, .1);
+  color-scheme: light;
+}
+html.day body { background: radial-gradient(ellipse 80% 40% at 80% -10%, rgba(217, 119, 47, .1), transparent 70%), #efe9dd; color: #1d2124; }
+html.day .grain { opacity: .035; }
+html.day .nav { background: rgba(239, 233, 221, .85); }
+html.day .nav-mark, html.day .nav-links a:hover, html.day .nav-links a.is-active, html.day .nav-cv, html.day .nav .mobile-menu-btn { color: #1d2124; }
+html.day .devto-card, html.day .blog-card, html.day .faq-card, html.day .timeline-card, html.day .devto-featured-card { background: rgba(251, 248, 242, .9) !important; box-shadow: 0 20px 45px -28px rgba(60, 40, 20, .4) !important; }
+html.day .devto-card-title a, html.day .devto-featured-title a, html.day .blog-card-title a { color: #1d2124 !important; }
+html.day .article-body h2, html.day .article-body h3, html.day .article-body blockquote { color: #1d2124 !important; }
+html.day .article-body :not(pre) > code { background: rgba(180, 90, 30, .1); }
+html.day .ai-quick-summary { background: #fbf8f2 !important; }
+html.day .btn-outline { color: #1d2124 !important; }
+html.day .btn-primary { color: #fbf8f2 !important; }
+html.day .category-pill.active { color: #fbf8f2 !important; }
+html.day .blog-search-box input { color: #1d2124 !important; }
+html.day .photo-grid img, html.day .article-body img { box-shadow: 0 20px 40px -20px rgba(60, 40, 20, .45); }
+@media (max-width: 900px) { html.day .nav-links { background: #efe9dd; } html.day .nav-links a { color: #1d2124; } }
+.nav-cv { white-space: nowrap; } @media (max-width: 420px) { .nav-cv { padding: .4rem .7rem; } .nav { gap: .6rem; } }

@@ -150,7 +150,34 @@
   };
   const visibleWatch = (el, cb) => new IntersectionObserver(([en]) => cb(en.isIntersecting)).observe(el);
 
-  window.__sky = new URLSearchParams(location.search).get('sky');
+  window.__sky = (() => {
+    const q = new URLSearchParams(location.search).get('sky');
+    if (q) return q === 'live' ? null : q;
+    try { return localStorage.getItem('sky-mode'); } catch (e) { return null; }
+  })();
+
+  // switch the whole site's mode with a circular reveal from the click point
+  const switchMode = (v, ev) => {
+    const val = !v || v === 'live' ? null : v;
+    try { val ? localStorage.setItem('sky-mode', val) : localStorage.removeItem('sky-mode'); } catch (e) {}
+    window.__sky = val;
+    if (new URLSearchParams(location.search).has('sky')) {
+      const u = new URL(location.href); u.searchParams.delete('sky'); history.replaceState(null, '', u);
+    }
+    const root = document.documentElement;
+    root.style.setProperty('--vx', ev && ev.clientX != null ? `${ev.clientX}px` : '50%');
+    root.style.setProperty('--vy', ev && ev.clientY != null ? `${ev.clientY}px` : '0px');
+    const go = () => {
+      window.__modeApply?.();
+      window.__skyRefresh?.(true);
+      window.__skyDraw?.();
+      setTimeout(() => window.__modeFx?.(), 350);
+      $$('.cheatbar [data-mode]').forEach((b) => b.classList.toggle('is-on', b.dataset.mode === (val || 'live')));
+    };
+    if (document.startViewTransition && !reduced) document.startViewTransition(go);
+    else { root.classList.add('mode-anim'); go(); setTimeout(() => root.classList.remove('mode-anim'), 1000); }
+  };
+  window.__switchMode = switchMode;
 
   /* ---------------- HERO: himalayan sky (live, Nepal time) ---------------- */
   (function hero() {
@@ -188,7 +215,7 @@
         { pts: ridge(7, 0.5, 0.6), base: 0.80, amp: 0.12, z: 0.6, top: '#121927', bot: '#0d121d', dtop: '#5a6d82', dbot: '#495b6f' },
         { pts: ridge(6, 0.45, 0.5), base: 0.88, amp: 0.08, z: 1, top: '#0b1019', bot: '#0a0e16', dtop: '#3a4858', dbot: '#2c3844' },
       ];
-      ridgeCols = null;
+      ridgeCols = null; makeClouds();
       const front = ridges[3];
       lights = Array.from({ length: Math.round(W / 9) }, () => {
         const x = Math.random();
@@ -238,13 +265,45 @@
     };
     let sky = skyAt(23), skyTarget = sky;
     let orb = null, orbTaps = [];
-    const readSky = () => {
+    // soft clouds: pre-rendered puffs, three tints (day / sunset / night), drifting slowly
+    let clouds = [], birds = [];
+    const flock = (n = 7) => {
+      const y0 = rand(0.12, 0.3) * H, x0 = -40, sp = rand(55, 80);
+      for (let i = 0; i < n; i++) birds.push({ x: x0 - i * rand(14, 26), y: y0 + Math.abs(i - n / 2) * rand(6, 10) + rand(-4, 4), vx: sp * rand(0.9, 1.1), vy: rand(-4, 4), ph: rand(0, 6.28), s: rand(5, 8) });
+    };
+    let nextFlock = performance.now() + 4000;
+    const CP = 0.6; // padding (× cloud height) so soft edges never get clipped
+    const puffSprite = (w, h, puffs, rgb) => {
+      const pad = Math.ceil(h * CP), c = document.createElement('canvas'); c.width = w + pad * 2; c.height = h + pad * 2;
+      const x = c.getContext('2d'); x.translate(pad, pad);
+      for (const p of puffs) {
+        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(${rgb},${p.a})`); g.addColorStop(0.55, `rgba(${rgb},${p.a * 0.55})`); g.addColorStop(1, `rgba(${rgb},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+      }
+      return c;
+    };
+    const makeClouds = () => {
+      const n = W < 700 ? 4 : 7;
+      clouds = Array.from({ length: n }, (_, i) => {
+        const z = rand(0.35, 1), w = Math.round(rand(260, 520) * z * (W < 700 ? 0.8 : 1)), h = Math.round(w * rand(0.32, 0.42));
+        const puffs = Array.from({ length: Math.round(rand(9, 15)) }, () => {
+          const px = rand(0.18, 0.82) * w, bulge = 1 - Math.abs(px / w - 0.5) * 1.6;
+          return { x: px, y: h * rand(0.5, 0.72) - bulge * h * rand(0.05, 0.25), r: h * rand(0.22, 0.42) * (0.6 + bulge * 0.6), a: rand(0.35, 0.6) };
+        });
+        return {
+          x: rand(-0.2, 1.1) * W, y: rand(0.06, 0.4) * H, z, w, h, sp: rand(5, 14) * z,
+          day: puffSprite(w, h, puffs, '255,255,255'), warm: puffSprite(w, h, puffs, '255,196,160'), dark: puffSprite(w, h, puffs, '58,68,98'),
+        };
+      }).sort((a, b) => a.z - b.z);
+    };
+    const readSky = (snap) => {
       const ov = window.__sky;
       const n = npTime(), h = PRESET[ov] ?? n.getHours() + n.getMinutes() / 60;
       skyTarget = skyAt(h);
       body.classList.toggle('sky-day', skyTarget.day > 0.5);
       const lab = $('#sky-phase');
-      if (lab) lab.textContent = ov && PRESET[ov] ? `sky: ${ov} (preview)` : `live sky · ${phaseName(h)} in Nepal`;
+      if (lab) lab.textContent = ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`;
       const note = $('.hero-note');
       if (note) {
         const ph = phaseName(h);
@@ -255,14 +314,15 @@
       }
       const hint = $('#hero-hint-text');
       if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'drag across the sky to draw a constellation' : 'the stars come out after 7 PM Nepal time';
+      if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
-    readSky(); sky = skyTarget; setInterval(readSky, 60000);
+    readSky(); sky = skyTarget; setInterval(() => { readSky(); window.__modeApply?.(); }, 60000);
     let ridgeCols = null;
     const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
 
-    const frame = () => {
-      if (!running) return;
+    const frame = (once) => {
+      if (!running && once !== true) return;
       t += 1 / 60;
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
       // ease toward the target sky (smooth when switching presets)
@@ -378,6 +438,33 @@
         ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); ctx.stroke();
       }
 
+      // clouds drift west → east; tint follows the light
+      const warmK = sky.h > 15 || sky.h < 9 ? Math.max(0, 1 - Math.abs(D - 0.5) * 2.4) : 0;
+      for (const c of clouds) {
+        if (!reduced) c.x += c.sp / 60;
+        if (c.x > W + 40) { c.x = -c.w - 40; c.y = rand(0.06, 0.4) * H; }
+        const pad = Math.ceil(c.h * CP), cx = c.x + smx * c.z * 18 - pad, cy = c.y + smy * c.z * 8 - pad;
+        if (D > 0.02) { ctx.globalAlpha = Math.min(1, D * 1.1) * (0.55 + 0.4 * c.z); ctx.drawImage(c.day, cx, cy); }
+        if (warmK > 0.02) { ctx.globalAlpha = warmK * 0.85; ctx.drawImage(c.warm, cx, cy); }
+        if (D < 0.6) { ctx.globalAlpha = (1 - D) * 0.5 * c.z; ctx.drawImage(c.dark, cx, cy); }
+      }
+      ctx.globalAlpha = 1;
+
+      // birds: little flapping V's, only when there's light
+      if (D > 0.15 && !reduced && performance.now() > nextFlock) { flock(Math.round(rand(4, 9))); nextFlock = performance.now() + rand(14000, 26000); }
+      if (birds.length) {
+        ctx.strokeStyle = `rgba(30,36,46,${0.35 + 0.35 * Math.min(1, D * 1.5)})`; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        birds = birds.filter((b) => b.x < W + 60);
+        for (const b of birds) {
+          b.x += b.vx / 60; b.y += Math.sin(t * 0.8 + b.ph) * 0.15 + b.vy / 600; b.ph += 0.22;
+          const f = Math.sin(b.ph) * b.s * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(b.x - b.s, b.y - f); ctx.quadraticCurveTo(b.x - b.s * 0.4, b.y - f * 0.2, b.x, b.y);
+          ctx.quadraticCurveTo(b.x + b.s * 0.4, b.y - f * 0.2, b.x + b.s, b.y - f);
+          ctx.stroke();
+        }
+      }
+
       // mountains
       ridges.forEach((rg, ri) => {
         const off = smx * rg.z * 40, n = 160;
@@ -410,7 +497,7 @@
         ctx.translate(W * 0.22, H * 0.78); ctx.scale(1, 0.55);
         const R = Math.max(W, H) * 0.75;
         const fog = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-        fog.addColorStop(0, `rgba(240,243,246,${0.9 * D})`); fog.addColorStop(0.55, `rgba(236,240,244,${0.6 * D})`); fog.addColorStop(1, 'rgba(236,240,244,0)');
+        fog.addColorStop(0, `rgba(240,243,246,${0.82 * D})`); fog.addColorStop(0.5, `rgba(236,240,244,${0.5 * D})`); fog.addColorStop(1, 'rgba(236,240,244,0)');
         ctx.fillStyle = fog; ctx.fillRect(-R, -R, 2 * R, 2 * R);
         ctx.restore();
       }
@@ -427,7 +514,15 @@
         }
       }
 
-      requestAnimationFrame(frame);
+      if (once !== true) requestAnimationFrame(frame);
+    };
+    window.__skyDraw = () => frame(true);
+    // each mode shows off its own animation when you switch to it
+    window.__modeFx = () => {
+      const ph = phaseName(skyTarget.h);
+      if (ph === 'night' || ph === 'evening') { window.__meteors = (window.__meteors || 0) + 14; }
+      else { flock(9); setTimeout(() => flock(6), 1400); }
+      if (ph === 'sunset' || ph === 'dawn') { window.__meteors = (window.__meteors || 0) + 3; }
     };
 
     const names = ['the night coder', 'mysql major', 'laravel minor', 'the deploy', 'friday migration', 'little chiya', 'the 500 error', 'orion-ish'];
@@ -600,8 +695,9 @@
      Answers almost anything, a little sarcastically.
      Secret commands are deliberately NOT listed in `help`. */
   (function terminal() {
+    if (!$('#term')) document.body.insertAdjacentHTML('beforeend', `<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden><div class="term-box"><div class="term-bar"><span></span><span></span><span></span><b>shekhar@nepal: ~</b><button type="button" id="term-close" aria-label="Close terminal">esc</button></div><div class="term-out" id="term-out"></div><form class="term-in" id="term-form"><label for="term-input">$</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type help"></form></div></div>`);
+    if (!$('#term-fab')) document.body.insertAdjacentHTML('beforeend', '<button type="button" class="term-fab" id="term-fab" aria-label="Open terminal">&gt;_</button>');
     const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
-    if (!term) return;
     const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const print = (h) => { out.insertAdjacentHTML('beforeend', h + '\n'); out.scrollTop = out.scrollHeight; };
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -626,7 +722,7 @@
         document.body.appendChild(s); setTimeout(() => s.remove(), 5500);
       }
     };
-    const setSky = (v) => { window.__sky = v; window.__skyRefresh?.(); };
+    const setSky = (v) => switchMode(v || 'live');
 
     /* ---- the commands people find in `help` ---- */
     const cmds = {
@@ -733,10 +829,10 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return 'opening your email client. best command you’ve typed today.';
       },
       sashwat: () => { meteors(30); return `${C('you found the creator’s code.')}\nSashwat UM is where I teach on YouTube → ${L('https://www.youtube.com/@sashwat_um', 'youtube.com/@sashwat_um')}\n${M('subscribing gives +10 karma. scientifically proven.')}`; },
-      123: () => `${C('✦ cheat sheet unlocked')} ${M('— you clearly know the owner.')}
+      123: () => { try { localStorage.setItem('cheats', '1'); } catch (e) {} showBar(); toast('✦ cheat bar unlocked — look up ↑'); return `${C('✦ cheat sheet unlocked')} ${M('— you clearly know the owner.')}
 ${M('─────────────────────────────────────────────────────────────')}
   ${C('↑↑↓↓←→←→BA')}         ${M('(press on the page, not here)')} meteor shower
-  ${C('tap the moon ×5')}    same thing, for phones 📱
+  ${C('tap the moon ×5')}    same thing, for phones 📱 (or the ☄ button up top)
   ${C('iddqd')}              god mode + meteors
   ${C('momo')}               it rains momos 🥟
   ${C('chiya')}              brews tea, step by step ☕
@@ -747,7 +843,8 @@ ${M('─────────────────────────
   ${C('friday deploy')}      try it. you\u2019ll see.
   ${C('sudo make me a sandwich')} · ${C('xyzzy')} · ${C('42')}
 ${M('─────────────────────────────────────────────────────────────')}
-${M('also: sky day | night | dawn | sunset | live')}`,
+${M('also: sky day | night | dawn | sunset | live')}
+${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; },
       xyzzy: () => 'nothing happens. (it’s an old adventure-game thing. you’re clearly a person of culture.)',
       42: () => 'yes. but what was the question?',
       'friday deploy': () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); return 'NO.'; },
@@ -854,6 +951,39 @@ ${M('also: sky day | night | dawn | sunset | live')}`,
       toast('✦ <b>cheat activated:</b> meteor shower');
     };
     window.__cheat = cheat; window.__toast = toast;
+
+    const FX = {
+      meteors: ['☄ meteor shower', () => cheat()],
+      god: ['⚡ god mode', () => { meteors(80); toast('✦ god mode enabled'); }],
+      momo: ['🥟 momo', () => { rain(['🥟'], 46); toast('🥟 momo rain'); }],
+      chiya: ['☕ chiya', () => { rain(['☕'], 18); toast('☕ chiya is ready'); }],
+      everest: ['🏔 everest', (e) => { switchMode('dawn', e); meteors(20); toast('🏔 summit reached'); scrollTo({ top: 0, behavior: 'smooth' }); }],
+      friday: ['🫨 friday deploy', () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); toast('friday deploy? <b>NO.</b>'); }],
+      term: ['&gt;_ terminal', () => openT()],
+    };
+    const MODES = [['live', '⟳ live'], ['day', '☀ day'], ['dawn', '🌄 dawn'], ['sunset', '🌇 sunset'], ['night', '☾ night']];
+    function showBar() {
+      if ($('.cheatbar')) return;
+      const cur = window.__sky || 'live';
+      const bar = document.createElement('div');
+      bar.className = 'cheatbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Cheats');
+      bar.innerHTML = `<span class="cb-title">✦ cheats</span>`
+        + `<div class="cb-group">${MODES.map(([k, l]) => `<button type="button" data-mode="${k}" class="${k === cur ? 'is-on' : ''}">${l}</button>`).join('')}</div>`
+        + `<div class="cb-group">${Object.entries(FX).map(([k, [l]]) => `<button type="button" data-fx="${k}">${l}</button>`).join('')}</div>`
+        + `<button type="button" class="cb-x" aria-label="Hide cheat bar">✕</button>`;
+      document.body.prepend(bar); body.classList.add('has-cheats');
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.mode) switchMode(b.dataset.mode, e);
+        else if (b.dataset.fx) FX[b.dataset.fx][1](e);
+        else if (b.classList.contains('cb-x')) {
+          bar.remove(); body.classList.remove('has-cheats');
+          try { localStorage.setItem('cheats', '0'); } catch (err) {}
+          toast('cheat bar hidden — type 123 in the terminal to bring it back');
+        }
+      });
+    }
+    try { if (localStorage.getItem('cheats') === '1') showBar(); } catch (e) {}
     $('#term-fab')?.addEventListener('click', openT);
     const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
     let kp = 0;
