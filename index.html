@@ -42,7 +42,7 @@
   <link rel="alternate" type="application/rss+xml" title="Shekhar Luitel — RSS Feed" href="/feed.xml">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/night.css?v=3">
+  <link rel="stylesheet" href="/css/night.css?v=4">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -436,9 +436,11 @@
     <span>© 2026 Shekhar Luitel — hand-built in Nepal, no templates.</span>
     <span class="foot-links">
       <a href="/blog/">Writing</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a>
-      <button type="button" id="term-open" class="foot-term">press <kbd>~</kbd> for a terminal</button>
+      <button type="button" id="term-open" class="foot-term"><span class="kb-only">press <kbd>~</kbd> for a terminal</span><span class="touch-only">open the terminal &gt;_</span></button>
     </span>
   </footer>
+
+  <button type="button" class="term-fab" id="term-fab" aria-label="Open terminal">&gt;_</button>
 
   <!-- Hidden terminal -->
   <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
@@ -449,6 +451,6 @@
     </div>
   </div>
 
-  <script src="/js/night.js?v=4" defer></script>
+  <script src="/js/night.js?v=5" defer></script>
 </body>
 </html>

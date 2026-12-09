@@ -237,6 +237,7 @@
       return { h, stops: s0.map((c, j) => mix(c, s1[j], k)), starA: lerp(a0, a1, k), day: lerp(d0, d1, k) };
     };
     let sky = skyAt(23), skyTarget = sky;
+    let orb = null, orbTaps = [];
     const readSky = () => {
       const ov = window.__sky;
       const n = npTime(), h = PRESET[ov] ?? n.getHours() + n.getMinutes() / 60;
@@ -290,6 +291,7 @@
         sg.addColorStop(0, warm > 0.4 ? 'rgba(255,170,100,.55)' : 'rgba(255,245,220,.6)'); sg.addColorStop(1, 'rgba(255,230,200,0)');
         ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = mix('#fff8e8', '#ffab66', warm); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill();
+        if (D > 0.5) orb = { x: sx, y: sy, r: sr };
         ctx.globalAlpha = 1;
       }
 
@@ -301,6 +303,7 @@
         glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
         ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = '#ffe9d2'; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fill();
+        if (D <= 0.5) orb = { x: mxp, y: myp, r: mr };
         ctx.fillStyle = 'rgba(10,14,22,.14)';
         ctx.beginPath(); ctx.arc(mxp - mr * .3, myp - mr * .2, mr * .22, 0, 7); ctx.fill();
         ctx.beginPath(); ctx.arc(mxp + mr * .35, myp + mr * .3, mr * .14, 0, 7); ctx.fill();
@@ -443,6 +446,13 @@
     heroEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       const [x, y] = local(e);
+      if (orb && Math.hypot(x - orb.x, y - orb.y) < orb.r * 1.8) {
+        const now = performance.now();
+        orbTaps = orbTaps.filter((t0) => now - t0 < 3000).concat(now);
+        if (orbTaps.length >= 5) { orbTaps = []; window.__cheat?.(); }
+        else if (orbTaps.length >= 3) window.__toast?.(`${5 - orbTaps.length} more…`);
+        return;
+      }
       current = { pts: [], life: 1 };
       const s = nearestStar(x, y, 46); if (s) current.pts.push(s);
     });
@@ -726,6 +736,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       123: () => `${C('✦ cheat sheet unlocked')} ${M('— you clearly know the owner.')}
 ${M('─────────────────────────────────────────────────────────────')}
   ${C('↑↑↓↓←→←→BA')}         ${M('(press on the page, not here)')} meteor shower
+  ${C('tap the moon ×5')}    same thing, for phones 📱
   ${C('iddqd')}              god mode + meteors
   ${C('momo')}               it rains momos 🥟
   ${C('chiya')}              brews tea, step by step ☕
@@ -838,6 +849,12 @@ ${M('also: sky day | night | dawn | sunset | live')}`,
     term.addEventListener('click', (e) => { if (e.target === term) close(); });
 
     /* ---- konami code, anywhere on the page ---- */
+    const cheat = () => {
+      setSky('night'); meteors(120); rain(['✦', '★', '✧'], 50);
+      toast('✦ <b>cheat activated:</b> meteor shower');
+    };
+    window.__cheat = cheat; window.__toast = toast;
+    $('#term-fab')?.addEventListener('click', openT);
     const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
     let kp = 0;
     addEventListener('keydown', (e) => {
@@ -847,8 +864,7 @@ ${M('also: sky day | night | dawn | sunset | live')}`,
       if (typing) return;
       kp = e.key.toLowerCase() === KON[kp] ? kp + 1 : (e.key.toLowerCase() === KON[0] ? 1 : 0);
       if (kp === KON.length) {
-        kp = 0; setSky('night'); meteors(120); rain(['✦', '★', '✧'], 50);
-        toast('↑↑↓↓←→←→BA — <b>cheat activated:</b> meteor shower');
+        kp = 0; cheat();
       }
     });
   })();
