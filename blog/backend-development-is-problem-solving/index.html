@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="background:#0a0e16">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0a0e16">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend Development Is Problem Solving, Not Just Writing Code · Shekhar Luitel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Mansalva&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.">
+  <meta name="keywords" content="backend development problem solving continuous learning system design scaling performance real world applications developer growth shekhar luitel veda app compiler">
+  <meta name="author" content="Shekhar Luitel">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://shekharluitel.com.np/blog/backend-development-is-problem-solving/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shekhar Luitel Engineering Journal">
+  <meta property="og:url" content="https://shekharluitel.com.np/blog/backend-development-is-problem-solving/">
+  <meta property="og:title" content="Backend Development Is Problem Solving, Not Just Writing Code">
+  <meta property="og:description" content="A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.">
+  <meta property="og:image" content="https://shekharluitel.com.np/images/profile.jpg">
+  <meta property="article:published_time" content="2026-12-09T18:00:00+05:45">
+  <meta property="article:author" content="https://shekharluitel.com.np/">
+  <meta property="article:tag" content="backend">
+  <meta property="article:tag" content="learning">
+  <meta property="article:tag" content="systemdesign">
+  <meta property="article:tag" content="career">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Backend Development Is Problem Solving, Not Just Writing Code · Shekhar Luitel">
+  <meta name="twitter:description" content="A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.">
+  <meta name="twitter:image" content="https://shekharluitel.com.np/images/profile.jpg">
+  <link rel="icon" href="/images/logosashwatum.png" type="image/png">
+  <link rel="alternate" type="application/rss+xml" title="Shekhar Luitel — RSS Feed" href="/feed.xml">
+  <link rel="stylesheet" href="/css/developer.css?v=3.2">
+  <link rel="stylesheet" href="/css/night-pages.css?v=2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://shekharluitel.com.np/blog/backend-development-is-problem-solving/#article",
+      "headline": "Backend Development Is Problem Solving, Not Just Writing Code",
+      "description": "A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.",
+      "image": "https://shekharluitel.com.np/images/profile.jpg",
+      "datePublished": "2026-12-09T18:00:00+05:45",
+      "dateModified": "2026-12-09T18:00:00+05:45",
+      "inLanguage": "en-US",
+      "mainEntityOfPage": "https://shekharluitel.com.np/blog/backend-development-is-problem-solving/",
+      "keywords": [
+        "backend",
+        "learning",
+        "systemdesign",
+        "career"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Shekhar Luitel",
+        "url": "https://shekharluitel.com.np/",
+        "jobTitle": "Full Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/shekhar-luitel33/"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Shekhar Luitel",
+        "url": "https://shekharluitel.com.np/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://shekharluitel.com.np/blog/backend-development-is-problem-solving/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is backend development just writing code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Much of it is problem solving and system design: modelling data, planning for failure, and making sure systems scale reliably so users never notice the complexity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do backend developers improve fastest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By working on real-world performance problems: measuring, profiling slow queries, and seeing how systems behave under real load."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .article-container { max-width: 820px; margin: 0 auto; padding-top: calc(var(--header-height) + 2rem); padding-bottom: 5rem; }
+    .article-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.75rem; }
+    .article-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; font-family: var(--font-mono); }
+    .article-body { color: var(--text-secondary); font-size: 1.08rem; line-height: 1.8; }
+    .article-body h2 { color: var(--text-primary); font-size: 1.6rem; margin: 2.5rem 0 1rem; letter-spacing: -0.02em; }
+    .article-body h3 { color: var(--text-primary); font-size: 1.3rem; margin: 2rem 0 0.75rem; }
+    .article-body p { margin-bottom: 1.5rem; }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.5rem 1.5rem; }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body blockquote { border-left: 3px solid var(--accent-cyan); padding-left: 1.25rem; margin: 1.75rem 0; font-style: italic; color: var(--text-muted); }
+    .article-back-nav { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; font-family: var(--font-mono); }
+    .article-back-nav:hover { color: var(--accent-cyan); }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="/#letter">About</a></li>
+        <li><a href="/#sky">Stack</a></li>
+        <li><a href="/#logbook">Logbook</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/" class="is-active">Writing</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="/resume/" class="nav-cv">CV ↗</a>
+    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="container article-container">
+    <a href="/blog/" class="article-back-nav">← Back to all articles</a>
+
+    <header class="article-header">
+      <div class="blog-card-meta" style="margin-bottom: 0.5rem;">
+        <span class="blog-badge blog-badge-career">Career &amp; Reflection</span>
+        <span>3 min read</span>
+      </div>
+      <h1 class="section-title" style="margin-top: 0.5rem;">Backend Development Is Problem Solving, Not Just Writing Code</h1>
+      <div class="article-meta">
+        <span>By Shekhar Luitel</span><span>·</span><span>December 2026</span><span>·</span><span>Lalitpur, Nepal</span>
+      </div>
+    </header>
+
+    <div class="ai-quick-summary" aria-label="Quick Summary">
+      <div class="summary-title">Quick Summary</div>
+      <ul>
+        <li><strong>Idea:</strong> Backend work is problem solving and system design, not only writing code.</li>
+        <li><strong>Goal:</strong> Systems that scale reliably, so users never notice the complexity behind them.</li>
+        <li><strong>Lesson:</strong> Every performance problem in a real application teaches you to think differently.</li>
+        <li><strong>Mindset:</strong> Keep learning, keep experimenting, keep improving.</li>
+      </ul>
+    </div>
+
+    <article class="article-body">
+      <p>
+        Over the past months I’ve been going deeper into backend development problems, mostly around one question:
+        <strong>how do you make sure a system scales reliably?</strong>
+      </p>
+      <p>
+        One thing has become clear to me. Backend development isn’t just about writing code. It’s about
+        <strong>problem solving</strong>, <strong>system design</strong>, and making sure users never notice the complexity behind the scenes.
+      </p>
+
+      <h2>The invisible part of the job</h2>
+      <p>
+        When a parent opens a school app and the notice loads instantly, nobody thinks about the query plan, the index behind it,
+        the cache in front of it or the queue that sent the push notification. That’s how it should be.
+        The best backend work is the kind nobody notices, because nothing went wrong.
+      </p>
+      <p>
+        Getting there takes many small decisions: how a table is shaped, which column gets an index, what happens when a third-party
+        service times out, and what the API returns when the input is wrong. None of it is glamorous, and all of it matters.
+      </p>
+
+      <h2>Real problems teach the most</h2>
+      <p>
+        I’m grateful for the projects that pushed me to improve performance in real-world applications. Tutorials teach syntax.
+        Production teaches you to think differently: measure before guessing, read the slow-query log, and remember that a feature isn’t
+        done until it holds up under real load.
+      </p>
+      <blockquote>
+        Each challenge reminds me how much more there is to explore in backend engineering.
+      </blockquote>
+
+      <h2>An aside on compilers</h2>
+      <p>
+        I once posted a half-joke: <em>everyone should write a compiler once, and then never use it.</em> I still believe it.
+        Building one teaches you how code actually turns into behaviour: parsing, structure, edge cases. That understanding helps
+        in every other system you work on, even if your compiler never runs again.
+      </p>
+
+      <h2>What’s next</h2>
+      <p>
+        I want to keep learning, experimenting and improving, and I’m looking forward to the next challenges.
+        If you’re working on similar problems, I’d love to compare notes.
+      </p>
+
+      <section class="article-faq-section" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-card" open>
+          <summary>Is backend development just writing code?</summary>
+          <div class="faq-card-body">No. Much of it is problem solving and system design: modelling data, planning for failure, and making sure systems scale reliably so users never notice the complexity.</div>
+        </details>
+        <details class="faq-card">
+          <summary>How do backend developers improve fastest?</summary>
+          <div class="faq-card-body">By working on real-world performance problems: measuring, profiling slow queries, and seeing how systems behave under real load.</div>
+        </details>
+      </section>
+
+      <div class="timeline-card" style="margin-top: 2.5rem;">
+        <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Join the conversation</h4>
+        <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1rem;">If this was useful, leave a reaction, or say hi on LinkedIn.</p>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <button class="devto-reaction-btn" data-slug="backend-development-is-problem-solving" type="button" aria-label="Like this article" style="padding: 0.45rem 0.85rem; font-size: 0.88rem;">
+            <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="reaction-label">Like</span>
+          </button>
+          <a href="https://www.linkedin.com/in/shekhar-luitel33/recent-activity/all/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Discuss on LinkedIn ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="related-posts-section">
+      <h3 class="related-posts-header">Keep reading</h3>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div>
+            <h4 class="blog-card-title"><a href="/blog/three-years-at-veda-app-journey/">From Intern to Full Stack Developer: 3 Years of Backend Engineering at Veda App</a></h4>
+            <p class="blog-card-excerpt">An honest retrospective on starting as an engineering intern in 2023 while finishing my BCA degree, transitioning into a full-stack role, optimizing heavy MySQL databases…</p>
+          </div>
+          <div class="blog-card-footer"><span></span><a href="/blog/three-years-at-veda-app-journey/" class="blog-read-link">Read Article →</a></div>
+        </article>
+        <article class="blog-card">
+          <div>
+            <h4 class="blog-card-title"><a href="/blog/why-i-use-git-huddle-command-daily-standups/">Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias</a></h4>
+            <p class="blog-card-excerpt">A simple yet powerful Git command and alias that saves countless minutes during daily standups (huddles) by generating an instant, clean list of yesterday&#x27;s commits.</p>
+          </div>
+          <div class="blog-card-footer"><span></span><a href="/blog/why-i-use-git-huddle-command-daily-standups/" class="blog-read-link">Read Article →</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Shekhar Luitel — <span class="foot-hand">written at night, in Nepal</span></span>
+    <span><a href="/">Home</a><a href="/blog/">Writing</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a></span>
+  </footer>
+
+  <script>try{localStorage.setItem("portfolio-theme","dark")}catch(e){}</script>
+  <script src="/js/developer.js"></script>
+</body>
+</html>

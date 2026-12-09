@@ -47,3 +47,21 @@
 - Category: Career & Architecture
 - Key Topics: Shekhar Luitel career journey, Veda App retrospective, BCA engineering intern to full stack developer, high concurrency mobile APIs, MySQL indexing and query optimization, Veda Inventory Symphony (Symfony, React), Aabhyas App (Laravel, React).
 - Summary: An honest retrospective on 3+ years at Veda App, growing from an intern in 2023 to leading backend APIs supporting 50,000+ daily active users, architecting multi-tenant ERP systems, and launching exam preparation platforms in Nepal.
+
+### 6. Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence & Loom
+- URL: https://shekharluitel.com.np/blog/ace-lalitpur-project-management-for-nonprofits/
+- Published: December 2026
+- Category: Atlassian Community
+- Summary: Notes from volunteering at the ACE Lalitpur workshop "Project Management for Nonprofits" — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.
+
+### 7. A Day at the System of Work Summit 2026, Kathmandu
+- URL: https://shekharluitel.com.np/blog/system-of-work-summit-2026-kathmandu/
+- Published: December 2026
+- Category: Atlassian Community
+- Summary: Notes from the Atlassian Community Kathmandu System of Work Summit 2026 at Hotel Marriott Kathmandu: sessions on the future of work, the System of Work, an open session, and the Atlassian Quiz Show.
+
+### 8. Backend Development Is Problem Solving, Not Just Writing Code
+- URL: https://shekharluitel.com.np/blog/backend-development-is-problem-solving/
+- Published: December 2026
+- Category: Career & Reflection
+- Summary: A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.

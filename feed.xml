@@ -5,10 +5,37 @@
     <link>https://shekharluitel.com.np/blog/</link>
     <description>Technical publications on Atlassian community events, AI-driven DevOps, Linux workstation craft, and high-concurrency backend architecture by Shekhar Luitel.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Sep 2026 00:40:00 +0545</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 21:30:00 +0545</lastBuildDate>
     <atom:link href="https://shekharluitel.com.np/feed.xml" rel="self" type="application/rss+xml" />
     <managingEditor>shekharluitelofficial@gmail.com (Shekhar Luitel)</managingEditor>
     <webMaster>shekharluitelofficial@gmail.com (Shekhar Luitel)</webMaster>
+
+    <item>
+      <title>Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence &amp; Loom</title>
+      <link>https://shekharluitel.com.np/blog/ace-lalitpur-project-management-for-nonprofits/</link>
+      <guid isPermaLink="true">https://shekharluitel.com.np/blog/ace-lalitpur-project-management-for-nonprofits/</guid>
+      <pubDate>Wed, 09 Dec 2026 20:00:00 +0545</pubDate>
+      <category>Atlassian Community</category>
+      <description><![CDATA[Notes from volunteering at the ACE Lalitpur workshop "Project Management for Nonprofits" — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.]]></description>
+    </item>
+
+    <item>
+      <title>A Day at the System of Work Summit 2026, Kathmandu</title>
+      <link>https://shekharluitel.com.np/blog/system-of-work-summit-2026-kathmandu/</link>
+      <guid isPermaLink="true">https://shekharluitel.com.np/blog/system-of-work-summit-2026-kathmandu/</guid>
+      <pubDate>Wed, 09 Dec 2026 19:00:00 +0545</pubDate>
+      <category>Atlassian Community</category>
+      <description><![CDATA[Notes from the Atlassian Community Kathmandu System of Work Summit 2026 at Hotel Marriott Kathmandu: sessions on the future of work, the System of Work, an open session, and the Atlassian Quiz Show.]]></description>
+    </item>
+
+    <item>
+      <title>Backend Development Is Problem Solving, Not Just Writing Code</title>
+      <link>https://shekharluitel.com.np/blog/backend-development-is-problem-solving/</link>
+      <guid isPermaLink="true">https://shekharluitel.com.np/blog/backend-development-is-problem-solving/</guid>
+      <pubDate>Wed, 09 Dec 2026 18:00:00 +0545</pubDate>
+      <category>Career &amp; Reflection</category>
+      <description><![CDATA[A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.]]></description>
+    </item>
 
     <item>
       <title>Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias</title>

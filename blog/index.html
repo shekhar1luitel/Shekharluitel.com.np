@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#0a0e16">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Blog & Publications · Shekhar Luitel</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Mansalva&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <meta name="description" content="A dedicated publication space by Shekhar Luitel covering Atlassian Community events in Nepal, AI-native developer workflows, Omarchy and Arch Linux workstation setups, and scalable PHP/Laravel backend architecture.">
   <meta name="keywords" content="Shekhar Luitel Blog, Atlassian Community Kathmandu, Saroj Poddar, The Soaltee Kathmandu, Bitbucket AI, Rovo Dev, Smart Commits, ACE Lalitpur, Hermes Agents, Om Prakash Sharma, Model Context Protocol, MCP, Multi-agent workflows, Omarchy Linux, Arch Linux Docker legacy PHP, PHP 7.4 Arch Linux, Alacritty Starship Zsh, git huddle alias, git daily standup command, Veda App 3 years retrospective, BCA intern to full stack developer, Veda Inventory Symphony, Aabhyas App Laravel React, high concurrency MySQL REST APIs, tech blogs Nepal">
@@ -21,1037 +22,289 @@
   <meta property="og:url" content="https://shekharluitel.com.np/blog/">
   <meta property="og:title" content="Engineering Blog & Technical Publications · Shekhar Luitel">
   <meta property="og:description" content="Articles on Atlassian community events, AI-driven DevOps, Linux workstation craft, and production backend architecture.">
-  <meta property="og:image" content="https://shekharluitel.com.np/images/atlassian-community-kathmandu.jpg">
+  <meta property="og:image" content="https://shekharluitel.com.np/images/ace-lalitpur-nonprofit-1.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engineering Blog & Publications · Shekhar Luitel">
   <meta name="twitter:description" content="Articles on Atlassian community events, AI-driven DevOps, Linux workstation craft, and production backend architecture.">
-  <meta name="twitter:image" content="https://shekharluitel.com.np/images/atlassian-community-kathmandu.jpg">
+  <meta name="twitter:image" content="https://shekharluitel.com.np/images/ace-lalitpur-nonprofit-1.jpg">
 
   <link rel="icon" href="/images/logosashwatum.png" type="image/png">
-  <link rel="stylesheet" href="/css/developer.css?v=3.2">
-
-  <!-- Interconnected JSON-LD Schema for Google & AI Search Engines -->
+    <link rel="stylesheet" href="/css/night.css?v=2">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Blog",
-        "@id": "https://shekharluitel.com.np/blog/#blog",
-        "name": "Shekhar Luitel Engineering Notes & Publications",
-        "description": "Technical publication space by Shekhar Luitel covering Atlassian events, AI-native platforms, Linux workstation ergonomics, and backend engineering architectures.",
-        "url": "https://shekharluitel.com.np/blog/",
-        "inLanguage": "en-US",
-        "author": {
-          "@type": "Person",
-          "name": "Shekhar Luitel",
-          "alternateName": ["shekhar.dev", "sashwat_um"],
-          "jobTitle": "Full Stack Developer",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "Veda App",
-            "url": "https://veda-app.com"
-          },
-          "url": "https://shekharluitel.com.np/",
-          "sameAs": [
-            "https://www.linkedin.com/in/shekhar-luitel33/"
-          ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://shekharluitel.com.np/blog/#blog",
+      "name": "Shekhar Luitel — Notes from the desk",
+      "description": "Writing by Shekhar Luitel, a full stack developer in Nepal: Atlassian community events, backend engineering lessons, Linux workstations and Git workflows.",
+      "url": "https://shekharluitel.com.np/blog/",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Person",
+        "name": "Shekhar Luitel",
+        "url": "https://shekharluitel.com.np/",
+        "jobTitle": "Full Stack Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Veda App",
+          "url": "https://veda-app.com"
         },
-        "publisher": {
-          "@type": "Person",
-          "name": "Shekhar Luitel"
-        },
-        "blogPost": [
-          {
-            "@type": "BlogPosting",
-            "headline": "Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform",
-            "url": "https://shekharluitel.com.np/blog/atlassian-community-kathmandu-bitbucket-ai/",
-            "datePublished": "2026-06-21"
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "From Ideas to Delivery: Building AI-First Product Organizations with Hermes Agents",
-            "url": "https://shekharluitel.com.np/blog/ai-first-product-hermes-agents-om-prakash/",
-            "datePublished": "2026-07-24"
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "My Experience Learning Omarchy & Arch Linux: A Productive Developer Setup",
-            "url": "https://shekharluitel.com.np/blog/omarchy-linux-developer-guide/",
-            "datePublished": "2026-09-10"
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias",
-            "url": "https://shekharluitel.com.np/blog/why-i-use-git-huddle-command-daily-standups/",
-            "datePublished": "2026-09-14"
-          },
-          {
-            "@type": "BlogPosting",
-            "headline": "From Intern to Full Stack Developer: 3 Years of Building High-Concurrency Backend Systems at Veda App",
-            "url": "https://shekharluitel.com.np/blog/three-years-at-veda-app-journey/",
-            "datePublished": "2026-09-01"
-          }
+        "sameAs": [
+          "https://www.linkedin.com/in/shekhar-luitel33/"
         ]
-      }
-    ]
-  }
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence & Loom",
+          "url": "https://shekharluitel.com.np/blog/ace-lalitpur-project-management-for-nonprofits/",
+          "datePublished": "2026-12-09",
+          "description": "Notes from volunteering at the ACE Lalitpur workshop \"Project Management for Nonprofits\" — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Backend Development Is Problem Solving, Not Just Writing Code",
+          "url": "https://shekharluitel.com.np/blog/backend-development-is-problem-solving/",
+          "datePublished": "2026-12-09",
+          "description": "A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "A Day at the System of Work Summit 2026, Kathmandu",
+          "url": "https://shekharluitel.com.np/blog/system-of-work-summit-2026-kathmandu/",
+          "datePublished": "2026-12-09",
+          "description": "Notes from the Atlassian Community Kathmandu System of Work Summit 2026 at Hotel Marriott Kathmandu: sessions on the future of work, the System of Work, an open session, and the Atlassian Quiz Show."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "From Intern to Full Stack Developer: 3 Years of Backend Engineering at Veda App",
+          "url": "https://shekharluitel.com.np/blog/three-years-at-veda-app-journey/",
+          "datePublished": "2026-09-14",
+          "description": "An honest retrospective on starting as an engineering intern in 2023 while finishing my BCA degree, transitioning into a full-stack role, optimizing heavy MySQL databases, and shipping REST APIs supporting 50k+ active users at Veda App."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias",
+          "url": "https://shekharluitel.com.np/blog/why-i-use-git-huddle-command-daily-standups/",
+          "datePublished": "2026-09-14",
+          "description": "A simple yet powerful Git command and alias that saves countless minutes during daily standups (huddles) by generating an instant, clean list of yesterday's commits."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "My Experience Learning Omarchy & Arch Linux: A Productive Developer Setup",
+          "url": "https://shekharluitel.com.np/blog/omarchy-linux-developer-guide/",
+          "datePublished": "2026-09-14",
+          "description": "My journey learning Omarchy & Arch Linux as a backend engineer. Why it boosted my daily productivity, the hurdle of compiling older PHP versions on rolling-release Arch, and why Docker is the cleanest solution."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "From Ideas to Delivery: Building AI-First Product Organizations with Hermes Agents",
+          "url": "https://shekharluitel.com.np/blog/ai-first-product-hermes-agents-om-prakash/",
+          "datePublished": "2026-07-12",
+          "description": "Key takeaways from Om Prakash Sharma's session at ACE Lalitpur on architecting AI-First product organizations, multi-agent systems, and deploying Hermes Agents with Jira and Slack."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform",
+          "url": "https://shekharluitel.com.np/blog/atlassian-community-kathmandu-bitbucket-ai/",
+          "datePublished": "2026-06-21",
+          "description": "Reflections and event highlights from the Atlassian Community event at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket AI, Rovo Dev, Smart Commits, and CI/CD automation."
+        }
+      ]
+    }
+  ]
+}
   </script>
-
-  <style>
-    /* Robust Inline Styles for Dev.to Experience & Cache Immunity */
-    .blog-hub-main {
-      padding-top: calc(var(--header-height) + 2.5rem) !important;
-    }
-
-    .hero-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1.25rem;
-    }
-
-    .blog-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      margin-top: 2rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .blog-search-box {
-      position: relative;
-      max-width: 620px;
-      width: 100%;
-    }
-
-    .blog-search-box input {
-      width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: var(--radius-full);
-      padding: 0.8rem 1.25rem 0.8rem 2.85rem;
-      font-size: 0.94rem;
-      outline: none;
-      transition: all 0.2s ease;
-      font-family: var(--font-sans);
-    }
-
-    .blog-search-box input:focus {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-      background: var(--bg-surface-elevated);
-    }
-
-    .blog-search-box .search-icon {
-      position: absolute;
-      left: 1.1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .blog-categories-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .category-pill {
-      appearance: none;
-      -webkit-appearance: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      padding: 0.5rem 1.15rem;
-      border-radius: var(--radius-full);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: var(--font-sans);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      user-select: none;
-    }
-
-    .category-pill:hover {
-      border-color: var(--border-active);
-      color: var(--text-primary);
-      background: var(--bg-surface-elevated);
-      transform: translateY(-1px);
-    }
-
-    .category-pill.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-    }
-
-    .category-pill .pill-count {
-      font-size: 0.72rem;
-      opacity: 0.9;
-      background: rgba(255, 255, 255, 0.09);
-      padding: 0.1rem 0.5rem;
-      border-radius: var(--radius-full);
-      font-family: var(--font-mono);
-    }
-
-    /* Dev.to Featured Spotlight Card */
-    .devto-featured-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-bottom: 2.75rem;
-      position: relative;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.4);
-    }
-
-    .devto-featured-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
-      z-index: 2;
-    }
-
-    .devto-featured-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-3px);
-      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
-    }
-
-    .devto-featured-cover {
-      width: 100%;
-      height: 210px;
-      max-height: 220px;
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-surface);
-    }
-
-    .devto-featured-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .devto-featured-card:hover .devto-featured-cover img {
-      transform: scale(1.02);
-    }
-
-    .devto-featured-body {
-      padding: 1.75rem 2rem;
-    }
-
-    .devto-featured-title {
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-      font-weight: 800;
-      line-height: 1.3;
-      margin: 0.6rem 0 0.85rem;
-    }
-
-    .devto-featured-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .devto-featured-card:hover .devto-featured-title a {
-      color: var(--accent-cyan);
-    }
-
-    .devto-featured-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    /* Dev.to Feed Grid & Cards */
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .devto-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .devto-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-3px);
-      box-shadow: 0 16px 35px -10px rgba(0, 0, 0, 0.45);
-    }
-
-    .devto-cover-wrap {
-      width: 100%;
-      height: 175px;
-      max-height: 185px;
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-surface);
-    }
-
-    .devto-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .devto-card:hover .devto-cover-img {
-      transform: scale(1.03);
-    }
-
-    .devto-card-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .devto-author-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .devto-author-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .devto-author-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .devto-author-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .devto-author-name {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .devto-post-date {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    .devto-card-title {
-      font-size: 1.22rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text-primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .devto-card-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .devto-card:hover .devto-card-title a {
-      color: var(--accent-cyan);
-    }
-
-    .devto-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .devto-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 0.15rem 0.55rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      transition: all 0.15s ease;
-    }
-
-    .devto-tag:hover {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-cyan);
-      border-color: rgba(56, 189, 248, 0.3);
-    }
-
-    .devto-tag .tag-hash {
-      color: var(--accent-cyan);
-      opacity: 0.7;
-    }
-
-    .devto-excerpt {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
-    }
-
-    .devto-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-    }
-
-    .devto-meta-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .devto-card.hidden {
-      display: none !important;
-    }
-  </style>
 </head>
-<body>
-  <div class="bg-grid-overlay" aria-hidden="true"></div>
+<body class="page-hub">
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- Dedicated Publication Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/blog/" class="brand-link" aria-label="Shekhar Luitel Blog">
-        <img src="/images/profile.jpg" alt="Shekhar Luitel" class="brand-avatar">
-        <span>shekhar<span class="brand-code">.dev</span> <span style="color: var(--accent-cyan); font-weight: 500; font-size: 0.9rem;">/ blog</span></span>
-      </a>
-
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="/" class="nav-link">← Portfolio Home</a></li>
-          <li><a href="/#about" class="nav-link">About</a></li>
-          <li><a href="/blog/" class="nav-link active">Articles</a></li>
-          <li><a href="/resume/" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Resume ↗</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
-          ☰
-        </button>
-      </div>
-    </div>
+  <header class="nav is-scrolled">
+    <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="/#letter">About</a></li>
+        <li><a href="/#sky">Stack</a></li>
+        <li><a href="/#logbook">Logbook</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/" class="is-active">Writing</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="/resume/" class="nav-cv">CV ↗</a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main class="container section blog-hub-main" id="top">
-    <!-- Publication Hero Header -->
-    <div class="section-header" style="margin-bottom: 2rem;">
-      <p class="section-eyebrow">// Technical Journal & Publications</p>
-      <h1 class="section-title">Engineering Notes & Articles</h1>
-      <p class="section-desc">
-        A dedicated technical publication space. Deep dives into Atlassian Community events, autonomous AI agents, Linux workstations, Git workflows, and production backend architecture.
-      </p>
+  <main class="hub" id="top">
+    <section class="hub-head">
+      <div class="section-tag"><span>v.</span> notes from the desk</div>
+      <h1 class="section-title">Things I <em>wrote down</em>.</h1>
+      <p class="hub-note hand">community events, backend lessons &amp; tools I actually use</p>
+      <div class="hub-controls">
+        <label class="hub-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="hub-q" placeholder="search notes — atlassian, mysql, git, omarchy…" autocomplete="off">
+        </label>
+        <div class="hub-chips" role="tablist" aria-label="Filter by category"><button type="button" class="chip is-on" data-cat="all">All <sup>8</sup></button><button type="button" class="chip" data-cat="atlassian">Community & events <sup>4</sup></button><button type="button" class="chip" data-cat="career">Career <sup>2</sup></button><button type="button" class="chip" data-cat="linux">Linux <sup>1</sup></button><button type="button" class="chip" data-cat="git">Git <sup>1</sup></button></div>
+      </div>
+    </section>
 
-      <!-- All Articles Quick Buttons -->
-      <div class="hero-actions-row">
-        <a href="#all-articles" class="btn btn-sm btn-primary" id="btn-hero-all-articles">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          All Articles (5)
+    <a class="hub-feature" href="/blog/ace-lalitpur-project-management-for-nonprofits/" data-reveal>
+      <figure class="polaroid">
+        <img src="/images/ace-lalitpur-nonprofit-1.jpg" alt="Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence &amp; Loom">
+        <figcaption class="hand">newest · dec 2026</figcaption>
+        <span class="tape tape--a"></span><span class="tape tape--b"></span>
+      </figure>
+      <div class="hub-feature-text">
+        <span class="hub-kicker">Latest · 4 min read</span>
+        <h2>Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence &amp; Loom</h2>
+        <p>Notes from volunteering at the ACE Lalitpur workshop &quot;Project Management for Nonprofits&quot; — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.</p>
+        <span class="hub-read">read the note →</span>
+      </div>
+    </a>
+
+    <div class="hub-count"><span id="hub-count">8 notes</span><a href="/feed.xml">RSS ↗</a></div>
+    <ol class="hub-list" id="hub-list">
+      <li class="hub-row" data-cat="atlassian" data-text="volunteering at ace lalitpur: project management for nonprofits with jira, confluence &amp; loom notes from volunteering at the ace lalitpur workshop &quot;project management for nonprofits&quot; — how nonprofits can plan with jira, document in confluence, share with loom, and apply for atlassian’s nonprofit program. ace lalitpur atlassian community lalitpur project management for nonprofits nonprofit ngo jira confluence loom atlassian nonprofit program volunteer raunak maskay prayatna dhakal workshop nepal atlassian nonprofit volunteering">
+        <a href="/blog/ace-lalitpur-project-management-for-nonprofits/">
+          <span class="hub-no">08</span>
+          <span class="hub-when"><span>Dec 2026</span><span>4 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence &amp; Loom</span>
+            <span class="hub-excerpt">Notes from volunteering at the ACE Lalitpur workshop &quot;Project Management for Nonprofits&quot; — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.</span>
+            <span class="hub-tags">#atlassian #nonprofit #volunteering</span>
+          </span>
+          <img class="hub-thumb" src="/images/ace-lalitpur-nonprofit-1.jpg" alt="" loading="lazy">
+          <span class="hub-arrow">↗</span>
         </a>
-        <a href="/feed.xml" class="btn btn-sm btn-outline" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
-          RSS Feed
+      </li>
+      <li class="hub-row" data-cat="career" data-text="backend development is problem solving, not just writing code a short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them. backend development problem solving continuous learning system design scaling performance real world applications developer growth shekhar luitel veda app compiler backend learning">
+        <a href="/blog/backend-development-is-problem-solving/">
+          <span class="hub-no">07</span>
+          <span class="hub-when"><span>Dec 2026</span><span>3 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">Backend Development Is Problem Solving, Not Just Writing Code</span>
+            <span class="hub-excerpt">A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.</span>
+            <span class="hub-tags">#backend #learning</span>
+          </span>
+          <span class="hub-thumb hub-thumb--empty">B</span>
+          <span class="hub-arrow">↗</span>
         </a>
-      </div>
-    </div>
-
-    <!-- Publication Toolbar: Search & Categories -->
-    <div class="blog-toolbar">
-      <div class="blog-search-box">
-        <span class="search-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </span>
-        <input type="search" id="blog-search-input" placeholder="Search by topic, keyword, sentence, tool (e.g., atlassian, saroj, hermes, omarchy, docker, git standup, veda)..." aria-label="Search articles">
-      </div>
-
-      <div class="blog-categories-bar" role="tablist" aria-label="Filter blog articles by category">
-        <button class="category-pill active" data-category="all" id="pill-all-articles">
-          <span>📚 All Articles</span>
-          <span class="pill-count">5</span>
-        </button>
-        <button class="category-pill" data-category="atlassian">
-          <span>Atlassian Events</span>
-          <span class="pill-count">2</span>
-        </button>
-        <button class="category-pill" data-category="linux">
-          <span>Linux & Workstation</span>
-          <span class="pill-count">1</span>
-        </button>
-        <button class="category-pill" data-category="git">
-          <span>Git & Productivity</span>
-          <span class="pill-count">1</span>
-        </button>
-        <button class="category-pill" data-category="career">
-          <span>Career & Architecture</span>
-          <span class="pill-count">1</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Featured Spotlight Article (Dev.to Hero Banner Style) -->
-    <article class="devto-featured-card" id="featured-article-card" data-category="atlassian" data-keywords="atlassian community kathmandu the soaltee saroj poddar bitbucket ai rovo dev smart commits jira bitbucket pipelines devops nepal ci cd automated pr reviews pull request summary intelligent repository autonomous agent nepali developers what was discussed at atlassian kathmandu who spoke at atlassian community kathmandu">
-      <div class="devto-featured-cover">
+      </li>
+      <li class="hub-row" data-cat="atlassian" data-text="a day at the system of work summit 2026, kathmandu notes from the atlassian community kathmandu system of work summit 2026 at hotel marriott kathmandu: sessions on the future of work, the system of work, an open session, and the atlassian quiz show. system of work summit 2026 atlassian community kathmandu conference ii hotel marriott kathmandu future of work agile workflows sanchit tanwar sajit nair ishan arora quiz show nepal tech event atlassian systemofwork kathmandu">
+        <a href="/blog/system-of-work-summit-2026-kathmandu/">
+          <span class="hub-no">06</span>
+          <span class="hub-when"><span>Sep 2026</span><span>5 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">A Day at the System of Work Summit 2026, Kathmandu</span>
+            <span class="hub-excerpt">Notes from the Atlassian Community Kathmandu System of Work Summit 2026 at Hotel Marriott Kathmandu: sessions on the future of work, the System of Work, an open session, and the Atlassian Quiz Show.</span>
+            <span class="hub-tags">#atlassian #systemofwork #kathmandu</span>
+          </span>
+          <span class="hub-thumb hub-thumb--empty">A</span>
+          <span class="hub-arrow">↗</span>
+        </a>
+      </li>
+      <li class="hub-row" data-cat="career" data-text="from intern to full stack developer: 3 years of backend engineering at veda app an honest retrospective on starting as an engineering intern in 2023 while finishing my bca degree, transitioning into a full-stack role, optimizing heavy mysql databases, and shipping rest apis supporting 50k+ active users at veda app. shekhar luitel veda app, 3 years veda app retrospective, bca intern to full stack developer, veda app architecture, veda inventory symphony, aabhyas app laravel react, codeigniter php mysql scaling, nepali edtech backend developer, high concurrency rest apis nepal, bca graduate engineering journey, ingrails pvt ltd developer, shekhar luitel portfolio career veda backend">
+        <a href="/blog/three-years-at-veda-app-journey/">
+          <span class="hub-no">05</span>
+          <span class="hub-when"><span>Sep 2026</span><span>7 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">From Intern to Full Stack Developer: 3 Years of Backend Engineering at Veda App</span>
+            <span class="hub-excerpt">An honest retrospective on starting as an engineering intern in 2023 while finishing my BCA degree, transitioning into a full-stack role, optimizing heavy MySQL databases, and shipping REST APIs supporting 50k+ active users at Veda App.</span>
+            <span class="hub-tags">#career #veda #backend</span>
+          </span>
+          <span class="hub-thumb hub-thumb--empty">F</span>
+          <span class="hub-arrow">↗</span>
+        </a>
+      </li>
+      <li class="hub-row" data-cat="git" data-text="why i use this command: supercharge your daily standups with a single git alias a simple yet powerful git command and alias that saves countless minutes during daily standups (huddles) by generating an instant, clean list of yesterday&#x27;s commits. git huddle alias, git daily standup command, git log yesterday commits, git log author no-merges pretty format, terminal productivity git alias, agile daily standup automation, recall yesterday work git, git config global alias standup, bash git tricks for developers, developer daily huddle tool, shekhar luitel git tricks, veda app backend engineer git productivity">
+        <a href="/blog/why-i-use-git-huddle-command-daily-standups/">
+          <span class="hub-no">04</span>
+          <span class="hub-when"><span>Sep 2026</span><span>4 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias</span>
+            <span class="hub-excerpt">A simple yet powerful Git command and alias that saves countless minutes during daily standups (huddles) by generating an instant, clean list of yesterday&#x27;s commits.</span>
+            <span class="hub-tags">#git #productivity</span>
+          </span>
+          <span class="hub-thumb hub-thumb--empty">W</span>
+          <span class="hub-arrow">↗</span>
+        </a>
+      </li>
+      <li class="hub-row" data-cat="linux" data-text="my experience learning omarchy &amp; arch linux: a productive developer setup my journey learning omarchy &amp; arch linux as a backend engineer. why it boosted my daily productivity, the hurdle of compiling older php versions on rolling-release arch, and why docker is the cleanest solution. omarchy linux, arch linux developer guide, docker legacy php, arch linux php 7.4, arch linux php 8.0, aur old php, hyprland developer setup, arch linux alacritty zsh, rolling release linux backend development, linux memory footprint, docker compose php mysql, omarchy workstation, arch linux for web developers, shekhar luitel linux setup, omarchy vs ubuntu, veda app backend engineer linux omarchy docker">
+        <a href="/blog/omarchy-linux-developer-guide/">
+          <span class="hub-no">03</span>
+          <span class="hub-when"><span>Sep 2026</span><span>8 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">My Experience Learning Omarchy &amp; Arch Linux: A Productive Developer Setup</span>
+            <span class="hub-excerpt">My journey learning Omarchy &amp; Arch Linux as a backend engineer. Why it boosted my daily productivity, the hurdle of compiling older PHP versions on rolling-release Arch, and why Docker is the cleanest solution.</span>
+            <span class="hub-tags">#linux #omarchy #docker</span>
+          </span>
+          <span class="hub-thumb hub-thumb--empty">M</span>
+          <span class="hub-arrow">↗</span>
+        </a>
+      </li>
+      <li class="hub-row" data-cat="atlassian" data-text="from ideas to delivery: building ai-first product organizations with hermes agents key takeaways from om prakash sharma&#x27;s session at ace lalitpur on architecting ai-first product organizations, multi-agent systems, and deploying hermes agents with jira and slack. atlassian ace lalitpur, hermes agents, om prakash sharma, ai first product organizations, model context protocol, mcp, multi agent orchestration, atlassian community nepal, jira ai automation, confluence documentation agent, slack ai bots, autonomous developer workflows, ai project management, product delivery agents, agentic workflows, software delivery lifecycle, sdlc ai, shekhar luitel, veda app ai agents mcp">
+        <a href="/blog/ai-first-product-hermes-agents-om-prakash/">
+          <span class="hub-no">02</span>
+          <span class="hub-when"><span>Jul 2026</span><span>6 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">From Ideas to Delivery: Building AI-First Product Organizations with Hermes Agents</span>
+            <span class="hub-excerpt">Key takeaways from Om Prakash Sharma&#x27;s session at ACE Lalitpur on architecting AI-First product organizations, multi-agent systems, and deploying Hermes Agents with Jira and Slack.</span>
+            <span class="hub-tags">#ai #agents #mcp</span>
+          </span>
+          <img class="hub-thumb" src="/images/hermes-agents-om-prakash.jpg" alt="" loading="lazy">
+          <span class="hub-arrow">↗</span>
+        </a>
+      </li>
+      <li class="hub-row" data-cat="atlassian" data-text="inside atlassian community kathmandu: the evolution of bitbucket into an ai-native platform reflections and event highlights from the atlassian community event at the soaltee kathmandu with saroj poddar. exploring bitbucket ai, rovo dev, smart commits, and ci/cd automation. atlassian community kathmandu, bitbucket ai, rovo dev, saroj poddar, the soaltee kathmandu, atlassian nepal, bitbucket pipelines, smart commits, jira bitbucket integration, ai-native platform, automated pull request reviews, devops nepal, nepali software engineers, jira issue automation, atlassian intelligence, git commit syntax, ci cd automation, code review ai, autonomous coding agents, developer community kathmandu, shekhar luitel, veda app backend engineer atlassian bitbucket ai">
         <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/">
-          <img src="/images/atlassian-community-kathmandu.jpg" alt="Atlassian Community Event at The Soaltee Kathmandu">
+          <span class="hub-no">01</span>
+          <span class="hub-when"><span>Jun 2026</span><span>5 min</span></span>
+          <span class="hub-main">
+            <span class="hub-title">Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform</span>
+            <span class="hub-excerpt">Reflections and event highlights from the Atlassian Community event at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket AI, Rovo Dev, Smart Commits, and CI/CD automation.</span>
+            <span class="hub-tags">#atlassian #bitbucket #ai</span>
+          </span>
+          <img class="hub-thumb" src="/images/atlassian-community-kathmandu.jpg" alt="" loading="lazy">
+          <span class="hub-arrow">↗</span>
         </a>
-      </div>
-      <div class="devto-featured-body">
-        <div class="devto-author-row">
-          <div class="devto-author-meta">
-            <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-            <div class="devto-author-text">
-              <span class="devto-author-name">Shekhar Luitel</span>
-              <span class="devto-post-date">Published on Jun 14, 2026 · 5 min read</span>
-            </div>
-          </div>
-          <span class="blog-badge blog-badge-atlassian">Featured · Atlassian Event</span>
-        </div>
-
-        <h2 class="devto-featured-title">
-          <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/">
-            Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform
-          </a>
-        </h2>
-
-        <div class="devto-tags">
-          <span class="devto-tag"><span class="tag-hash">#</span>atlassian</span>
-          <span class="devto-tag"><span class="tag-hash">#</span>bitbucket</span>
-          <span class="devto-tag"><span class="tag-hash">#</span>ai</span>
-          <span class="devto-tag"><span class="tag-hash">#</span>devops</span>
-          <span class="devto-tag"><span class="tag-hash">#</span>kathmandu</span>
-        </div>
-
-        <p class="devto-excerpt">
-          Highlights from the community gathering at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket's transformation into an AI-native workspace with Atlassian Intelligence, Rovo Dev, Smart Commits, and automated pull requests.
-        </p>
-
-        <div class="devto-card-footer">
-          <div class="devto-meta-actions">
-            <button class="devto-reaction-btn" data-slug="atlassian-kathmandu" type="button" aria-label="Like this article">
-              <svg class="heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              <span class="reaction-label">Like</span>
-            </button>
-            <a href="https://www.linkedin.com/posts/shekhar-luitel33_atlassian-bitbucket-devops-activity-7474491585024446465-UZ4b" target="_blank" rel="noopener" class="devto-discussion-link" title="Join the real conversation on LinkedIn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              <span>Discuss on LinkedIn</span>
-            </a>
-            <span class="devto-meta-pill">📍 The Soaltee Kathmandu</span>
-            <span class="devto-meta-pill">⏱️ 5 min read</span>
-          </div>
-          <div class="devto-featured-actions">
-            <a href="#all-articles" class="btn btn-sm btn-outline" id="browse-all-from-featured">All Articles ↓</a>
-            <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/" class="btn btn-sm btn-primary">Read Article →</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Subheader & Article Counter for All Articles -->
-    <div class="blog-grid-header" id="all-articles" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
-      <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
-        <span style="color: var(--accent-cyan); font-family: var(--font-mono);">//</span> All Published Articles
-      </h2>
-      <span style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);" id="article-count-display">Showing 5 of 5 articles</span>
-    </div>
-
-    <!-- All Articles Grid (Dev.to Card Style) -->
-    <div class="blog-grid" id="blog-articles-grid">
-      <!-- Article 1: Atlassian Community Kathmandu -->
-      <article class="devto-card" data-category="atlassian" data-keywords="atlassian community kathmandu the soaltee saroj poddar bitbucket ai rovo dev smart commits jira bitbucket pipelines devops nepal ci cd automated pr reviews pull request summary intelligent repository autonomous agent nepali developers what was discussed at atlassian kathmandu who spoke at atlassian community kathmandu">
-        <div class="devto-cover-wrap">
-          <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/">
-            <img src="/images/atlassian-community-kathmandu.jpg" alt="Atlassian Community Kathmandu" class="devto-cover-img">
-          </a>
-        </div>
-        <div class="devto-card-body">
-          <div class="devto-author-row">
-            <div class="devto-author-meta">
-              <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-              <div class="devto-author-text">
-                <span class="devto-author-name">Shekhar Luitel</span>
-                <span class="devto-post-date">Jun 2026 · 5 min read</span>
-              </div>
-            </div>
-            <span class="blog-badge blog-badge-atlassian">Atlassian Event</span>
-          </div>
-
-          <h3 class="devto-card-title">
-            <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/">Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform</a>
-          </h3>
-
-          <div class="devto-tags">
-            <span class="devto-tag"><span class="tag-hash">#</span>atlassian</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>bitbucket</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>ai</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>devops</span>
-          </div>
-
-          <p class="devto-excerpt">
-            Highlights from the Atlassian gathering at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket's AI transformation, Rovo Dev, and smart pull request workflows.
-          </p>
-
-          <div class="devto-card-footer">
-            <div class="devto-meta-actions">
-              <button class="devto-reaction-btn" data-slug="atlassian-kathmandu" type="button" aria-label="Like this article">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="reaction-label">Like</span>
-              </button>
-              <a href="https://www.linkedin.com/posts/shekhar-luitel33_atlassian-bitbucket-devops-activity-7474491585024446465-UZ4b" target="_blank" rel="noopener" class="devto-discussion-link" title="Join discussion on LinkedIn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Discuss</span>
-              </a>
-              <span class="devto-meta-pill">⏱️ 5 min</span>
-            </div>
-            <a href="/blog/atlassian-community-kathmandu-bitbucket-ai/" class="blog-read-link">Read Article →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Article 2: Atlassian ACE Lalitpur -->
-      <article class="devto-card" data-category="atlassian" data-keywords="atlassian community event ace lalitpur hermes agents om prakash sharma ai first product organization model context protocol mcp multi agent orchestration jira confluence slack automation autonomous software delivery agile backlog decomposition who presented hermes agents how to build ai first product organizations">
-        <div class="devto-cover-wrap">
-          <a href="/blog/ai-first-product-hermes-agents-om-prakash/">
-            <img src="/images/hermes-agents-om-prakash.jpg" alt="Om Prakash Sharma presenting Hermes Agents at ACE Lalitpur" class="devto-cover-img">
-          </a>
-        </div>
-        <div class="devto-card-body">
-          <div class="devto-author-row">
-            <div class="devto-author-meta">
-              <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-              <div class="devto-author-text">
-                <span class="devto-author-name">Shekhar Luitel</span>
-                <span class="devto-post-date">Jul 2026 · 6 min read</span>
-              </div>
-            </div>
-            <span class="blog-badge blog-badge-atlassian">Atlassian Event</span>
-          </div>
-
-          <h3 class="devto-card-title">
-            <a href="/blog/ai-first-product-hermes-agents-om-prakash/">From Ideas to Delivery: Building AI-First Product Organizations with Hermes Agents</a>
-          </h3>
-
-          <div class="devto-tags">
-            <span class="devto-tag"><span class="tag-hash">#</span>atlassian</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>hermes</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>agents</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>jira</span>
-          </div>
-
-          <p class="devto-excerpt">
-            Key takeaways from Om Prakash Sharma's session at ACE Lalitpur. Multi-agent orchestration, Jira/Slack integrations, and Model Context Protocol (MCP) in software delivery.
-          </p>
-
-          <div class="devto-card-footer">
-            <div class="devto-meta-actions">
-              <button class="devto-reaction-btn" data-slug="hermes-agents-lalitpur" type="button" aria-label="Like this article">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="reaction-label">Like</span>
-              </button>
-              <a href="https://www.linkedin.com/posts/shekhar-luitel33_ai-productmanagement-aiagents-activity-7486435386773372930-8A6X" target="_blank" rel="noopener" class="devto-discussion-link" title="Join discussion on LinkedIn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Discuss</span>
-              </a>
-              <span class="devto-meta-pill">⏱️ 6 min</span>
-            </div>
-            <a href="/blog/ai-first-product-hermes-agents-om-prakash/" class="blog-read-link">Read Article →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Article 3: Omarchy & Arch Linux -->
-      <article class="devto-card" data-category="linux" data-keywords="omarchy arch linux developer guide workstation setup tiling window manager hyprland sway alacritty zsh starship terminal speed memory footprint 350mb idle docker legacy php php 7.4 php 8.0 compile aur glibc openssl 3 docker compose backend engineering why use arch linux for web development how to run old php on arch linux">
-        <div class="devto-card-body">
-          <div class="devto-author-row">
-            <div class="devto-author-meta">
-              <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-              <div class="devto-author-text">
-                <span class="devto-author-name">Shekhar Luitel</span>
-                <span class="devto-post-date">Sep 2026 · 8 min read</span>
-              </div>
-            </div>
-            <span class="blog-badge blog-badge-linux">Linux & Workstation</span>
-          </div>
-
-          <h3 class="devto-card-title">
-            <a href="/blog/omarchy-linux-developer-guide/">My Experience Learning Omarchy & Arch Linux: A Productive Developer Setup</a>
-          </h3>
-
-          <div class="devto-tags">
-            <span class="devto-tag"><span class="tag-hash">#</span>linux</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>omarchy</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>archlinux</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>docker</span>
-          </div>
-
-          <p class="devto-excerpt">
-            A realistic look into adopting Arch Linux and Omarchy as a backend engineer. Handling legacy PHP toolchains with Docker and unlocking high focus and terminal speed.
-          </p>
-
-          <div class="devto-card-footer">
-            <div class="devto-meta-actions">
-              <button class="devto-reaction-btn" data-slug="omarchy-linux-guide" type="button" aria-label="Like this article">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="reaction-label">Like</span>
-              </button>
-              <a href="https://www.linkedin.com/in/shekhar-luitel33/" target="_blank" rel="noopener" class="devto-discussion-link" title="Discuss with Shekhar on LinkedIn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Discuss</span>
-              </a>
-              <span class="devto-meta-pill">⏱️ 8 min</span>
-            </div>
-            <a href="/blog/omarchy-linux-developer-guide/" class="blog-read-link">Read Article →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Article 4: Git Standup Command -->
-      <article class="devto-card" data-category="git" data-keywords="git standup alias huddle git log no merges since yesterday author pretty format markdown bullet points terminal productivity morning standup prep recall yesterday work git command git config global alias huddle daily agile scrum meeting bash cli tricks how to get yesterday commits in git what git command for standup">
-        <div class="devto-card-body">
-          <div class="devto-author-row">
-            <div class="devto-author-meta">
-              <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-              <div class="devto-author-text">
-                <span class="devto-author-name">Shekhar Luitel</span>
-                <span class="devto-post-date">Sep 2026 · 4 min read</span>
-              </div>
-            </div>
-            <span class="blog-badge blog-badge-git">Git & Productivity</span>
-          </div>
-
-          <h3 class="devto-card-title">
-            <a href="/blog/why-i-use-git-huddle-command-daily-standups/">Why I Use This Command: Supercharge Your Daily Standups with a Single Git Alias</a>
-          </h3>
-
-          <div class="devto-tags">
-            <span class="devto-tag"><span class="tag-hash">#</span>git</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>productivity</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>bash</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>cli</span>
-          </div>
-
-          <p class="devto-excerpt">
-            As a backend developer juggling daily huddles, this single Git command eliminates scrambling to recall yesterday's work with instant, formatted bullet summaries.
-          </p>
-
-          <div class="devto-card-footer">
-            <div class="devto-meta-actions">
-              <button class="devto-reaction-btn" data-slug="git-huddle-standups" type="button" aria-label="Like this article">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="reaction-label">Like</span>
-              </button>
-              <a href="https://lnkd.in/p/gsfKit_A" target="_blank" rel="noopener" class="devto-discussion-link" title="Join discussion on LinkedIn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Discuss</span>
-              </a>
-              <span class="devto-meta-pill">⏱️ 4 min</span>
-            </div>
-            <a href="/blog/why-i-use-git-huddle-command-daily-standups/" class="blog-read-link">Read Article →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Article 5: Veda 3 Years Retrospective -->
-      <article class="devto-card" data-category="career" data-keywords="veda app career retrospective 3 years shekhar luitel bca intern to full stack developer nihareeka college high concurrency backend systems rest apis sub 150ms mysql indexing slow query explain veda inventory symphony multi tenant erp logistics symfony react aabhyas app online exam prep laravel react ingrails edtech nepal shekhar experience at veda">
-        <div class="devto-card-body">
-          <div class="devto-author-row">
-            <div class="devto-author-meta">
-              <img src="/images/profile.jpg" alt="Shekhar Luitel" class="devto-author-avatar">
-              <div class="devto-author-text">
-                <span class="devto-author-name">Shekhar Luitel</span>
-                <span class="devto-post-date">Sep 2026 · 7 min read</span>
-              </div>
-            </div>
-            <span class="blog-badge blog-badge-career">Career & Architecture</span>
-          </div>
-
-          <h3 class="devto-card-title">
-            <a href="/blog/three-years-at-veda-app-journey/">From Intern to Full Stack Developer: 3 Years of Building High-Concurrency Backend Systems at Veda App</a>
-          </h3>
-
-          <div class="devto-tags">
-            <span class="devto-tag"><span class="tag-hash">#</span>career</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>veda</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>backend</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>symfony</span>
-            <span class="devto-tag"><span class="tag-hash">#</span>react</span>
-          </div>
-
-          <p class="devto-excerpt">
-            A retrospective on starting as an engineering intern in 2023 while finishing my BCA, optimizing heavy MySQL queries, and shipping REST APIs supporting 50k+ active users.
-          </p>
-
-          <div class="devto-card-footer">
-            <div class="devto-meta-actions">
-              <button class="devto-reaction-btn" data-slug="three-years-veda-app" type="button" aria-label="Like this article">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <span class="reaction-label">Like</span>
-              </button>
-              <a href="https://www.linkedin.com/posts/shekhar-luitel33_vedaapp-backenddeveloper-laravel-share-7329501600341823489-x96b/" target="_blank" rel="noopener" class="devto-discussion-link" title="Join discussion on LinkedIn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Discuss</span>
-              </a>
-              <span class="devto-meta-pill">⏱️ 7 min</span>
-            </div>
-            <a href="/blog/three-years-at-veda-app-journey/" class="blog-read-link">Read Article →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Empty State container -->
-      <div id="empty-search-msg" class="empty-results-msg" style="display: none;">
-        <p style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">No articles match your query</p>
-        <p style="font-size: 0.9rem;">Try searching for different terms (e.g., atlassian, docker, git, veda) or click "All Articles".</p>
-      </div>
-    </div>
+      </li>
+    </ol>
+    <p class="hub-empty hand" id="hub-empty" hidden>nothing here yet — try another word.</p>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Shekhar Luitel. Built with craft, performance, and clean code.</p>
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/shekhar-luitel33/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="/">Portfolio Home</a>
-        <a href="/resume/" target="_blank" rel="noopener">Resume</a>
-        <a href="/feed.xml" target="_blank" rel="noopener">RSS Feed</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Shekhar Luitel — written at night, in Nepal.</span>
+    <span class="foot-links"><a href="/">Home</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a></span>
   </footer>
 
-  <script src="/js/developer.js"></script>
-
-  <!-- High-Intelligence Multi-Term Search, Category Filtering & Navigation Script -->
+  <script src="/js/night.js?v=2" defer></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const categoryPills = document.querySelectorAll('.category-pill');
-      const searchInput = document.getElementById('blog-search-input');
-      const articles = document.querySelectorAll('#blog-articles-grid .devto-card');
-      const featuredCard = document.getElementById('featured-article-card');
-      const emptyMsg = document.getElementById('empty-search-msg');
-      const countDisplay = document.getElementById('article-count-display');
-      const totalArticles = articles.length;
-
-      let currentCategory = 'all';
-      let searchQuery = '';
-
-      function normalize(str) {
-        return (str || '')
-          .toLowerCase()
-          .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'’]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-      }
-
-      function textMatchesQuery(haystack, query) {
-        if (!query) return true;
-        const normHaystack = normalize(haystack);
-        const normQuery = normalize(query);
-
-        // 1. Direct substring match (covers exact phrases, sentences, words)
-        if (normHaystack.includes(normQuery)) return true;
-
-        // 2. Multi-word tokenized search: every token must be found in haystack
-        const queryTokens = normQuery.split(' ').filter(t => t.length > 1);
-        if (queryTokens.length === 0) return true;
-
-        const allMatch = queryTokens.every(tok => normHaystack.includes(tok));
-        if (allMatch) return true;
-
-        // 3. For 3+ words, match if at least 60% of search terms match
-        if (queryTokens.length >= 3) {
-          const matchCount = queryTokens.filter(tok => normHaystack.includes(tok)).length;
-          if (matchCount >= Math.ceil(queryTokens.length * 0.6)) return true;
-        }
-
-        return false;
-      }
-
-      function filterArticles() {
-        let visibleCount = 0;
-
-        articles.forEach(card => {
-          const category = card.getAttribute('data-category') || '';
-          const keywords = card.getAttribute('data-keywords') || '';
-          const title = (card.querySelector('.devto-card-title') || card.querySelector('h3') || {}).textContent || '';
-          const excerpt = (card.querySelector('.devto-excerpt') || card.querySelector('p') || {}).textContent || '';
-          const tags = Array.from(card.querySelectorAll('.devto-tag')).map(t => t.textContent).join(' ');
-
-          const fullSearchableText = `${title} ${excerpt} ${keywords} ${tags} ${category}`;
-
-          const matchesCategory = (currentCategory === 'all' || category === currentCategory);
-          const matchesSearch = textMatchesQuery(fullSearchableText, searchQuery);
-
-          if (matchesCategory && matchesSearch) {
-            card.classList.remove('hidden');
-            visibleCount++;
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-
-        // Handle featured card visibility
-        if (featuredCard) {
-          const featCategory = featuredCard.getAttribute('data-category') || '';
-          const featKeywords = featuredCard.getAttribute('data-keywords') || '';
-          const featTitle = (featuredCard.querySelector('.devto-featured-title') || featuredCard.querySelector('h2') || {}).textContent || '';
-          const featExcerpt = (featuredCard.querySelector('.devto-excerpt') || featuredCard.querySelector('p') || {}).textContent || '';
-          const featTags = Array.from(featuredCard.querySelectorAll('.devto-tag')).map(t => t.textContent).join(' ');
-
-          const fullFeatText = `${featTitle} ${featExcerpt} ${featKeywords} ${featTags} ${featCategory}`;
-
-          const matchesFeatCat = (currentCategory === 'all' || featCategory === currentCategory);
-          const matchesFeatSearch = textMatchesQuery(fullFeatText, searchQuery);
-
-          if (matchesFeatCat && matchesFeatSearch) {
-            featuredCard.style.display = '';
-          } else {
-            featuredCard.style.display = 'none';
-          }
-        }
-
-        // Update count display
-        if (countDisplay) {
-          countDisplay.textContent = `Showing ${visibleCount} of ${totalArticles} articles`;
-        }
-
-        // Empty state check
-        if (emptyMsg) {
-          emptyMsg.style.display = (visibleCount === 0) ? 'block' : 'none';
-        }
-      }
-
-      function resetToAll() {
-        currentCategory = 'all';
-        searchQuery = '';
-        if (searchInput) searchInput.value = '';
-        categoryPills.forEach(p => {
-          if (p.getAttribute('data-category') === 'all') {
-            p.classList.add('active');
-          } else {
-            p.classList.remove('active');
-          }
-        });
-        filterArticles();
-      }
-
-      // Category filter clicks
-      categoryPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          categoryPills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-          currentCategory = pill.getAttribute('data-category');
-          filterArticles();
-        });
+  (() => {
+    const q = document.getElementById('hub-q'), rows = [...document.querySelectorAll('.hub-row')];
+    const chips = [...document.querySelectorAll('.chip')], count = document.getElementById('hub-count'), empty = document.getElementById('hub-empty');
+    let cat = 'all';
+    const apply = () => {
+      const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      rows.forEach((r) => {
+        const ok = (cat === 'all' || r.dataset.cat === cat) && terms.every((t) => r.dataset.text.includes(t));
+        r.hidden = !ok; if (ok) n++;
       });
-
-      // Search input changes (instant matching on keyup/input)
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          searchQuery = e.target.value.trim();
-          filterArticles();
-        });
-      }
-
-      // "All Articles" quick navigation buttons
-      const heroAllBtn = document.getElementById('btn-hero-all-articles');
-      if (heroAllBtn) {
-        heroAllBtn.addEventListener('click', (e) => {
-          resetToAll();
-        });
-      }
-
-      const featuredAllBtn = document.getElementById('browse-all-from-featured');
-      if (featuredAllBtn) {
-        featuredAllBtn.addEventListener('click', (e) => {
-          resetToAll();
-        });
-      }
-
-      // Interactive Reader Reaction (Like) System
-      const reactionButtons = document.querySelectorAll('.devto-reaction-btn');
-      reactionButtons.forEach(btn => {
-        const slug = btn.getAttribute('data-slug');
-        if (!slug) return;
-        const isLiked = localStorage.getItem('article_like_' + slug) === 'true';
-        if (isLiked) {
-          btn.classList.add('liked');
-          const label = btn.querySelector('.reaction-label');
-          if (label) label.textContent = 'Liked';
-        }
-
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const currentlyLiked = btn.classList.contains('liked');
-          if (currentlyLiked) {
-            btn.classList.remove('liked');
-            localStorage.removeItem('article_like_' + slug);
-            const label = btn.querySelector('.reaction-label');
-            if (label) label.textContent = 'Like';
-          } else {
-            btn.classList.add('liked');
-            localStorage.setItem('article_like_' + slug, 'true');
-            const label = btn.querySelector('.reaction-label');
-            if (label) label.textContent = 'Liked';
-          }
-        });
-      });
-    });
+      count.textContent = n + (n === 1 ? ' note' : ' notes');
+      empty.hidden = n > 0;
+    };
+    q.addEventListener('input', apply);
+    chips.forEach((c) => c.addEventListener('click', () => {
+      chips.forEach((x) => x.classList.toggle('is-on', x === c)); cat = c.dataset.cat; apply();
+    }));
+  })();
   </script>
 </body>
 </html>

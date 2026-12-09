@@ -333,6 +333,34 @@
       }
     }
   </style>
+  <meta name="theme-color" content="#0a0e16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mansalva&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* night-desk skin: the CV is a sheet of paper on a dark desk (screen); clean white on print */
+    :root { --primary: #1d2124; --secondary: #3a3f45; --muted: #6c6f73; --accent: #b45a1e; --border: rgba(29,33,36,.14);
+            --font: "Inter Tight", "Inter", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; }
+    .cv-name { font-family: "Cormorant Garamond", Georgia, serif !important; font-weight: 400 !important; font-size: 3.2rem !important; letter-spacing: -.01em; line-height: 1 !important; }
+    .cv-title { font-family: "Mansalva", cursive !important; color: var(--accent) !important; font-size: 1.35rem !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; }
+    .section-heading { font-family: "Cormorant Garamond", Georgia, serif !important; font-style: italic; font-weight: 500 !important; font-size: 1.55rem !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--accent) !important; }
+    .exp-role { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+    .exp-date { font-family: var(--font-mono); }
+    @media screen {
+      body { background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255,217,179,.1), transparent 70%), #0a0e16 !important; padding: 2.5rem 1rem 5rem !important; }
+      .resume-actions-bar .btn-back { background: transparent !important; color: #f4f1ea !important; border: 1px solid rgba(244,241,234,.18) !important; border-radius: 99px !important; font-family: var(--font-mono); font-size: .75rem !important; letter-spacing: .1em; text-transform: uppercase; }
+      .resume-actions-bar .btn-back:hover { border-color: #ffd9b3 !important; color: #ffd9b3 !important; }
+      .resume-actions-bar .btn-print { background: #ffd9b3 !important; color: #0a0e16 !important; border: 0 !important; border-radius: 99px !important; }
+      .resume-container {
+        background: #f4f1ea !important; border: 0 !important; border-radius: 2px !important;
+        background-image: radial-gradient(circle at 15% 0%, rgba(255,217,179,.55), transparent 45%) !important;
+        box-shadow: 0 50px 120px -30px rgba(0,0,0,.85) !important; position: relative;
+      }
+      .resume-container::before, .resume-container::after { content: ""; position: absolute; top: -12px; width: 110px; height: 28px; background: rgba(255,217,179,.7); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+      .resume-container::before { left: 40px; transform: rotate(-4deg); }
+      .resume-container::after { right: 40px; transform: rotate(5deg); }
+    }
+  </style>
 </head>
 <body>
 

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" style="background:#0a0e16">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#0a0e16">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Experience Learning Omarchy & Arch Linux: A Productive Developer Setup · Shekhar Luitel</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Mansalva&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <meta name="description" content="My journey learning Omarchy & Arch Linux as a backend engineer. Why it boosted my daily productivity, the hurdle of compiling older PHP versions on rolling-release Arch, and why Docker is the cleanest solution.">
   <meta name="keywords" content="Omarchy Linux, Arch Linux developer guide, Docker legacy PHP, Arch Linux PHP 7.4, Arch Linux PHP 8.0, AUR old php, Hyprland developer setup, Arch Linux Alacritty Zsh, rolling release Linux backend development, Linux memory footprint, Docker compose PHP MySQL, Omarchy workstation, Arch Linux for web developers, Shekhar Luitel Linux setup, Omarchy vs Ubuntu, Veda App backend engineer">
@@ -39,6 +40,7 @@
 
   <link rel="icon" href="/images/logosashwatum.png" type="image/png">
   <link rel="stylesheet" href="/css/developer.css?v=3.2">
+  <link rel="stylesheet" href="/css/night-pages.css?v=2">
 
   <!-- Interconnected JSON-LD Graph for Google & AI Search Engines -->
   <script type="application/ld+json">
@@ -156,36 +158,22 @@
   </style>
 </head>
 <body>
-  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand-link" aria-label="Shekhar Luitel homepage">
-        <img src="/images/profile.jpg" alt="Shekhar Luitel" class="brand-avatar">
-        <span>shekhar<span class="brand-code">.dev</span></span>
-      </a>
-
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="/#about" class="nav-link">About</a></li>
-          <li><a href="/#experience" class="nav-link">Experience</a></li>
-          <li><a href="/#projects" class="nav-link">Projects</a></li>
-          <li><a href="/blog/" class="nav-link active">Blog</a></li>
-          <li><a href="/#skills" class="nav-link">Skills</a></li>
-          <li><a href="/#contact" class="nav-link">Contact</a></li>
-          <li><a href="/resume/" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Resume ↗</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
-          ☰
-        </button>
-      </div>
-    </div>
+  <header class="nav">
+    <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="/#letter">About</a></li>
+        <li><a href="/#sky">Stack</a></li>
+        <li><a href="/#logbook">Logbook</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/blog/" class="is-active">Writing</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="/resume/" class="nav-cv">CV ↗</a>
+    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
   </header>
 
   <main class="container article-container">
@@ -412,18 +400,12 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Shekhar Luitel. Built with craft, performance, and clean code.</p>
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/shekhar-luitel33/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="/blog/">Blog</a>
-        <a href="/resume/">Resume</a>
-        <a href="/feed.xml" target="_blank" rel="noopener">RSS Feed</a>
-      </div>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Shekhar Luitel — <span class="foot-hand">written at night, in Nepal</span></span>
+    <span><a href="/">Home</a><a href="/blog/">Writing</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a></span>
   </footer>
 
+  <script>try{localStorage.setItem("portfolio-theme","dark")}catch(e){}</script>
   <script src="/js/developer.js"></script>
 </body>
 </html>
