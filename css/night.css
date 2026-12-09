@@ -604,7 +604,7 @@ body.has-cheats .hero-meta { top: calc(6.2rem + 44px); }
 .nav-cv { white-space: nowrap; } @media (max-width: 420px) { .nav-cv { padding: .4rem .7rem; } .nav { gap: .6rem; } }
 @media (max-width: 420px) { .nav { padding-left: 1rem; padding-right: 1rem; } .nav-mark { font-size: 1.3rem; } .nav-burger { padding: .3rem; } }
 
-/* ---------- spider mode (original character) ---------- */
+/* ---------- spider mode (3D Spider-Man, svg spider fallback) ---------- */
 .spider { position: fixed; top: 0; right: clamp(18px, 7vw, 110px); z-index: 55; pointer-events: none; opacity: 0; transition: opacity .5s; }
 .spider.in { opacity: 1; }
 body.has-cheats .spider { top: 44px; }
@@ -617,6 +617,11 @@ html.day .spider-thread { background: linear-gradient(rgba(29, 33, 36, .1), rgba
 .spider-bug { pointer-events: auto; width: clamp(62px, 7vw, 92px); aspect-ratio: 120 / 140; margin-top: -6px; padding: 0; border: 0; background: none; cursor: pointer;
   color: #c0392b; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); transition: transform .3s var(--ease); }
 .spider-bug:hover { transform: scale(1.08); }
+.spider-bug.is-3d { --bw: clamp(118px, 12vw, 180px); width: var(--bw); aspect-ratio: auto; margin-top: calc(var(--bw) * var(--k, .4) * -1); transform-origin: 50% 0;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .4)); animation: sp-drop .9s var(--ease) backwards; }
+.spider-bug.is-3d:hover { transform: scale(1.05); }
+.spider-3d { display: block; width: 100%; height: auto; }
+@keyframes sp-drop { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
 .spider-bug .l { transform-box: fill-box; animation: sp-leg 2.4s ease-in-out infinite; }
 .spider-bug .l1, .spider-bug .r1 { transform-origin: 100% 50%; } .spider-bug .r1, .spider-bug .r2, .spider-bug .r3, .spider-bug .r4 { transform-origin: 0 50%; }
 .spider-bug .l2, .spider-bug .r3 { animation-delay: -.6s; } .spider-bug .l3, .spider-bug .r2 { animation-delay: -1.2s; } .spider-bug .l4, .spider-bug .r4 { animation-delay: -1.8s; }
@@ -624,6 +629,6 @@ html.day .spider-thread { background: linear-gradient(rgba(29, 33, 36, .1), rgba
 @keyframes sp-leg { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(9deg); } }
 .spider-bug .eyes { animation: sp-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes sp-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-@media (prefers-reduced-motion: reduce) { .spider-bug .l, .spider-bug .eyes { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spider-bug .l, .spider-bug .eyes, .spider-bug.is-3d { animation: none; } }
 @media print { .spider { display: none; } }
 @media (max-width: 900px) { .sky-day .nav:not(.is-scrolled) .mode-toggle [data-m="night"] { color: #fff !important; } }

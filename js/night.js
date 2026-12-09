@@ -841,14 +841,14 @@ ${M('─────────────────────────
   ${C('sashwat')}            the creator\u2019s code
   ${C('rm -rf /')}           deletes the server (don\u2019t panic)
   ${C('friday deploy')}      try it. you\u2019ll see.
-  ${C('spider')}             a friendly neighbourhood spider 🕷 follows you down
+  ${C('spider')}             your friendly neighbourhood Spider-Man 🕷 drops in
   ${C('sudo make me a sandwich')} · ${C('xyzzy')} · ${C('42')}
 ${M('─────────────────────────────────────────────────────────────')}
 ${M('also: sky day | night | dawn | sunset | live')}
 ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; },
       avengers: () => secrets.avenger(),
-      spider: () => { toggleSpider(); return spiderOn() ? `🕷 spider mode on. it follows you as you scroll. click it and see.` : 'spider mode off. it went back to its web.'; },
-      spiderman: () => { if (!spiderOn()) toggleSpider(); return `the famous one is busy (and trademarked). his cousin from Nepal showed up instead 🕷\n${M('scroll down — he\u2019ll follow. type spider to send him home.')}`; },
+      spider: () => { toggleSpider(); return spiderOn() ? `🕷 spider mode on. Spider-Man follows you as you scroll. click him and see.` : 'spider mode off. he swung back home. 🕸'; },
+      spiderman: () => { if (!spiderOn()) toggleSpider(); return `🕷 your friendly neighbourhood Spider-Man is here.\n${M('scroll down — he\u2019ll follow. click him for a spin. type spider to send him home.')}`; },
       xyzzy: () => 'nothing happens. (it’s an old adventure-game thing. you’re clearly a person of culture.)',
       42: () => 'yes. but what was the question?',
       'friday deploy': () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); return 'NO.'; },
@@ -956,7 +956,8 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     };
     window.__cheat = cheat; window.__toast = toast;
 
-    /* ---- spider mode: an original little spider that hangs from a thread and follows the scroll ---- */
+    /* ---- spider mode: Spider-Man (3D, js/spider3d.js) hangs from a thread and follows the scroll.
+       the little svg spider below shows while the model loads, and stays if WebGL is missing ---- */
     const spiderOn = () => { try { return localStorage.getItem('spider') === '1'; } catch (e) { return !!$('#spider'); } };
     let spiderLoop = null;
     const SPIDER_SVG = `<svg viewBox="0 0 120 140" width="100%" height="100%" aria-hidden="true">
@@ -980,22 +981,33 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
       if ($('#spider')) return;
       const el = document.createElement('div');
       el.id = 'spider'; el.className = 'spider';
-      el.innerHTML = `<div class="spider-web">${WEB_SVG}</div><div class="spider-rig"><div class="spider-thread"></div><button type="button" class="spider-bug" aria-label="Spider — click me">${SPIDER_SVG}</button></div>`;
+      el.innerHTML = `<div class="spider-web">${WEB_SVG}</div><div class="spider-rig"><div class="spider-thread"></div><button type="button" class="spider-bug" aria-label="Spider-Man — click me">${SPIDER_SVG}</button></div>`;
       document.body.appendChild(el);
       const rig = el.querySelector('.spider-rig'), thread = el.querySelector('.spider-thread'), bug = el.querySelector('.spider-bug');
       const pupils = [...el.querySelectorAll('.pupil')];
+      let s3 = null;
+      if (window.WebGLRenderingContext) import('/js/spider3d.js?v=1').then(async (m) => {
+        const cv = document.createElement('canvas');
+        cv.className = 'spider-3d';
+        const api = await m.create(cv, { reduced });
+        if (el._gone) { api.dispose(); return; }
+        bug.style.setProperty('--k', (api.attach / api.aspect).toFixed(4));
+        bug.replaceChildren(cv); bug.classList.add('is-3d');
+        s3 = el._s3 = api;
+      }).catch(() => {});
       let len = 0, ang = 0, zipUntil = 0, mx2 = innerWidth / 2, my2 = innerHeight / 2;
       const onMove = (e) => { mx2 = e.clientX; my2 = e.clientY; };
       addEventListener('pointermove', onMove, { passive: true });
       bug.addEventListener('click', () => {
-        zipUntil = performance.now() + 1100; toast(pick(['thwip! 🕸', 'hey! that tickles', 'back to the web…', 'I fix bugs. I am not one.']));
+        zipUntil = performance.now() + 1100; s3?.spin();
+        toast(pick(['thwip! 🕸', 'hey! that tickles', 'back to the web…', 'I fix bugs. I am not one.', 'with great power comes great uptime']));
       });
       requestAnimationFrame(() => el.classList.add('in'));
       const tick = () => {
         if (!$('#spider')) return;
         const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = scrollY / max;
         const zip = performance.now() < zipUntil;
-        const target = zip ? 0 : 70 + p * (innerHeight * (innerWidth < 700 ? 0.6 : 0.68));
+        const target = zip ? 0 : (s3 && innerWidth < 700 ? 125 : 70) + p * (innerHeight * (innerWidth < 700 ? 0.55 : 0.68));
         const prev = len; len = lerp(len, target, zip ? 0.18 : 0.07);
         const v = len - prev;
         ang = lerp(ang, Math.max(-22, Math.min(22, -v * 1.6)) + Math.sin(performance.now() / 900) * 3, 0.08);
@@ -1003,7 +1015,8 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
         rig.style.transform = `rotate(${ang}deg)`;
         bug.classList.toggle('moving', Math.abs(v) > 0.6);
         const r = bug.getBoundingClientRect(), dx = mx2 - (r.left + r.width / 2), dy = my2 - (r.top + r.height * 0.63), d = Math.hypot(dx, dy) || 1;
-        pupils.forEach((pp) => pp.setAttribute('transform', `translate(${(dx / d * 2.6).toFixed(2)} ${(dy / d * 2.6).toFixed(2)})`));
+        if (s3) { const c = (x) => Math.max(-1, Math.min(1, x)); s3.frame(c(dx / (innerWidth * 0.45)), c(dy / (innerHeight * 0.5)), v); }
+        else pupils.forEach((pp) => pp.setAttribute('transform', `translate(${(dx / d * 2.6).toFixed(2)} ${(dy / d * 2.6).toFixed(2)})`));
         spiderLoop = requestAnimationFrame(tick);
       };
       tick();
@@ -1011,7 +1024,8 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     };
     const unmountSpider = () => {
       const el = $('#spider'); if (!el) return;
-      el.classList.remove('in'); el._off?.(); cancelAnimationFrame(spiderLoop);
+      el._gone = true; el.classList.remove('in'); el._off?.(); cancelAnimationFrame(spiderLoop);
+      el._s3?.dispose();
       setTimeout(() => el.remove(), 600);
     };
     const toggleSpider = () => {
@@ -1029,7 +1043,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
       chiya: ['☕ chiya', () => { rain(['☕'], 18); toast('☕ chiya is ready'); }],
       everest: ['🏔 everest', (e) => { switchMode('dawn', e); meteors(20); toast('🏔 summit reached'); scrollTo({ top: 0, behavior: 'smooth' }); }],
       friday: ['🫨 friday deploy', () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); toast('friday deploy? <b>NO.</b>'); }],
-      spider: ['🕷 spider', () => { toggleSpider(); toast(spiderOn() ? '🕷 spider mode — scroll down' : '🕸 spider went home'); }],
+      spider: ['🕷 spider', () => { toggleSpider(); toast(spiderOn() ? '🕷 spider mode — scroll down' : '🕸 Spider-Man swung home'); }],
       term: ['&gt;_ terminal', () => openT()],
     };
     const MODES = [['live', '⟳ live'], ['day', '☀ day'], ['dawn', '🌄 dawn'], ['sunset', '🌇 sunset'], ['night', '☾ night']];
