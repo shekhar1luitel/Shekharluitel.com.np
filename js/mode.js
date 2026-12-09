@@ -45,15 +45,19 @@
     + 'html.day .mode-toggle [data-m="day"]{background:#b45a1e;color:#fbf8f2;opacity:1}'
     + '.nav .mode-toggle + .nav-cv{margin-left:.6rem}'
     + '.mode-toggle--float{position:fixed;top:14px;right:14px;z-index:70;background:rgba(10,14,22,.8);color:#f4f1ea;backdrop-filter:blur(8px)}'
-    + '@media (max-width:900px){.nav .mode-toggle{margin-left:auto}.nav .mode-toggle + .nav-cv{margin-left:.4rem}.mode-toggle button{width:26px}}'
+    + '.mode-toggle button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.mode-toggle button:active{transform:scale(.88)}'
+    + '@media (max-width:900px){.nav .mode-toggle{margin-left:auto;padding:0;border:0;background:none}.nav .mode-toggle + .nav-cv{margin-left:.5rem}'
+    + 'html:not(.day) .mode-toggle [data-m="night"],html.day .mode-toggle [data-m="day"]{display:none}'
+    + '.mode-toggle button{width:40px;height:40px;font-size:18px;opacity:1;border:1px solid var(--line,rgba(128,128,128,.3));background:rgba(128,128,128,.1)!important;color:inherit!important;transition:transform .15s}'
+    + 'html:not(.day) .mode-toggle [data-m="day"]{color:#ffd9b3!important}html.day .mode-toggle [data-m="night"]{color:#1d2124!important}}'
     + '@media print{.mode-toggle{display:none}}';
 
   function mount() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var t = document.createElement('div');
     t.className = 'mode-toggle'; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Day or night mode');
-    t.innerHTML = '<button type="button" data-m="day" title="Morning mode" aria-label="Morning mode">☀</button>'
-      + '<button type="button" data-m="night" title="Night mode" aria-label="Night mode">☾</button>';
+    t.innerHTML = '<button type="button" data-m="day" title="Switch to morning" aria-label="Switch to morning mode">☀</button>'
+      + '<button type="button" data-m="night" title="Switch to night" aria-label="Switch to night mode">☾</button>';
     var nav = document.querySelector('.nav'), cv = nav && nav.querySelector('.nav-cv');
     if (nav && cv) nav.insertBefore(t, cv);
     else { t.classList.add('mode-toggle--float'); document.body.appendChild(t); }
