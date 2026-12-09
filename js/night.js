@@ -723,6 +723,20 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return 'opening your email client. best command you’ve typed today.';
       },
       sashwat: () => { meteors(30); return `${C('you found the creator’s code.')}\nSashwat UM is where I teach on YouTube → ${L('https://www.youtube.com/@sashwat_um', 'youtube.com/@sashwat_um')}\n${M('subscribing gives +10 karma. scientifically proven.')}`; },
+      123: () => `${C('✦ cheat sheet unlocked')} ${M('— you clearly know the owner.')}
+${M('─────────────────────────────────────────────────────────────')}
+  ${C('↑↑↓↓←→←→BA')}         ${M('(press on the page, not here)')} meteor shower
+  ${C('iddqd')}              god mode + meteors
+  ${C('momo')}               it rains momos 🥟
+  ${C('chiya')}              brews tea, step by step ☕
+  ${C('everest')}            summit at dawn 🏔
+  ${C('hire shekhar')}       opens an email to Shekhar
+  ${C('sashwat')}            the creator\u2019s code
+  ${C('rm -rf /')}           deletes the server (don\u2019t panic)
+  ${C('friday deploy')}      try it. you\u2019ll see.
+  ${C('sudo make me a sandwich')} · ${C('xyzzy')} · ${C('42')}
+${M('─────────────────────────────────────────────────────────────')}
+${M('also: sky day | night | dawn | sunset | live')}`,
       xyzzy: () => 'nothing happens. (it’s an old adventure-game thing. you’re clearly a person of culture.)',
       42: () => 'yes. but what was the question?',
       'friday deploy': () => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); return 'NO.'; },
