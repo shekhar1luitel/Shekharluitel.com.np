@@ -6,35 +6,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(pointer: fine)').matches;
   const body = document.body;
   const rand = (a, b) => a + Math.random() * (b - a);
   const lerp = (a, b, t) => a + (b - a) * t;
-
-  /* ---------------- loader + split text ---------------- */
-  $$('.split').forEach((el) => {
-    const txt = el.textContent.trim();
-    el.textContent = '';
-    [...txt].forEach((c, i) => {
-      const s = document.createElement('span');
-      s.className = 'ch';
-      s.textContent = c;
-      s.style.transitionDelay = `${0.05 * i + (el.classList.contains('split--italic') ? 0.25 : 0)}s`;
-      el.appendChild(s);
-    });
-  });
-
-  const started = performance.now();
-  const reveal = () => {
-    const wait = reduced ? 0 : Math.max(0, 1400 - (performance.now() - started));
-    setTimeout(() => {
-      body.classList.remove('is-loading');
-      setTimeout(() => body.classList.add('is-ready'), reduced ? 0 : 250);
-    }, wait);
-  };
-  if (document.readyState === 'complete') reveal();
-  else addEventListener('load', reveal);
-  setTimeout(reveal, 3500); // never hold the page hostage
 
   /* ---------------- nepal clock ---------------- */
   const npTime = () => new Date(Date.now() + (5 * 60 + 45) * 60000 + new Date().getTimezoneOffset() * 60000);
@@ -54,89 +28,71 @@
   };
   tick(); setInterval(tick, 20000);
 
-  /* ---------------- cursor ---------------- */
-  if (finePointer && !reduced) {
-    const dot = $('.cursor-dot'), ring = $('.cursor-ring');
-    let x = -100, y = -100, rx = -100, ry = -100;
-    body.classList.add('has-cursor');
-    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
-    const loop = () => {
-      rx = lerp(rx, x, 0.18); ry = lerp(ry, y, 0.18);
-      dot.style.transform = `translate(${x}px,${y}px)`;
-      ring.style.transform = `translate(${rx}px,${ry}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    document.addEventListener('pointerover', (e) => {
-      ring.classList.toggle('is-hover', !!e.target.closest('a, button, input'));
+  /* ---------------- navigation and entry animations ---------------- */
+  const nav = $('.nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const burger = $('#nav-burger');
+  const navLinks = $$('.nav-links a');
+  const mobile = matchMedia('(max-width: 900px)');
+  const setMenu = (open) => {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    body.style.overflow = open ? 'hidden' : '';
+  };
+  if (burger) {
+    body.classList.add('has-menu');
+    burger.hidden = false;
+    burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    navLinks.forEach((link) => link.addEventListener('click', () => {
+      if (!nav.classList.contains('is-open')) return;
+      setMenu(false);
+      if (link.hash && link.pathname === location.pathname) {
+        const section = document.getElementById(link.hash.slice(1));
+        if (section) {
+          section.tabIndex = -1;
+          section.focus({ preventScroll: true });
+        }
+      }
+    }));
+    addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+      setMenu(false);
+      burger.focus();
     });
-    document.addEventListener('mouseleave', () => { x = y = -100; });
+    mobile.addEventListener('change', (event) => {
+      if (!event.matches && nav.classList.contains('is-open')) setMenu(false);
+    });
   }
 
-  /* ---------------- nav ---------------- */
-  const nav = $('.nav');
-  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const burger = $('#nav-burger');
-  burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', open);
-    body.style.overflow = open ? 'hidden' : '';
-  });
-  $$('.nav-links a').forEach((a) => a.addEventListener('click', () => {
-    nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); body.style.overflow = '';
-  }));
-  const navMap = new Map($$('.nav-links a').map((a) => [a.getAttribute('href').slice(1), a]));
-  const navIO = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    navMap.forEach((a) => a.classList.remove('is-active'));
-    navMap.get(en.target.id)?.classList.add('is-active');
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main > section[id]').forEach((s) => navIO.observe(s));
+  if ('IntersectionObserver' in window) {
+    const navMap = new Map(navLinks.filter((link) => link.hash)
+      .map((link) => [link.hash.slice(1), link]));
+    const navIO = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navMap.forEach((link, id) => {
+        const active = id === entry.target.id;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
+      });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section[id]').forEach((section) => navIO.observe(section));
 
-  /* ---------------- reveal ---------------- */
-  const revealIO = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    revealIO.unobserve(en.target);
-  }), { threshold: 0.12 });
-  $$('[data-reveal]').forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 3) * 0.08}s`;
-    revealIO.observe(el);
-  });
-
-  /* ---------------- work hover preview ---------------- */
-  const preview = $('#work-preview');
-  if (preview && finePointer) {
-    const glyph = preview.firstElementChild;
-    let px = 0, py = 0, tx = 0, ty = 0, cx = -1, cy = -1, on = false, cur = null;
-    const setRow = (row) => {
-      if (row === cur) return;
-      cur?.classList.remove('is-hover');
-      cur = row;
-      if (!row) { preview.classList.remove('is-on'); on = false; return; }
-      row.classList.add('is-hover');
-      const h = +row.dataset.hue;
-      preview.style.background =
-        `radial-gradient(circle at 30% 25%, hsl(${h} 90% 75%), transparent 60%),` +
-        `radial-gradient(circle at 80% 90%, hsl(${(h + 40) % 360} 70% 45%), transparent 55%),` +
-        `linear-gradient(135deg, hsl(${h} 45% 22%), hsl(${(h + 200) % 360} 40% 12%))`;
-      glyph.textContent = row.dataset.glyph;
-      preview.classList.add('is-on'); on = true;
-    };
-    // hit-test on move AND scroll: mouseenter/leave go stale when the page scrolls under a still mouse
-    const hit = () => setRow(cx < 0 ? null : document.elementFromPoint(cx, cy)?.closest('.work-row') || null);
-    addEventListener('scroll', hit, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => { cx = cy = -1; hit(); });
-    addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; tx = cx + 170; ty = cy; hit(); }, { passive: true });
-    const follow = () => {
-      if (on || preview.classList.contains('is-on')) {
-        px = lerp(px, tx, 0.12); py = lerp(py, ty, 0.12);
-        preview.style.left = `${px}px`; preview.style.top = `${py}px`;
-      } else { px = tx; py = ty; }
-      requestAnimationFrame(follow);
-    };
-    follow();
+    if (!reduced) {
+      const revealIO = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        revealIO.unobserve(entry.target);
+      }), { threshold: 0.12 });
+      $$('[data-reveal]').forEach((el, i) => {
+        el.classList.add('will-reveal');
+        el.style.transitionDelay = `${(i % 3) * 0.08}s`;
+        revealIO.observe(el);
+      });
+    }
   }
 
   /* ---------------- shared canvas helpers ---------------- */
@@ -174,14 +130,15 @@
       setTimeout(() => window.__modeFx?.(), 350);
       $$('.cheatbar [data-mode]').forEach((b) => b.classList.toggle('is-on', b.dataset.mode === (val || 'live')));
     };
-    if (document.startViewTransition && !reduced) document.startViewTransition(go);
+    if (reduced) go();
+    else if (document.startViewTransition) document.startViewTransition(go);
     else { root.classList.add('mode-anim'); go(); setTimeout(() => root.classList.remove('mode-anim'), 1000); }
   };
   window.__switchMode = switchMode;
 
   /* ---------------- HERO: himalayan sky (live, Nepal time) ---------------- */
   (function hero() {
-    const cv = $('#sky'); if (!cv) return;
+    const cv = $('#hero-sky'); if (!cv || !cv.getContext('2d')) return;
     let ctx, W, H, stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
     let mx = 0, my = 0, smx = 0, smy = 0, hoverX = -999, hoverY = -999, running = true, t = 0;
 
@@ -304,20 +261,17 @@
       body.classList.toggle('sky-day', skyTarget.day > 0.5);
       const lab = $('#sky-phase');
       if (lab) lab.textContent = ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`;
-      const note = $('.hero-note');
-      if (note) {
-        const ph = phaseName(h);
-        note.textContent = ph === 'dawn' ? 'up before the deploys ☼'
-          : ph === 'morning' || ph === 'afternoon' ? 'builds backends, one chiya at a time ☀'
-          : ph === 'sunset' ? 'shipping before the sun goes down ◐'
-          : 'builds backends while the city sleeps ☾';
-      }
       const hint = $('#hero-hint-text');
       if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'drag across the sky to draw a constellation' : 'the stars come out after 7 PM Nepal time';
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
-    readSky(); sky = skyTarget; setInterval(() => { readSky(); window.__modeApply?.(); }, 60000);
+    readSky(); sky = skyTarget;
+    setInterval(() => {
+      readSky(reduced);
+      window.__modeApply?.();
+      if (reduced) frame(true);
+    }, 60000);
     let ridgeCols = null;
     const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
 
@@ -514,11 +468,12 @@
         }
       }
 
-      if (once !== true) requestAnimationFrame(frame);
+      if (!reduced && once !== true) requestAnimationFrame(frame);
     };
     window.__skyDraw = () => frame(true);
     // each mode shows off its own animation when you switch to it
     window.__modeFx = () => {
+      if (reduced) return;
       const ph = phaseName(skyTarget.h);
       if (ph === 'night' || ph === 'evening') { window.__meteors = (window.__meteors || 0) + 14; }
       else { flock(9); setTimeout(() => flock(6), 1400); }
@@ -558,19 +513,25 @@
         drawn.push(current);
       }
       current = null;
+      if (reduced) frame(true);
     };
     addEventListener('pointerup', finish);
     addEventListener('pointercancel', finish);
 
     build();
-    let rT; new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(build, 120); }).observe(cv);
-    visibleWatch(heroEl, (v) => { const was = running; running = v; if (v && !was) frame(); });
+    let rT;
+    new ResizeObserver(() => {
+      clearTimeout(rT);
+      rT = setTimeout(() => { build(); if (reduced) frame(true); }, 120);
+    }).observe(cv);
+    if (!reduced) visibleWatch(heroEl, (v) => { const was = running; running = v; if (v && !was) frame(); });
     frame();
   })();
 
   /* ---------------- STACK: constellation map ---------------- */
   (function constellations() {
-    const cv = $('#constellations'); if (!cv) return;
+    const cv = $('#constellations'); if (!cv || !cv.getContext('2d')) return;
+    cv.closest('.sky-stage').hidden = false;
     const card = $('#star-card');
     const groups = [
       { name: 'Backend', x: 0.2, y: 0.3, stars: [
@@ -627,8 +588,8 @@
       dust = Array.from({ length: Math.round((W * H) / 2600) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(0.2, 0.9), ph: rand(0, 6.28) }));
     };
 
-    const frame = () => {
-      if (!running) return;
+    const frame = (once) => {
+      if (!running && once !== true) return;
       t += 1 / 60; ignite = Math.min(all.length + 4, ignite + (reduced ? 99 : 0.3));
       ctx.clearRect(0, 0, W, H);
       for (const d of dust) {
@@ -678,17 +639,26 @@
           ctx.fillText(s.n, s.x + r + 7, s.y + 4);
         }
       }
-      requestAnimationFrame(frame);
+      if (!reduced) requestAnimationFrame(frame);
     };
 
-    const pos = (e) => { const r = cv.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; };
+    const pos = (e) => {
+      const r = cv.getBoundingClientRect();
+      hx = e.clientX - r.left; hy = e.clientY - r.top;
+      if (reduced) frame(true);
+    };
     cv.addEventListener('pointermove', pos);
     cv.addEventListener('pointerdown', pos);
     cv.addEventListener('pointerleave', () => { hx = hy = -999; });
 
     layout();
-    let rT; new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(layout, 120); }).observe(cv);
-    visibleWatch(cv, (v) => { const was = running; running = v; if (v && !was) frame(); });
+    let rT;
+    new ResizeObserver(() => {
+      clearTimeout(rT);
+      rT = setTimeout(() => { layout(); if (reduced) frame(true); }, 120);
+    }).observe(cv);
+    if (reduced) frame(true);
+    else visibleWatch(cv, (v) => { const was = running; running = v; if (v && !was) frame(); });
   })();
 
   /* ---------------- terminal (press ~) ----------------
@@ -698,6 +668,7 @@
     if (!$('#term')) document.body.insertAdjacentHTML('beforeend', `<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden><div class="term-box"><div class="term-bar"><span></span><span></span><span></span><b>shekhar@nepal: ~</b><button type="button" id="term-close" aria-label="Close terminal">esc</button></div><div class="term-out" id="term-out"></div><form class="term-in" id="term-form"><label for="term-input">$</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type help"></form></div></div>`);
     if (!$('#term-fab')) document.body.insertAdjacentHTML('beforeend', '<button type="button" class="term-fab" id="term-fab" aria-label="Open terminal">&gt;_</button>');
     const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
+    $$('#term-open, #term-fab').forEach((button) => { button.hidden = false; });
     const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const print = (h) => { out.insertAdjacentHTML('beforeend', h + '\n'); out.scrollTop = out.scrollHeight; };
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -877,7 +848,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
       [/where|location|live|from/, () => 'Biratnagar and Lalitpur, Nepal. 26.45°N, 87.27°E. the mountains in the header are (artistically) real.'],
       [/github|source|repo|code/, () => 'most of my code lives in private company orgs. this site’s code? view-source. I won’t stop you.'],
       [/linkedin/, () => `${L('https://www.linkedin.com/in/shekhar-luitel33/', 'linkedin.com/in/shekhar-luitel33')} — 600+ followers, mostly Atlassian community folks.`],
-      [/atlassian|jira|confluence|bitbucket|community/, () => 'regular at Atlassian Community Kathmandu & ACE Lalitpur. I also volunteer sometimes. scroll to "out in the community".'],
+      [/atlassian|jira|confluence|bitbucket|community/, () => 'regular at Atlassian Community Kathmandu & ACE Lalitpur. I also volunteer sometimes. scroll to "Community".'],
       [/joke|funny|lol|haha/, () => pick(['why do backend devs hate nature? too many bugs and no logs.', 'a SQL query walks into a bar, goes up to two tables and asks: "can I JOIN you?"', 'there are 10 kinds of people: those who understand binary, and those who don’t.'])],
       [/\b(love|marry|date)\b/, () => 'flattered. but I’m in a committed relationship with my terminal.'],
       [/thank/, () => 'anytime. 🙏'],

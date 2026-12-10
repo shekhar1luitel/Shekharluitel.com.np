@@ -17,6 +17,19 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("ads.txt");
+  eleventyConfig.addPassthroughCopy("index.html");
+  eleventyConfig.addPassthroughCopy("404.html");
+  eleventyConfig.addPassthroughCopy("blog");
+  eleventyConfig.addPassthroughCopy("resume");
+  eleventyConfig.addPassthroughCopy("feed.xml");
+  eleventyConfig.addPassthroughCopy("robots.txt");
+  eleventyConfig.addPassthroughCopy("sitemap.xml");
+  eleventyConfig.addPassthroughCopy("llms.txt");
+  eleventyConfig.addPassthroughCopy(".nojekyll");
+
+  for (const path of ["README.md", "content/pages/index.md", "content/pages/resume.md", "feed.xml.njk", "robots.njk"]) {
+    eleventyConfig.ignores.add(path);
+  }
   eleventyConfig.addWatchTarget("assets/css/");
   eleventyConfig.addWatchTarget("assets/js/");
 

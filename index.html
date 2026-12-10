@@ -4,8 +4,8 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3799837880388047" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-3799837880388047">
   <meta charset="utf-8">
-  <script src="/js/mode.js?v=3"></script>
   <meta name="theme-color" content="#0a0e16">
+  <script src="/js/mode.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shekhar Luitel · Full Stack Developer (PHP, Laravel, Symfony, React, MySQL)</title>
   
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Mansalva&family=Kalam:wght@300;400;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- SEO & Social Meta Tags -->
-  <meta name="description" content="Portfolio of Shekhar Luitel — Full Stack Developer (Mid Backend - Jr. Frontend) at Veda App with 3+ years of production experience specializing in PHP, Laravel, Symfony, React, MySQL, and scalable RESTful APIs.">
+  <meta name="description" content="Shekhar Luitel is a backend-focused full stack developer in Nepal. Explore his work on school management APIs, inventory workflows, and exam preparation platforms.">
   <meta name="keywords" content="Shekhar Luitel, Full Stack Developer, Backend Developer, Laravel, Symfony, PHP, React, MySQL, RESTful APIs, Veda App, Aabhyas, Nepal, Biratnagar, Lalitpur">
   <meta name="author" content="Shekhar Luitel">
   <meta name="robots" content="index, follow">
@@ -43,7 +43,7 @@
   <link rel="alternate" type="application/rss+xml" title="Shekhar Luitel — RSS Feed" href="/feed.xml">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/night.css?v=13">
+  <link rel="stylesheet" href="/css/night.css?v=14">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -94,17 +94,8 @@
   }
   </script>
 </head>
-<body class="is-loading">
-
-  <!-- Loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <span class="loader-word">namaste</span>
-    <span class="loader-sub">नमस्ते · loading the night sky</span>
-  </div>
-
-  <!-- Cursor + grain -->
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Nav -->
@@ -112,67 +103,108 @@
     <a href="#top" class="nav-mark" aria-label="Shekhar Luitel — home">
       <span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span>
     </a>
-    <nav aria-label="Primary">
+    <nav id="primary-nav" aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="#letter">About</a></li>
-        <li><a href="#sky">Stack</a></li>
-        <li><a href="#logbook">Logbook</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#community">Community</a></li>
+        <li><a href="#letter">About</a></li>
+        <li><a href="#logbook">Experience</a></li>
+        <li><a href="#sky">Stack</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a href="/resume/" class="nav-cv" target="_blank" rel="noopener">CV ↗</a>
-    <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <a href="/resume/" class="nav-cv">Résumé</a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" hidden><span></span><span></span></button>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
-      <canvas id="sky" class="hero-canvas" aria-hidden="true"></canvas>
+      <canvas id="hero-sky" class="hero-canvas" aria-hidden="true"></canvas>
 
       <div class="hero-meta hero-meta--tl">
-        <span>26.45°N · 87.27°E</span>
-        <span>Biratnagar ↔ Lalitpur, Nepal</span>
+        <span>Biratnagar / Lalitpur, Nepal</span>
       </div>
       <div class="hero-meta hero-meta--tr">
-        <span id="hero-clock">--:--</span>
-        <span id="sky-phase">live sky · Nepal time</span>
+        <span id="hero-clock"></span>
+        <span id="sky-phase">Nepal time</span>
       </div>
 
       <div class="hero-copy">
-        <p class="hero-kicker"><span class="pulse"></span> Full Stack Developer · Veda App (वेद)</p>
-        <h1 class="hero-title" aria-label="Shekhar Luitel">
-          <span class="split">Shekhar</span>
-          <span class="split split--italic">Luitel</span>
-        </h1>
-        <p class="hero-note hand">builds backends while the city sleeps ☾</p>
-        <p class="hero-lede">
-          3+ years shipping production <em>PHP, Laravel, Symfony, React &amp; MySQL</em> —
-          APIs and multi-tenant systems used by hundreds of schools across Nepal.
-        </p>
+        <p class="hero-kicker">Backend-focused full stack developer</p>
+        <h1 class="hero-title">Shekhar <em>Luitel</em></h1>
+        <p class="hero-lede">I build APIs and multi-tenant software at Veda App, an education platform used by hundreds of schools across Nepal.</p>
+        <div class="hero-actions">
+          <a class="hero-link hero-link--primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="hero-link" href="/resume/">View résumé <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      <div class="hero-hint">
-        <span class="hint-line"></span>
-        <span id="hero-hint-text">drag across the sky to draw a constellation</span>
-      </div>
-      <a href="#letter" class="hero-scroll" aria-label="Scroll down">scroll<span></span></a>
+      <div class="hero-hint" aria-hidden="true"><span id="hero-hint-text"></span></div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>PHP 8</span><i>✦</i><span>Laravel</span><i>✦</i><span>Symfony</span><i>✦</i><span>React</span><i>✦</i><span>MySQL</span><i>✦</i><span>REST APIs</span><i>✦</i><span>Multi-tenant SaaS</span><i>✦</i><span>Arch Linux</span><i>✦</i>
-        <span>PHP 8</span><i>✦</i><span>Laravel</span><i>✦</i><span>Symfony</span><i>✦</i><span>React</span><i>✦</i><span>MySQL</span><i>✦</i><span>REST APIs</span><i>✦</i><span>Multi-tenant SaaS</span><i>✦</i><span>Arch Linux</span><i>✦</i>
+    <dl class="portfolio-facts" aria-label="Career at a glance">
+      <div><dt>Experience</dt><dd>3+ years in production</dd></div>
+      <div><dt>Specialty</dt><dd>REST APIs &amp; multi-tenant systems</dd></div>
+      <div><dt>Core stack</dt><dd>PHP, Laravel, Symfony, React &amp; MySQL</dd></div>
+    </dl>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="work-heading">Selected <em>work</em></h2>
+        <p class="section-sub">Production systems I’ve helped build across school management, inventory and exam preparation.</p>
       </div>
-    </div>
+
+      <div class="project-grid">
+        <article class="project-card project-card--veda">
+          <div class="project-card-heading">
+            <p class="project-category">Education SaaS <span class="project-glyph" aria-hidden="true" lang="ne">वेद</span></p>
+            <h3>Veda App</h3>
+          </div>
+          <p class="project-summary">I built REST APIs behind attendance, exams and fees for schools using Veda’s web, iOS and Android apps.</p>
+          <ul class="project-stack" aria-label="Technologies"><li>PHP</li><li>CodeIgniter</li><li>Laravel</li><li>MySQL</li><li>Redis</li></ul>
+          <details class="project-details">
+            <summary>Engineering details</summary>
+            <p>I worked on tenant-scoped access, query tuning and background jobs. For fee collection, I integrated ConnectIPS with signed requests and transaction handling that prevents duplicate charges. For exam results, SQL aggregation and caching helped generate report cards on demand.</p>
+          </details>
+          <a class="project-link" href="https://veda-app.com">Visit Veda App <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project-card project-card--inventory">
+          <div class="project-card-heading">
+            <p class="project-category">Multi-tenant ERP <span class="project-glyph" aria-hidden="true">ERP</span></p>
+            <h3>Inventory Symphony</h3>
+          </div>
+          <p class="project-summary">I helped build procurement and stock workflows for institutions managing inventory across departments.</p>
+          <ul class="project-stack" aria-label="Technologies"><li>Symfony</li><li>React</li><li>MySQL</li></ul>
+          <details class="project-details">
+            <summary>Engineering details</summary>
+            <p>The system keeps each institution’s data separate and tracks requisitions through approval, purchasing and departmental stock allocation. Audit trails record those changes.</p>
+          </details>
+          <a class="project-link" href="https://inventory.ingrails.com">Visit Inventory Symphony <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project-card project-card--aabhyas">
+          <div class="project-card-heading">
+            <p class="project-category">Exam preparation <span class="project-glyph" aria-hidden="true" lang="ne">अ</span></p>
+            <h3>Aabhyas</h3>
+          </div>
+          <p class="project-summary">I helped build an exam-prep platform for Loksewa, engineering, medical and banking candidates in Nepal.</p>
+          <ul class="project-stack" aria-label="Technologies"><li>Laravel</li><li>React</li><li>Tailwind</li></ul>
+          <details class="project-details">
+            <summary>Engineering details</summary>
+            <p>Learners can practice with multiple-choice drills, sit timed mock exams, receive scores immediately and track their performance in a dashboard.</p>
+          </details>
+          <a class="project-link" href="https://aabhyas.app/">Visit Aabhyas <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
 
     <!-- ============ LETTER / ABOUT ============ -->
     <section class="letter-wrap" id="letter">
-      <div class="section-tag"><span>i.</span> a short letter</div>
+      <h2 class="section-tag">About me</h2>
 
       <div class="letter" data-reveal>
         <figure class="polaroid">
@@ -184,42 +216,34 @@
         <div class="letter-body">
           <p class="letter-greet hand">Hey there,</p>
           <p class="letter-lead">
-            I'm Shekhar — a developer from Nepal who likes the <em>quiet, load-bearing</em> parts of software.
-            The API that answers in 40ms. The index that turns a 9-second report into a blink.
-            The migration that runs on a Friday and nobody notices.
+            I like the work that makes software dependable, from designing API contracts to finding the database query that slows down a report.
           </p>
           <p>
-            For the last three years I've been building at <strong>Veda App (वेद)</strong> — an education platform
-            used by hundreds of schools and colleges and tens of thousands of students and parents on iOS &amp; Android.
-            I started as an intern in 2023 while finishing my BCA, wrote CodeIgniter endpoints, learned to love
-            <code>EXPLAIN</code>, and today work across Laravel, Symfony and React as a full stack developer
-            (mid backend, junior frontend — and honest about it).
+            I joined <strong>Veda App (वेद)</strong> in 2023 while finishing my BCA. I started with CodeIgniter endpoints and MySQL query tuning.
+            Today I build backend services in Laravel and Symfony and work with the frontend team on React portals and dashboards.
           </p>
           <p>
-            I care about clean schemas, defensive code, and API contracts that frontend and mobile teams actually enjoy using.
-            Outside work: Arch Linux / Omarchy tinkering, Atlassian community events in Kathmandu, and videos on
-            <a href="https://www.youtube.com/@sashwat_um" target="_blank" rel="noopener">Sashwat UM</a>.
+            Outside work, I use Arch Linux and Omarchy, attend Atlassian community events in Kathmandu and share programming walkthroughs on
+            <a href="https://www.youtube.com/@sashwat_um">Sashwat UM</a>.
           </p>
           <p class="letter-sign hand">— Shekhar</p>
         </div>
-        <span class="margin-note hand">reliability first,<br>clever second →</span>
       </div>
     </section>
 
     <!-- ============ SKY / STACK ============ -->
     <section class="sky" id="sky">
       <div class="section-head">
-        <div class="section-tag"><span>ii.</span> the stack, as constellations</div>
-        <h2 class="section-title">Things I <em>navigate</em> by.</h2>
-        <p class="section-sub">Hover a star. Each cluster is a part of the stack I use every working day.</p>
+        <h2 class="section-title">Technical <em>stack</em></h2>
+        <p class="section-sub">The languages, frameworks and tools I use to build and ship software.</p>
       </div>
 
-      <div class="sky-stage">
+      <div class="sky-stage" hidden>
         <canvas id="constellations" class="sky-canvas" aria-hidden="true"></canvas>
         <aside class="star-card" id="star-card" aria-live="polite">
           <span class="star-card-group">—</span>
           <h3 class="star-card-name">Pick a star</h3>
-          <p class="star-card-desc">Move across the map. The brighter the star, the more I use it.</p>
+          <p class="star-card-desc">Hover or tap a star to explore a tool.</p>
         </aside>
       </div>
 
@@ -235,8 +259,7 @@
     <!-- ============ LOGBOOK / EXPERIENCE ============ -->
     <section class="logbook" id="logbook">
       <div class="section-head">
-        <div class="section-tag"><span>iii.</span> logbook</div>
-        <h2 class="section-title">Where I've <em>been</em>.</h2>
+        <h2 class="section-title">Work <em>experience</em></h2>
       </div>
 
       <ol class="log">
@@ -295,59 +318,10 @@
       </ol>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section class="work" id="work">
-      <div class="section-head">
-        <div class="section-tag"><span>iv.</span> selected work</div>
-        <h2 class="section-title">Systems in <em>production</em>.</h2>
-      </div>
-
-      <ul class="work-list">
-        <li>
-          <a class="work-row" href="https://veda-app.com" target="_blank" rel="noopener" data-hue="28" data-glyph="वेद">
-            <span class="work-no">01</span>
-            <span class="work-name">Veda App<em>core SaaS &amp; mobile APIs</em></span>
-            <span class="work-desc">REST services behind notices, attendance, exams and fees for hundreds of schools — Redis-cached, queue-backed, mobile-first.</span>
-            <span class="work-tags">CodeIgniter · PHP · MySQL · Redis</span>
-            <span class="work-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://inventory.ingrails.com" target="_blank" rel="noopener" data-hue="205" data-glyph="ERP">
-            <span class="work-no">02</span>
-            <span class="work-name">Inventory Symphony<em>multi-tenant ERP</em></span>
-            <span class="work-desc">Procurement, departmental stock allocation, requisition approvals and audit trails — tenant-isolated, Symfony + React.</span>
-            <span class="work-tags">Symfony · React · MySQL</span>
-            <span class="work-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://aabhyas.app/" target="_blank" rel="noopener" data-hue="150" data-glyph="अ">
-            <span class="work-no">03</span>
-            <span class="work-name">Aabhyas<em>exam prep for Nepal</em></span>
-            <span class="work-desc">A calm way to prepare for Loksewa, engineering, medical and banking exams: MCQ drills, timed mocks, instant scoring.</span>
-            <span class="work-tags">Laravel · React · Tailwind</span>
-            <span class="work-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.youtube.com/@sashwat_um" target="_blank" rel="noopener" data-hue="350" data-glyph="▶">
-            <span class="work-no">04</span>
-            <span class="work-name">Sashwat UM<em>teaching on YouTube</em></span>
-            <span class="work-desc">Programming walkthroughs and developer-workflow videos for 600+ subscribers learning to build.</span>
-            <span class="work-tags">Video · Community</span>
-            <span class="work-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-      <div class="work-preview" id="work-preview" aria-hidden="true"><span></span></div>
-    </section>
-
     <!-- ============ COMMUNITY ============ -->
     <section class="community" id="community">
       <div class="section-head">
-        <div class="section-tag"><span>v.</span> out in the community</div>
-        <h2 class="section-title">Where you'll <em>find me</em> offline.</h2>
+        <h2 class="section-title"><em>Community</em></h2>
         <p class="section-sub">A regular at Atlassian Community Kathmandu &amp; ACE Lalitpur. Sometimes in the audience, sometimes volunteering.</p>
       </div>
 
@@ -381,8 +355,7 @@
     <!-- ============ WRITING ============ -->
     <section class="writing" id="writing">
       <div class="section-head">
-        <div class="section-tag"><span>vi.</span> notes from the desk</div>
-        <h2 class="section-title">Things I <em>wrote down</em>.</h2>
+        <h2 class="section-title">Selected <em>writing</em></h2>
       </div>
 
       <div class="notes">
@@ -419,14 +392,14 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
-      <div class="section-tag"><span>vii.</span> say hello</div>
-      <p class="contact-status hand" id="contact-status">it's late in Nepal — I'm probably still coding.</p>
+      <h2 class="section-tag">Contact</h2>
+      <p class="contact-status hand" id="contact-status"></p>
       <a class="contact-big" href="mailto:shekharluitelofficial@gmail.com">
         <span>Say</span> <em>namaste</em><span class="contact-arrow">↗</span>
       </a>
       <div class="contact-grid">
         <a href="mailto:shekharluitelofficial@gmail.com"><small>email</small>shekharluitelofficial@gmail.com</a>
-        <a href="tel:+9779846684310"><small>phone / whatsapp</small>+977 9846684310</a>
+        <a href="tel:+9779846684310"><small>phone</small>+977 9846684310</a>
         <a href="https://www.linkedin.com/in/shekhar-luitel33/" target="_blank" rel="noopener"><small>linkedin</small>shekhar-luitel33 ↗</a>
         <a href="/resume/" target="_blank" rel="noopener"><small>résumé</small>full CV ↗</a>
       </div>
@@ -438,11 +411,11 @@
     <span>© 2026 Shekhar Luitel — hand-built in Nepal, no templates.</span>
     <span class="foot-links">
       <a href="/blog/">Writing</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a>
-      <button type="button" id="term-open" class="foot-term"><span class="kb-only">press <kbd>~</kbd> for a terminal</span><span class="touch-only">open the terminal &gt;_</span></button>
+      <button type="button" id="term-open" class="foot-term" hidden><span class="kb-only">press <kbd>~</kbd> for a terminal</span><span class="touch-only">open the terminal &gt;_</span></button>
     </span>
   </footer>
 
-  <button type="button" class="term-fab" id="term-fab" aria-label="Open terminal">&gt;_</button>
+  <button type="button" class="term-fab" id="term-fab" aria-label="Open terminal" hidden>&gt;_</button>
 
   <!-- Hidden terminal -->
   <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
@@ -453,6 +426,6 @@
     </div>
   </div>
 
-  <script src="/js/night.js?v=11" defer></script>
+  <script src="/js/night.js?v=12" defer></script>
 </body>
 </html>

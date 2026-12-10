@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://shekharluitel.com.np/images/ace-lalitpur-nonprofit-1.jpg">
 
   <link rel="icon" href="/images/logosashwatum.png" type="image/png">
-    <link rel="stylesheet" href="/css/night.css?v=13">
+    <link rel="stylesheet" href="/css/night.css?v=14">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,13 +122,11 @@
   </script>
 </head>
 <body class="page-hub">
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav is-scrolled">
     <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span></a>
-    <nav aria-label="Primary">
+    <nav id="primary-nav" aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/#letter">About</a></li>
         <li><a href="/#sky">Stack</a></li>
@@ -139,7 +137,7 @@
       </ul>
     </nav>
     <a href="/resume/" class="nav-cv">CV ↗</a>
-    <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" hidden><span></span><span></span></button>
   </header>
 
   <main class="hub" id="top">
@@ -285,7 +283,7 @@
     <span class="foot-links"><a href="/">Home</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a></span>
   </footer>
 
-  <script src="/js/night.js?v=11" defer></script>
+  <script src="/js/night.js?v=12" defer></script>
   <script>
   (() => {
     const q = document.getElementById('hub-q'), rows = [...document.querySelectorAll('.hub-row')];

@@ -1,6 +1,8 @@
 # ShekharLuitel.com.np
 
-A fast, classless Eleventy site for Shekhar Luitel. Content lives in Markdown, layouts use Nunjucks, and styling relies on semantic tags, custom elements, and attribute variants inspired by Adam Stoddard's "This website has no class".
+Shekhar Luitel’s portfolio uses static HTML, CSS and JavaScript. The homepage, blog and résumé live in `index.html`, `blog/` and `resume/`. The homepage’s Nepal-time sky and interactive terminal use `js/night.js`, with shared day/night preferences in `js/mode.js`.
+
+Eleventy copies those public pages and their assets into `dist/`. It also builds the additional Markdown pages, notes and project write-ups under `content/` using Nunjucks layouts.
 
 ## Project structure
 
@@ -35,11 +37,11 @@ layouts/        Base, home, page, work, and note layouts
    ```bash
    npm run build
    ```
-   Outputs a minified static site to `dist/` ready for deployment.
+   Outputs the static site to `dist/` for deployment.
 
 ## Theming
 
-The theme switcher stores the selected option in `localStorage` and updates the `<html>` element's `data-theme` and `data-resolved-theme` attributes. Available options:
+The public portfolio follows Nepal time by default. The morning and night buttons store an override in `localStorage`. The Markdown pages have a separate theme switcher that updates the `<html>` element's `data-theme` and `data-resolved-theme` attributes. Available options:
 
 - `system` (default, follows OS preference)
 - `light`
@@ -51,7 +53,8 @@ Color tokens live in `assets/css/themes.css`. Base typography, layout, and compo
 
 ## Content authoring
 
-- Create new pages in `content/pages/` with front matter specifying a layout and permalink.
+- Edit `index.html` to update the portfolio’s featured work and `blog/` to update the public writing.
+- Create additional Eleventy pages in `content/pages/` with front matter specifying a layout and permalink.
 - Add notes in `content/notes/` with `layout: note.njk`, `date`, `tags`, and `excerpt` fields.
 - Add project case studies under `content/pages/work/`, then reference them automatically via front matter (`order`, `featured`).
 
@@ -59,7 +62,7 @@ Color tokens live in `assets/css/themes.css`. Base typography, layout, and compo
 
 - Skip link, semantic landmarks, ARIA-friendly navigation with `aria-current`.
 - Inline critical CSS in the base layout to limit flash of unstyled content.
-- Atom feed (`/feed.xml`), sitemap (`/sitemap.xml` via Eleventy plugin), and social meta tags are included out of the box.
+- The public feed (`/feed.xml`) and sitemap (`/sitemap.xml`) are maintained at the repository root and copied into the build.
 
 ## Deployment
 
@@ -78,7 +81,7 @@ Color tokens live in `assets/css/themes.css`. Base typography, layout, and compo
 ## Performance targets
 
 - Keep CSS payload under ~8 KB uncompressed across `base.css`, `themes.css`, and `syntax.css`.
-- Avoid client-side frameworks. Only `assets/js/theme.js` and the lightweight tag filter script run on the client.
+- Avoid client-side frameworks. The public portfolio uses vanilla JavaScript and loads its optional 3D effect when enabled.
 
 ## License
 
