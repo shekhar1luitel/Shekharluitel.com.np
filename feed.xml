@@ -5,10 +5,19 @@
     <link>https://shekharluitel.com.np/blog/</link>
     <description>Technical publications on Atlassian community events, AI-driven DevOps, Linux workstation craft, and high-concurrency backend architecture by Shekhar Luitel.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 21:30:00 +0545</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:00:00 +0545</lastBuildDate>
     <atom:link href="https://shekharluitel.com.np/feed.xml" rel="self" type="application/rss+xml" />
     <managingEditor>shekharluitelofficial@gmail.com (Shekhar Luitel)</managingEditor>
     <webMaster>shekharluitelofficial@gmail.com (Shekhar Luitel)</webMaster>
+
+    <item>
+      <title>Beyond Time Zones: Building a Smarter System of Work for Global Teams</title>
+      <link>https://shekharluitel.com.np/blog/beyond-time-zones-system-of-work-global-teams/</link>
+      <guid isPermaLink="true">https://shekharluitel.com.np/blog/beyond-time-zones-system-of-work-global-teams/</guid>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0545</pubDate>
+      <category>Atlassian Community</category>
+      <description><![CDATA[Notes from the Atlassian Community Kathmandu session with Sumira Shrestha on how distributed teams can work across time zones through better communication, documentation, ownership, handoffs and visibility.]]></description>
+    </item>
 
     <item>
       <title>Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence &amp; Loom</title>

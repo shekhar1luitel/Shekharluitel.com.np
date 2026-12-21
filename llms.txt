@@ -65,3 +65,9 @@
 - Published: December 2026
 - Category: Career & Reflection
 - Summary: A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.
+
+### 9. Beyond Time Zones: Building a Smarter System of Work for Global Teams
+- URL: https://shekharluitel.com.np/blog/beyond-time-zones-system-of-work-global-teams/
+- Published: December 2026
+- Category: Atlassian Community
+- Summary: Notes from the Atlassian Community Kathmandu session with Sumira Shrestha on how distributed teams can work across time zones through better communication, documentation, ownership, handoffs and visibility.
