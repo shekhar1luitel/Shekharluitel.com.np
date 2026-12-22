@@ -210,6 +210,12 @@ section:not(.hero) { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); position: r
 .trek-ridge { fill: url(#trek-fade); }
 .trek-fade-top { stop-color: rgba(244, 241, 234, .09); } .trek-fade-bot { stop-color: rgba(244, 241, 234, 0); }
 .trek-trail { fill: none; stroke: var(--peach); stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; opacity: .85; }
+.trek-walk { fill: none; stroke: var(--peach); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: .55; }
+.trek.in .trek-walk { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.45, .05, .25, 1) .3s; }
+.trek .camp:last-child .camp-pin::after { transform-origin: 0 100%; }
+.trek.will-reveal:not(.in) .camp:last-child .camp-pin::after { transform: scaleX(0); }
+.trek.in .camp:last-child .camp-pin::after { transition: transform .5s var(--ease) 2.8s; }
+@media (prefers-reduced-motion: reduce) { .trek-walk { stroke-dashoffset: 0; } }
 .trek-camps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .camp { position: relative; padding: calc(var(--th) + 1.4rem) .8rem 0; text-align: center; }
 .camp::before { /* drop line from the camp down to its label */
