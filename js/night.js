@@ -776,7 +776,7 @@
         const rows = [['whoami', 'who is this guy'], ['stack', 'what he works with'], ['work', 'things he shipped'], ['writing', 'the blog'],
           ['contact', 'how to reach him'], ['resume', 'the boring PDF version'], ['neofetch', 'system info, obviously'],
           ['sky', 'day|night|dawn|sunset|live'], ['weather', 'live, or try: weather haze'],
-          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal']];
+          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal'], ['patro', 'this month, Nepali calendar']];
         const list = rows.map(([c, d]) => `  ${C(c)}${' '.repeat(Math.max(1, 10 - c.length))}${d}`);
         return `${M('things you can type:')}
 ${list.join('\n')}
@@ -835,6 +835,19 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return `${M('the route. altitude = how deep i go. (scroll to "Technical stack" for the pretty version)')}\n\n${rows.join('\n')}\n\n${M('       Kathmandu valley, 1,400 m: where every project starts.')}`;
       },
       route: () => cmds.trek(),
+      patro: () => {
+        const t = npTime(), b = bsDate(t);
+        if (!b) return 'my patro only covers 2083–2084 BS. time to buy a new calendar.';
+        const len = BS.m[b.y - BS.y0][b.m], first = (t.getDay() - (b.d - 1) % 7 + 7) % 7; // weekday of day 1 (0 = Aaitabar)
+        const cells = Array(first).fill('   ').concat(Array.from({ length: len }, (_, i) => {
+          const n = devDigits(i + 1).padStart(2, ' ').padStart(3, ' ');
+          return i + 1 === b.d ? C(n) : n;
+        }));
+        const weeks = []; for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7).join(' '));
+        const fest = festFor(b);
+        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n${M(['आ', 'सो', 'मं', 'बु', 'बि', 'शु', 'श'].map((d) => d.padStart(3, ' ')).join(' '))}\n${weeks.join('\n')}\n${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
+      },
+      calendar: () => cmds.patro(), cal: () => cmds.patro(),
       moon: () => {
         const p = window.__sun?.moon(); if (p == null) return 'no sky on this page. try the homepage.';
         const lit = moonLit(p), age = p * 29.53, name = moonName(p);
