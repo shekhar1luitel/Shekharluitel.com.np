@@ -24,6 +24,11 @@
     return null;
   };
   const devDigits = (n) => String(n).replace(/\d/g, (c) => '०१२३४५६७८९'[c]);
+  // holidays fixed to a Bikram Sambat date (lunar ones like Dashain move, so they're left out)
+  const FEST = { '0-1': 'naya barsha! it’s Nepali New Year today.', '1-15': 'it’s Republic Day in Nepal today.', '2-15': 'it’s Asar 15: rice planting and dahi chiura across Nepal today.',
+    '5-3': 'it’s Constitution Day in Nepal today.', '8-27': 'it’s Prithvi Jayanti, National Unity Day in Nepal.', '9-1': 'happy Maghe Sankranti: chaku, til and ghee in every kitchen today.', '10-7': 'it’s Democracy Day in Nepal today.' };
+  const festFor = (b) => (b ? FEST[`${b.m}-${b.d}`] || '' : '');
+  window.__bs = { date: bsDate, fest: festFor };
   const bsText = (t) => { const b = bsDate(t); return b ? `${BS_EN[b.m]} ${b.d}, ${b.y} BS` : ''; };
   const statusFor = (h) => {
     if (h < 6) return "it's the middle of the night in Nepal — either asleep or chasing a bug.";
@@ -326,7 +331,8 @@
       const wxTxt = wx && !wx.demo ? ` · ${wx.temp}°C, ${wx.label}` : wx?.demo ? ` · preview: ${wx.label}` : '';
       if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
       const hint = $('#hero-hint-text');
-      if (hint) hint.textContent = wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
+      const fest = festFor(bsDate(n));
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
