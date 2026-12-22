@@ -743,3 +743,7 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 .term-box { max-height: 100%; }
 /* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
 html { touch-action: manipulation; }
+.patro { display: grid; width: max-content; grid-template-columns: repeat(7, 2.4em); margin: .3rem 0 .4rem; white-space: normal; }
+.patro-c { text-align: center; line-height: 1.7; }
+.patro-h { color: var(--mist); }
+.patro-today { background: var(--peach); color: #0a0e16; border-radius: 4px; }

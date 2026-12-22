@@ -839,13 +839,11 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const t = npTime(), b = bsDate(t);
         if (!b) return 'my patro only covers 2083–2084 BS. time to buy a new calendar.';
         const len = BS.m[b.y - BS.y0][b.m], first = (t.getDay() - (b.d - 1) % 7 + 7) % 7; // weekday of day 1 (0 = Aaitabar)
-        const cells = Array(first).fill('   ').concat(Array.from({ length: len }, (_, i) => {
-          const n = devDigits(i + 1).padStart(2, ' ').padStart(3, ' ');
-          return i + 1 === b.d ? C(n) : n;
-        }));
-        const weeks = []; for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7).join(' '));
+        const cell = (x, cls = '') => `<span class="patro-c${cls}">${x}</span>`;
+        const head = ['आ', 'सो', 'मं', 'बु', 'बि', 'शु', 'श'].map((d) => cell(d, ' patro-h')).join('');
+        const days = Array(first).fill(cell('')).concat(Array.from({ length: len }, (_, i) => cell(devDigits(i + 1), i + 1 === b.d ? ' patro-today' : ''))).join('');
         const fest = festFor(b);
-        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n${M(['आ', 'सो', 'मं', 'बु', 'बि', 'शु', 'श'].map((d) => d.padStart(3, ' ')).join(' '))}\n${weeks.join('\n')}\n${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
+        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
       moon: () => {
