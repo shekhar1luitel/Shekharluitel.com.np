@@ -29,6 +29,10 @@
     '5-3': 'it’s Constitution Day in Nepal today.', '8-27': 'it’s Prithvi Jayanti, National Unity Day in Nepal.', '9-1': 'happy Maghe Sankranti: chaku, til and ghee in every kitchen today.', '10-7': 'it’s Democracy Day in Nepal today.' };
   const festFor = (b) => (b ? FEST[`${b.m}-${b.d}`] || '' : '');
   window.__bs = { date: bsDate, fest: festFor };
+  const moonName = (p) => p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
+  const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);
+  const aqiWord = (a) => a <= 50 ? 'good' : a <= 100 ? 'moderate' : a <= 150 ? 'unhealthy for sensitive groups' : a <= 200 ? 'unhealthy' : 'very unhealthy';
+  const hm = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
   const bsText = (t) => { const b = bsDate(t); return b ? `${BS_EN[b.m]} ${b.d}, ${b.y} BS` : ''; };
   const statusFor = (h) => {
     if (h < 6) return "it's the middle of the night in Nepal — either asleep or chasing a bug.";
@@ -343,6 +347,26 @@
         };
       }).sort((a, b) => a.z - b.z);
     };
+    // "what's live?" card under the hint: every real input the sky is drawn from
+    const card = $('#sky-card'), cardBtn = $('#hero-hint-btn');
+    const fillCard = () => {
+      if (!card || card.hidden) return;
+      const t = npTime(), S = sunTimes(t), w = wx && !wx.demo ? wx : null;
+      const rows = [
+        ['time', `${$('#hero-clock')?.textContent || ''}${bsText(t) ? ' · ' + bsText(t) : ''}`],
+        ['sun', `rises ${hm(S.rise)} · sets ${hm(S.set)}`],
+        ['moon', `${moonName(moonP)}, ${moonLit(moonP)}% lit`],
+        ['weather', w ? `${w.temp}°C, ${w.label}, ${w.cover}% cloud` : wx?.demo ? `preview: ${wx.label} (reload for real)` : 'not loaded (offline?)'],
+        ['air', w && w.aqi != null ? `US AQI ${w.aqi}, ${aqiWord(w.aqi)}` : '—'],
+      ];
+      $('#sky-card-list').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    };
+    if (card && cardBtn) {
+      const set = (open) => { card.hidden = !open; cardBtn.setAttribute('aria-expanded', String(open)); if (open) fillCard(); };
+      cardBtn.addEventListener('click', (e) => { e.stopPropagation(); set(card.hidden); });
+      document.addEventListener('click', (e) => { if (!card.hidden && !card.contains(e.target)) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); cardBtn.focus(); } });
+    }
     const readSky = (snap) => {
       const ov = window.__sky;
       const n = npTime(), h = PRESET[ov] ?? skyHour(n);
@@ -351,6 +375,7 @@
       const lab = $('#sky-phase');
       const wxTxt = wx && !wx.demo ? ` · ${wx.temp}°C, ${wx.label}` : wx?.demo ? ` · preview: ${wx.label}` : '';
       if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
+      fillCard();
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
       if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${clockOf(sunTimes(n).set + 0.75)} Nepal time`;
@@ -771,8 +796,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       route: () => cmds.trek(),
       moon: () => {
         const p = window.__sun?.moon(); if (p == null) return 'no sky on this page. try the homepage.';
-        const lit = Math.round((1 - Math.cos(2 * Math.PI * p)) * 50), age = p * 29.53;
-        const name = p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
+        const lit = moonLit(p), age = p * 29.53, name = moonName(p);
         const toFull = ((0.5 - p + 1) % 1) * 29.53, toNew = (1 - p) * 29.53;
         const next = toFull < toNew ? `full moon in ${toFull < 1 ? 'under a day' : Math.round(toFull) + ' days'}` : `new moon (aunsi) in ${toNew < 1 ? 'under a day' : Math.round(toNew) + ' days'}`;
         return `${name}, ${lit}% lit, ${Math.round(age)} days old. ${next}.\n${M('the moon in the hero is drawn at tonight’s real phase.')}`;
@@ -786,8 +810,8 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const w = W.get();
         if (!w) return `the weather report hasn’t arrived yet. ${M('(or open-meteo.com is blocked on this network)')}`;
         if (w.demo) return `this is a preview: ${w.label}. reload the page for the real sky.`;
-        const S = window.__sun?.times(npTime()), hm = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
-        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.${w.aqi != null ? `\nair: US AQI ${w.aqi} (${w.aqi <= 50 ? 'good' : w.aqi <= 100 ? 'moderate' : w.aqi <= 150 ? 'unhealthy for sensitive groups' : w.aqi <= 200 ? 'unhealthy' : 'very unhealthy'})` : ''}${S ? `\nsunrise ${hm(S.rise)} · sunset ${hm(S.set)} (the sky and the page theme follow these)` : ''}\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
+        const S = window.__sun?.times(npTime());
+        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.${w.aqi != null ? `\nair: US AQI ${w.aqi} (${aqiWord(w.aqi)})` : ''}${S ? `\nsunrise ${hm(S.rise)} · sunset ${hm(S.set)} (the sky and the page theme follow these)` : ''}\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
       },
       history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
       sky: (a) => {

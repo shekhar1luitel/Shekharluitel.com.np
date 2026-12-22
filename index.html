@@ -45,7 +45,7 @@
   <link rel="alternate" type="application/rss+xml" title="Shekhar Luitel — RSS Feed" href="/feed.xml">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/night.css?v=35">
+  <link rel="stylesheet" href="/css/night.css?v=38">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -144,7 +144,14 @@
         </div>
       </div>
 
-      <div class="hero-hint" aria-hidden="true"><span id="hero-hint-text"></span></div>
+      <div class="hero-hint">
+        <button type="button" class="hero-hint-btn" id="hero-hint-btn" aria-expanded="false" aria-controls="sky-card"><span id="hero-hint-text"></span> <span class="hero-hint-more">what’s live?</span></button>
+        <div class="sky-card" id="sky-card" hidden>
+          <p class="sky-card-title">drawn from Lalitpur, right now</p>
+          <dl id="sky-card-list"></dl>
+          <p class="sky-card-foot">weather &amp; air: open-meteo.com · sun &amp; moon worked out in your browser</p>
+        </div>
+      </div>
     </section>
 
     <dl class="portfolio-facts" aria-label="Career at a glance">
@@ -476,6 +483,6 @@
     </div>
   </div>
 
-  <script src="/js/night.js?v=33" defer></script>
+  <script src="/js/night.js?v=34" defer></script>
 </body>
 </html>

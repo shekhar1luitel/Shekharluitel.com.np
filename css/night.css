@@ -134,6 +134,17 @@ main > section[id] { scroll-margin-top: 5rem; }
   position: absolute; right: var(--pad); bottom: 1.6rem; color: #e3dece;
   font-family: var(--hand); font-size: 1.1rem; text-shadow: 0 1px 6px #0a0e16; pointer-events: none;
 }
+.hero-hint-btn { all: unset; cursor: pointer; pointer-events: auto; font: inherit; color: inherit; text-align: right; }
+.hero-hint-btn:focus-visible { outline: 2px solid var(--peach); outline-offset: 4px; border-radius: 4px; }
+.hero-hint-more { font: .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--peach); border-bottom: 1px dotted currentColor; margin-left: .4rem; white-space: nowrap; }
+.sky-card { position: absolute; right: 0; bottom: calc(100% + .7rem); width: min(330px, 86vw); padding: 1rem 1.1rem .85rem; pointer-events: auto; z-index: 5;
+  background: rgba(10, 14, 22, .92); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); backdrop-filter: blur(8px);
+  color: #e3dece; text-shadow: none; font-family: var(--sans); text-align: left; }
+.sky-card-title { margin: 0 0 .6rem; font: 1.05rem var(--hand); color: #ffd9b3; }
+.sky-card dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: 0; }
+.sky-card dt { font: .6rem/1.7 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3acb6; }
+.sky-card dd { margin: 0; font-size: .84rem; line-height: 1.35; }
+.sky-card-foot { margin: .75rem 0 0; font: .58rem/1.5 var(--mono); letter-spacing: .04em; color: #a3acb6; }
 .sky-day .hero, .sky-day .hero-title { color: #18202a; }
 .sky-day .hero::after {
   background: radial-gradient(ellipse at 20% 76%, rgba(255, 245, 230, .96), rgba(255, 245, 230, .78) 34%, transparent 72%);
@@ -716,3 +727,7 @@ html.day .spider-thread { background: linear-gradient(rgba(29, 33, 36, .1), rgba
 .sky-day .nav:not(.is-scrolled, .is-open) .mode-toggle [data-m="night"] { color: #fff !important; }
 picture { display: contents; } picture > source { display: none; }
 html.day .portfolio-facts dt { color: #8d4c28; }
+.sky-day .hero-hint { color: #413c36; text-shadow: 0 0 8px rgba(255, 248, 236, .8); }
+.sky-day .hero-hint-more { color: #8d4c28; }
+.hero-hint-more { border: 0; padding: .22rem .5rem; border-radius: 99px; background: rgba(10, 14, 22, .6); text-decoration: underline dotted; text-underline-offset: 3px; }
+.sky-day .hero-hint-more { background: rgba(255, 248, 236, .88); }
