@@ -938,6 +938,12 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 
     /* ---- natural-language-ish answers ---- */
     const talk = [
+      // romanized Nepali, the way people actually type it
+      [/\b(k ?(cha|xa|chha)|ke ?(cha|xa)|kasto ?(cha|xa|chha)|sanchai)\b/, () => `sanchai cha, hajur. tapai lai kasto cha? ${M('(all good. how are you? the servers are up and the chiya is hot.)')}`],
+      [/khana|bhat|dal ?bhat/, () => `khana khaye! dal bhat, obviously. ${M('(dal bhat power, 24 hour. the only fuel that scales.)')}`],
+      [/\b(dhanyabad|dhanyabaad|dhanyawad|dhanyabaad)\b/, () => 'dhanyabad hajur 🙏. come back any time.'],
+      [/\b(chiya|chai|tea)\b/, () => `chiya ready cha. ${M('4 cups a day. milk, sugar, a little ginger. this is not negotiable.')}`],
+      [/\b(ramro|ekdam ramro|jhakkas|dami)\b/, () => `dhanyabad! ${M('(thank you. tell your friends. or your recruiter.)')}`],
       [/\b(hi|hello|hey|namaste|namaskar|yo)\b/, () => pick(['namaste 🙏. type help, or just ask me something.', 'hello! you found the terminal. most people just scroll.', 'hey. coffee or chiya? (correct answer: chiya)'])],
       [/hir(e|ing)|job|work with|freelance|available|opportunit/, () => `Full-time at Veda App right now, but open to interesting consulting, architecture chats and good conversations.\nfastest route → ${L('mailto:' + MAIL, MAIL, false)} ${M('(or type the secret command… you’ll figure it out)')}`],
       [/salary|rate|price|cost|charge|money/, () => 'depends on the problem. a weird legacy codebase costs extra. emotional damages.'],
