@@ -664,7 +664,7 @@
         if (lastT && t0 - lastT < 1000 && ++warm > 8) { costs.push(t0 - lastT); costN++; } // skip the noisy first frames
         lastT = t0;
         if (costN === 10) { // slow devices get relief within ~20 frames, not ~45
-          const avg = costs.sort((a, b) => a - b)[costs.length >> 1]; costs.length = costN = 0; // median: one hitch (GC, font swap) can't downgrade a fast device
+          const avg = costs.reduce((x, c) => x + Math.min(c, 60), 0) / costs.length; costs.length = costN = 0; // each frame capped at 60ms: one hitch (GC, font swap) can't downgrade a fast device, a slow one still averages high
           if (!skip && avg > 24) skip = true;            // under ~40 fps: draw at half rate
           else if (skip && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
         }
