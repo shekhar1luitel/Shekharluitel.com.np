@@ -230,3 +230,5 @@ html.day .read-trail-alt { color: #fbf8f2; }
 /* day mode keeps code blocks dark: give their text a light peach */
 html.day .article-body pre code { color: #f2b27a; }
 .read-trail.is-top .read-trail-alt { left: auto !important; right: .6rem; transform: none; }
+/* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
+html { touch-action: manipulation; }

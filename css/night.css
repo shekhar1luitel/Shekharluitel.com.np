@@ -741,3 +741,5 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 /* iOS Safari zooms into any input under 16px on focus and leaves the page zoomed: keep inputs at 16px+ on touch screens */
 @media (pointer: coarse), (max-width: 900px) { .term-in input, .hub-search input, input, textarea, select { font-size: max(16px, 1em); } }
 .term-box { max-height: 100%; }
+/* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
+html { touch-action: manipulation; }
