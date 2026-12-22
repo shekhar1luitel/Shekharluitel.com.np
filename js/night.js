@@ -25,6 +25,18 @@
     const label = `${((hh + 11) % 12) + 1}:${mm} ${hh < 12 ? 'AM' : 'PM'} NPT`;
     const c = $('#hero-clock'); if (c) c.textContent = label;
     const s = $('#contact-status'); if (s) s.textContent = statusFor(hh);
+    // the visitor's own time, so people abroad know when a reply is likely
+    const lo = $('#contact-local');
+    if (lo) {
+      const diff = -new Date().getTimezoneOffset() - 345; // minutes the visitor is ahead of Nepal
+      if (diff === 0) lo.textContent = 'you’re on Nepal time too. namaste, neighbour.';
+      else {
+        let city = ''; try { city = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').split('/').pop().replace(/_/g, ' '); city = { Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh City', Kiev: 'Kyiv', Katmandu: 'Kathmandu' }[city] || city; } catch (e) {}
+        const mine = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const a = Math.abs(diff), hrs = Math.floor(a / 60), mins = a % 60, gap = `${hrs ? hrs + 'h' : ''}${hrs && mins ? ' ' : ''}${mins ? mins + 'm' : ''}`;
+        lo.textContent = `it’s ${mine}${city ? ' in ' + city : ' for you'} · Nepal is ${gap} ${diff < 0 ? 'ahead of' : 'behind'} you`;
+      }
+    }
   };
   tick(); setInterval(tick, 20000);
 

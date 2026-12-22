@@ -154,10 +154,10 @@ main > section[id] { scroll-margin-top: 5rem; }
 }
 .portfolio-facts > div { padding: 1.25rem clamp(.8rem, 2vw, 1.9rem); border-inline-start: 1px solid var(--line); }
 .portfolio-facts > div:first-child { padding-inline-start: 0; border: 0; }
-.portfolio-facts dt {
-  color: var(--mist); font: .68rem var(--mono); letter-spacing: .11em; text-transform: uppercase;
-}
-.portfolio-facts dd { margin: .2rem 0 0; font-size: clamp(.9rem, 1.5vw, 1.2rem); }
+.portfolio-facts dt { color: var(--peach); font: 1.05rem/1.1 var(--hand); transform: rotate(-1.5deg); transform-origin: left; }
+.portfolio-facts dd { margin: .3rem 0 0; font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.2 var(--serif); letter-spacing: -.005em; }
+.contact-local { margin: -.4rem 0 1.6rem; font: .74rem var(--mono); letter-spacing: .06em; color: var(--mist); }
+.contact-local:empty { display: none; }
 
 /* ---------- section scaffolding ---------- */
 section:not(.hero) { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); position: relative; }
