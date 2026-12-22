@@ -711,3 +711,4 @@ html.day .spider-thread { background: linear-gradient(rgba(29, 33, 36, .1), rgba
 @media print { .spider { display: none; } }
 .sky-day .nav:not(.is-scrolled, .is-open) .mode-toggle [data-m="night"] { color: #fff !important; }
 picture { display: contents; } picture > source { display: none; }
+html.day .portfolio-facts dt { color: #8d4c28; }

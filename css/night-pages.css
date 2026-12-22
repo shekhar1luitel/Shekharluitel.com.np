@@ -227,3 +227,5 @@ picture { display: contents; } picture > source { display: none; }
 html.day .read-trail { background: repeating-linear-gradient(90deg, rgba(29, 33, 36, .2) 0 2px, transparent 2px 7px); }
 html.day .read-trail-alt { color: #fbf8f2; }
 @media print { .read-trail { display: none; } }
+/* day mode keeps code blocks dark: give their text a light peach */
+html.day .article-body pre code { color: #f2b27a; }
