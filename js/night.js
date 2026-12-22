@@ -319,17 +319,19 @@
     const loadWx = async () => {
       try {
         const hit = JSON.parse(sessionStorage.getItem('wx2') || 'null');
-        if (hit && Date.now() - hit.at < 20 * 60000) return setWx(hit.w);
+        const age = hit ? Date.now() - hit.at : Infinity;
+        if (hit && age < (hit.w.aqi == null ? 3 : 20) * 60000) return setWx(hit.w); // without air data, retry sooner
         const get = (u) => fetch(u, { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined }).then((x) => (x.ok ? x.json() : null));
         const aqP = get('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=27.67&longitude=85.32&current=us_aqi&timezone=Asia%2FKathmandu').catch(() => null);
         const c = (await get('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu'))?.current;
         if (!c) return;
         const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover, aqi: null };
         if (c.visibility < 2500 && kindOf(w.code) === 'dry') w.code = 45;
-        setWx(w); // show the weather now; air quality joins when (if) it arrives
+        const save = () => { try { sessionStorage.setItem('wx2', JSON.stringify({ at: Date.now(), w })); } catch (e) {} };
+        setWx(w); save(); // show and keep the weather now; air quality joins when (if) it arrives
         w.aqi = (await aqP)?.current?.us_aqi ?? null;
-        if (wx === w) readSky(); // skip if a preview replaced it meanwhile
-        try { sessionStorage.setItem('wx2', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
+        if (w.aqi != null) save();
+        if (wx === w) { readSky(); if (reduced) frame(true); } // skip if a preview replaced it meanwhile
       } catch (e) { /* offline or blocked: keep the plain sky */ }
     };
     const makeClouds = () => {
