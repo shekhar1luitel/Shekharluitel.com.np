@@ -205,3 +205,7 @@ html.day .blog-search-box input { color: #1d2124 !important; }
 html.day .photo-grid img, html.day .article-body img { box-shadow: 0 20px 40px -20px rgba(60, 40, 20, .45); }
 @media (max-width: 900px) { html.day .nav-links { background: #efe9dd; } html.day .nav-links a { color: #1d2124; } }
 .nav-cv { white-space: nowrap; } @media (max-width: 420px) { .nav-cv { padding: .4rem .7rem; } .nav { gap: .6rem; } }
+@media (max-width: 600px) {
+  .article-meta { column-gap: 1.1rem; }
+  .article-meta > span:nth-child(2n) { display: none; }
+}
