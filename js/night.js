@@ -319,7 +319,7 @@
     } };
     const loadWx = async () => {
       try {
-        const hit = JSON.parse(sessionStorage.getItem('wx') || 'null');
+        const hit = JSON.parse(sessionStorage.getItem('wx2') || 'null');
         if (hit && Date.now() - hit.at < 20 * 60000) return setWx(hit.w);
         const [r, aq] = await Promise.allSettled([
           fetch('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu').then((x) => x.ok ? x.json() : null),
@@ -328,7 +328,7 @@
         const c = r.value?.current; if (!c) return;
         const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover, aqi: aq.value?.current?.us_aqi ?? null };
         if (c.visibility < 2500 && kindOf(w.code) === 'dry') w.code = 45;
-        try { sessionStorage.setItem('wx', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
+        try { sessionStorage.setItem('wx2', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
         setWx(w);
       } catch (e) { /* offline or blocked: keep the plain sky */ }
     };
