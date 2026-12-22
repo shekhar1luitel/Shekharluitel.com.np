@@ -214,3 +214,4 @@ html.day .photo-grid img, html.day .article-body img { box-shadow: 0 20px 40px -
   .article-meta > span:nth-child(2n) { display: none; }
 }
 article img, .article-body img { max-width: 100%; height: auto; }
+picture { display: contents; } picture > source { display: none; }
