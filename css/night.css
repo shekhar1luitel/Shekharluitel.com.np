@@ -736,3 +736,5 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 /* filled by night.js: stay invisible until their text exists, so filling them is not a layout shift */
 .hero-hint:has(#hero-hint-text:empty), .hero-meta--tr:has(#hero-clock:empty) { visibility: hidden; }
 #contact-wx { margin-top: -1.2rem; }
+.camp-now { color: var(--mist); letter-spacing: .06em; }
+.trek-live { color: var(--peach); }

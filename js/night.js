@@ -10,6 +10,30 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  /* ---------------- trek: live temperature at each real camp (one Open-Meteo request, when the section is seen) ---------------- */
+  (() => {
+    const tags = $$('.camp-now'), live = $('#trek-live');
+    if (tags.length !== 5 || !('IntersectionObserver' in window)) return;
+    const show = (t) => {
+      t.forEach((c, i) => { if (tags[i] && c) tags[i].textContent = `· ${c.temp > 0 ? '' : c.temp < 0 ? '−' : ''}${Math.abs(c.temp)}°C now`; });
+      const top = t[4]; if (live && top) live.textContent = ` right now at base camp: ${top.temp < 0 ? '−' : ''}${Math.abs(top.temp)}°C${top.wind >= 20 ? `, wind ${top.wind} km/h` : ''}.`;
+    };
+    const load = async () => {
+      try {
+        const hit = JSON.parse(sessionStorage.getItem('camps') || 'null');
+        if (hit && Date.now() - hit.at < 30 * 60000) return show(hit.t);
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=27.715,28.400,28.530,28.083,28.004&longitude=85.520,83.687,83.878,85.415,86.853&elevation=2175,3210,4130,4380,5364&current=temperature_2m,wind_speed_10m&timezone=Asia%2FKathmandu', { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+        if (!r.ok) return;
+        const d = await r.json();
+        const t = (Array.isArray(d) ? d : [d]).map((x) => x?.current ? { temp: Math.round(x.current.temperature_2m), wind: Math.round(x.current.wind_speed_10m) } : null);
+        try { sessionStorage.setItem('camps', JSON.stringify({ at: Date.now(), t })); } catch (e) {}
+        show(t);
+      } catch (e) { /* no data: the route stays as it is */ }
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '300px' });
+    io.observe($('.trek'));
+  })();
+
   /* ---------------- nepal clock ---------------- */
   const npTime = () => new Date(Date.now() + (5 * 60 + 45) * 60000 + new Date().getTimezoneOffset() * 60000);
   // Bikram Sambat date. Month lengths for 2083–2084 from the official calendar, checked against
