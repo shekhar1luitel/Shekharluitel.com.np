@@ -12,6 +12,19 @@
 
   /* ---------------- nepal clock ---------------- */
   const npTime = () => new Date(Date.now() + (5 * 60 + 45) * 60000 + new Date().getTimezoneOffset() * 60000);
+  // Bikram Sambat date. Month lengths for 2083–2084 from the official calendar, checked against
+  // Poush 1, 2083 = 16 Dec 2026. Outside that range we show nothing rather than a wrong date.
+  const BS = { y0: 2083, start: Date.UTC(2026, 3, 14), m: [[31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30]] };
+  const BS_NE = ['बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कात्तिक', 'मंसिर', 'पुस', 'माघ', 'फागुन', 'चैत'];
+  const BS_EN = ['Baisakh', 'Jestha', 'Asar', 'Shrawan', 'Bhadra', 'Ashwin', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'];
+  const bsDate = (t) => {
+    let d = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - BS.start) / 864e5);
+    if (d < 0) return null;
+    for (let yi = 0; yi < BS.m.length; yi++) for (let mi = 0; mi < 12; mi++) { if (d < BS.m[yi][mi]) return { y: BS.y0 + yi, m: mi, d: d + 1 }; d -= BS.m[yi][mi]; }
+    return null;
+  };
+  const devDigits = (n) => String(n).replace(/\d/g, (c) => '०१२३४५६७८९'[c]);
+  const bsText = (t) => { const b = bsDate(t); return b ? `${BS_EN[b.m]} ${b.d}, ${b.y} BS` : ''; };
   const statusFor = (h) => {
     if (h < 6) return "it's the middle of the night in Nepal — either asleep or chasing a bug.";
     if (h < 10) return "it's morning in Nepal — chiya first, then pull requests.";
@@ -24,6 +37,8 @@
     const hh = t.getHours(), mm = String(t.getMinutes()).padStart(2, '0');
     const label = `${((hh + 11) % 12) + 1}:${mm} ${hh < 12 ? 'AM' : 'PM'} NPT`;
     const c = $('#hero-clock'); if (c) c.textContent = label;
+    const bs = $('#hero-bs'), b = bsDate(t);
+    if (bs) { bs.textContent = b ? `${BS_NE[b.m]} ${devDigits(b.d)}, ${devDigits(b.y)}` : ''; bs.title = bsText(t); }
     const s = $('#contact-status'); if (s) s.textContent = statusFor(hh);
     // the visitor's own time, so people abroad know when a reply is likely
     const lo = $('#contact-local');
@@ -700,7 +715,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       'ls -a': () => cmds.ls(),
       'ls -la': () => cmds.ls(),
       pwd: () => '/home/shekhar/probably-the-office',
-      date: () => `${npTime().toDateString()}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
+      date: () => `${npTime().toDateString()}${bsText(npTime()) ? ' (' + bsText(npTime()) + ')' : ''}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
       time: () => cmds.date(),
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
       trek: () => {
