@@ -309,7 +309,7 @@
       readSky();
       if (reduced) frame(true);
     };
-    window.__wx = { get: () => wx, set: (kind) => {
+    window.__wx = { get: () => wx, set: (kind) => { if (kind === 'haze') { setWx({ ...(wx || { temp: null }), code: 0, cover: 10, aqi: 185, demo: true }); wx.label = 'valley haze'; readSky(); return; }
       const C = { rain: 63, storm: 95, snow: 73, fog: 45, clear: 0, cloudy: 3 };
       setWx({ ...(wx || { temp: null }), code: C[kind], cover: kind === 'clear' ? 0 : 100, demo: true });
     } };
@@ -317,10 +317,12 @@
       try {
         const hit = JSON.parse(sessionStorage.getItem('wx') || 'null');
         if (hit && Date.now() - hit.at < 20 * 60000) return setWx(hit.w);
-        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu');
-        if (!r.ok) return;
-        const c = (await r.json()).current;
-        const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover };
+        const [r, aq] = await Promise.allSettled([
+          fetch('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu').then((x) => x.ok ? x.json() : null),
+          fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=27.67&longitude=85.32&current=us_aqi&timezone=Asia%2FKathmandu').then((x) => x.ok ? x.json() : null),
+        ]);
+        const c = r.value?.current; if (!c) return;
+        const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover, aqi: aq.value?.current?.us_aqi ?? null };
         if (c.visibility < 2500 && kindOf(w.code) === 'dry') w.code = 45;
         try { sessionStorage.setItem('wx', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
         setWx(w);
@@ -351,7 +353,7 @@
       if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
-      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${clockOf(sunTimes(n).set + 0.75)} Nepal time`;
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${clockOf(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
@@ -518,6 +520,7 @@
       }
 
       // mountains
+      const haze = wx && wx.aqi != null ? Math.max(0, Math.min(1, (wx.aqi - 60) / 140)) : 0;
       ridges.forEach((rg, ri) => {
         const off = smx * rg.z * 40, n = 160;
         let minY = H;
@@ -537,6 +540,11 @@
           sg.addColorStop(0, `rgba(250,250,252,${0.55 + 0.4 * D})`); sg.addColorStop(1, 'rgba(244,241,234,0)');
           ctx.fillStyle = sg; ctx.fillRect(0, minY, W, H * 0.09);
           ctx.restore();
+        }
+        // Kathmandu valley haze (real US AQI): the far Himalaya fades, nearer hills stay sharp
+        if (ri === 0 && haze > 0.02) {
+          ctx.fillStyle = D > 0.5 ? `rgba(196,186,170,${0.6 * haze * D})` : `rgba(58,54,62,${0.5 * haze * (1 - D)})`;
+          ctx.fillRect(0, 0, W, H);
         }
       });
 
@@ -711,7 +719,7 @@
   ${C('work')}       things he shipped      ${C('writing')}    the blog
   ${C('contact')}    how to reach him       ${C('resume')}     the boring PDF version
   ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
-  ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|storm|clear&gt;
+  ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|haze|storm|clear&gt;
   ${C('trek')}       the route to the backend
   ${C('moon')}       tonight’s moon over Nepal
   ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
@@ -772,14 +780,14 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       weather: (a) => {
         const W = window.__wx; if (!W) return 'no sky on this page. try the homepage.';
         if (a) {
-          if (!['rain', 'storm', 'snow', 'fog', 'clear', 'cloudy'].includes(a)) return `usage: weather [rain | storm | snow | fog | clear | cloudy]  ${M('(preview only: reload for the real sky)')}`;
+          if (!['rain', 'storm', 'snow', 'fog', 'clear', 'cloudy', 'haze'].includes(a)) return `usage: weather [rain | storm | snow | fog | haze | clear | cloudy]  ${M('(preview only: reload for the real sky)')}`;
           W.set(a); close(); scrollTo({ top: 0, behavior: 'smooth' }); return null;
         }
         const w = W.get();
         if (!w) return `the weather report hasn’t arrived yet. ${M('(or open-meteo.com is blocked on this network)')}`;
         if (w.demo) return `this is a preview: ${w.label}. reload the page for the real sky.`;
         const S = window.__sun?.times(npTime()), hm = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
-        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.${S ? `\nsunrise ${hm(S.rise)} · sunset ${hm(S.set)} (the sky and the page theme follow these)` : ''}\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
+        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.${w.aqi != null ? `\nair: US AQI ${w.aqi} (${w.aqi <= 50 ? 'good' : w.aqi <= 100 ? 'moderate' : w.aqi <= 150 ? 'unhealthy for sensitive groups' : w.aqi <= 200 ? 'unhealthy' : 'very unhealthy'})` : ''}${S ? `\nsunrise ${hm(S.rise)} · sunset ${hm(S.set)} (the sky and the page theme follow these)` : ''}\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
       },
       history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
       sky: (a) => {
