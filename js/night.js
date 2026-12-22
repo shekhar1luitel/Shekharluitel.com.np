@@ -410,7 +410,7 @@
       if (cw) cw.textContent = wx && !wx.demo ? `here in Lalitpur: ${wx.temp}°C, ${wx.label}${wx.aqi > 100 ? ', hazy' : ''}.` : '';
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
-      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.aqi != null && wx.aqi <= 60 && wx.cover < 35 && skyTarget.day > 0.5 ? 'clear air over Kathmandu today: the Himalaya is out. here too.' : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.aqi != null && wx.aqi <= 60 && wx.cover < 35 && skyTarget.day > 0.5 ? 'clear air over Kathmandu today: the Himalaya is out. here too.' : wx && !wx.demo && wx.cover < 25 && skyTarget.day < 0.3 ? `clear night over Lalitpur${moonP > 0.4 && moonP < 0.6 ? ', and a big moon' : ''}. go outside and look up.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
