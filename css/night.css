@@ -475,7 +475,11 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .hero::after { background: linear-gradient(0deg, rgba(9, 14, 25, .92), rgba(9, 14, 25, .63) 53%, transparent 85%); }
   .sky-day .hero::after { background: linear-gradient(0deg, #fcf1df, rgba(252, 241, 223, .88) 61%, transparent 87%); }
   .hero-meta { top: 5rem; }
-  .hero-meta--tr { display: none; }
+  /* phones: clock, Nepali date and weather as one small line under the place name */
+  .hero-meta--tr { top: 6.3rem; left: var(--pad); right: auto; text-align: left; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; font-size: .62rem; }
+  .hero-meta--tr #hero-clock { font-size: .7rem; }
+  .hero-meta--tr #hero-bs { font-size: .85rem; }
+  .hero-meta--tr #sky-phase { flex-basis: 100%; opacity: .8; }
   .sky-day .hero-hint { color: #413c36; text-shadow: none; }
 
   .letter { grid-template-columns: 1fr; }
@@ -665,7 +669,7 @@ html.mode-anim, html.mode-anim body, html.mode-anim body * { transition: backgro
 .cheatbar .cb-x { margin-left: auto; background: none; border-color: transparent; }
 body.has-cheats .nav { top: 44px; }
 body.has-cheats .hero-meta { top: calc(6.2rem + 44px); }
-@media (max-width: 900px) { body.has-cheats .hero-meta { top: calc(5rem + 44px); } }
+@media (max-width: 900px) { body.has-cheats .hero-meta { top: calc(5rem + 44px); } body.has-cheats .hero-meta--tr { top: calc(6.3rem + 44px); } }
 
 /* letter in handwriting (Kalam also covers Devanagari: वेद) */
 .letter-body { font-family: "Kalam", var(--hand); font-weight: 400; font-size: 1.16rem; line-height: 34px; color: #2c3136; }
