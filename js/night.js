@@ -376,6 +376,8 @@
       const wxTxt = wx && !wx.demo ? ` · ${wx.temp}°C, ${wx.label}` : wx?.demo ? ` · preview: ${wx.label}` : '';
       if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
       fillCard();
+      const cw = $('#contact-wx');
+      if (cw) cw.textContent = wx && !wx.demo ? `here in Lalitpur: ${wx.temp}°C, ${wx.label}${wx.aqi > 100 ? ', hazy' : ''}.` : '';
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
       if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;

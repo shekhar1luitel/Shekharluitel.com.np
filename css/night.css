@@ -735,3 +735,4 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 .foot-credit a, .sky-card-foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* filled by night.js: stay invisible until their text exists, so filling them is not a layout shift */
 .hero-hint:has(#hero-hint-text:empty), .hero-meta--tr:has(#hero-clock:empty) { visibility: hidden; }
+#contact-wx { margin-top: -1.2rem; }
