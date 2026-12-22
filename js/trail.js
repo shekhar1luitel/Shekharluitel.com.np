@@ -39,3 +39,20 @@
   addEventListener('resize', onScroll);
   update();
 })();
+
+/* Share button next to "Discuss on LinkedIn": native share sheet on phones, copy link elsewhere */
+(function () {
+  var like = document.querySelector('.devto-reaction-btn');
+  if (!like || !like.parentNode) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-sm btn-outline read-share';
+  b.textContent = navigator.share ? 'Share ↗' : 'Copy link';
+  like.parentNode.appendChild(b);
+  var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+  b.addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+    var done = function () { b.textContent = 'link copied ✓'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  });
+})();
