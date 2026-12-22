@@ -202,7 +202,7 @@
   /* ---------------- HERO: himalayan sky (live, Nepal time) ---------------- */
   (function hero() {
     const cv = $('#hero-sky'); if (!cv || !cv.getContext('2d')) return;
-    let ctx, W, H, stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
+    let ctx, W, H, starSprite = null, twinklers = [], layered = [], stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
     let mx = 0, my = 0, smx = 0, smy = 0, hoverX = -999, hoverY = -999, running = false, t = 0;
 
     // midpoint displacement ridge, values in 0..1
@@ -229,6 +229,17 @@
         z: rand(0.2, 1), ph: rand(0, Math.PI * 2), sp: rand(0.6, 2.2),
         warm: Math.random() < 0.15,
       }));
+      // most stars are drawn once into a layer (one drawImage per frame); the bright ones and ~10% more twinkle live
+      const dpr = cv.width / W;
+      starSprite = document.createElement('canvas'); starSprite.width = cv.width; starSprite.height = cv.height;
+      const sx = starSprite.getContext('2d'); sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      twinklers = []; layered = [];
+      for (const st of stars) {
+        if (st.r >= 1.2 || Math.random() < 0.1) { twinklers.push(st); continue; }
+        st.z = 0.6; layered.push(st); // the layer moves as one, at mid depth
+        sx.fillStyle = st.warm ? 'rgba(255,217,179,.7)' : 'rgba(244,241,234,.7)';
+        sx.beginPath(); sx.arc(st.x * W, st.y * H, st.r, 0, 7); sx.fill();
+      }
       // far → near: snowy Himalaya, hills, hills, city ridge
       ridges = [
         { pts: ridge(8, 0.55, 0.9), base: 0.62, amp: 0.30, z: 0.15, top: '#4a5470', bot: '#141b2b', dtop: '#b4c6d8', dbot: '#8399b0', snow: true },
@@ -495,14 +506,27 @@
 
       // stars
       if (SA > 0.02) {
-        for (const s of stars) {
+        const k = SA * (1 - Math.min(0.85, ovk * 0.7)); // night strength × cloud cover
+        if (starSprite && k > 0.04) {
+          const dpr = cv.width / W;
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k;
+          ctx.drawImage(starSprite, smx * 0.6 * 26 * dpr, smy * 0.6 * 14 * dpr); ctx.restore();
+        }
+        for (const s of twinklers) {
           const [x, y] = starPos(s);
           let a = 0.45 + 0.55 * Math.sin(t * s.sp + s.ph) * 0.5 + 0.25;
           const hd = Math.hypot(x - hoverX, y - hoverY);
           if (hd < 140) a = Math.min(1, a + (1 - hd / 140) * 0.8);
-          a *= SA * (1 - Math.min(0.85, ovk * 0.7));
+          a *= k; if (a < 0.03) continue;
           ctx.fillStyle = s.warm ? `rgba(255,217,179,${a})` : `rgba(244,241,234,${a})`;
           ctx.beginPath(); ctx.arc(x, y, s.r * (hd < 140 ? 1 + (1 - hd / 140) * 0.8 : 1), 0, 7); ctx.fill();
+        }
+        if (hoverX > -999) for (const s of layered) { // mouse glow over the layered stars
+          const [x, y] = starPos(s), hd = Math.hypot(x - hoverX, y - hoverY);
+          if (hd >= 140) continue;
+          const g = (1 - hd / 140);
+          ctx.fillStyle = s.warm ? `rgba(255,217,179,${g * 0.8 * k})` : `rgba(244,241,234,${g * 0.8 * k})`;
+          ctx.beginPath(); ctx.arc(x, y, s.r * (1 + g * 0.8), 0, 7); ctx.fill();
         }
       }
 
