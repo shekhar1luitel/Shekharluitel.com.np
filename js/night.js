@@ -744,17 +744,18 @@
 
     /* ---- the commands people find in `help` ---- */
     const cmds = {
-      help: () => `${M('things you can type:')}
-  ${C('whoami')}     who is this guy        ${C('stack')}      what he works with
-  ${C('work')}       things he shipped      ${C('writing')}    the blog
-  ${C('contact')}    how to reach him       ${C('resume')}     the boring PDF version
-  ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
-  ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|haze|storm|clear&gt;
-  ${C('trek')}       the route to the backend
-  ${C('moon')}       tonight’s moon over Nepal
+      help: () => {
+        const rows = [['whoami', 'who is this guy'], ['stack', 'what he works with'], ['work', 'things he shipped'], ['writing', 'the blog'],
+          ['contact', 'how to reach him'], ['resume', 'the boring PDF version'], ['neofetch', 'system info, obviously'],
+          ['sky', 'day|night|dawn|sunset|live'], ['weather', 'live, or try: weather haze'],
+          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal']];
+        const list = rows.map(([c, d]) => `  ${C(c)}${' '.repeat(Math.max(1, 10 - c.length))}${d}`);
+        return `${M('things you can type:')}
+${list.join('\n')}
   ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
 ${M('or just ask something. "are you hiring?", "laravel or symfony?", "tabs or spaces?"')}
-${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`,
+${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`;
+      },
       whoami: () => `you? a visitor with good taste in websites.
 ${M('me:')} Shekhar Luitel. full stack developer (mid backend, junior frontend, honest about both) @ Veda App, Nepal.
 3+ years of PHP, Laravel, Symfony, React & MySQL. Started as an intern in 2023, still here, now with more opinions.`,
