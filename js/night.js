@@ -32,7 +32,7 @@
   const moonName = (p) => p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
   const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);
   const aqiWord = (a) => a <= 50 ? 'good' : a <= 100 ? 'moderate' : a <= 150 ? 'unhealthy for sensitive groups' : a <= 200 ? 'unhealthy' : 'very unhealthy';
-  const hm = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+  const hm = (x) => { const t = Math.round(x * 60), h = Math.floor(t / 60) % 24, m = t % 60; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
   const bsText = (t) => { const b = bsDate(t); return b ? `${BS_EN[b.m]} ${b.d}, ${b.y} BS` : ''; };
   const statusFor = (h) => {
     if (h < 6) return "it's the middle of the night in Nepal — either asleep or chasing a bug.";
@@ -267,7 +267,6 @@
       const r = t.getHours() + t.getMinutes() / 60, { rise, set } = sunTimes(t);
       return r < rise ? r * 5.8 / rise : r <= set ? 5.8 + (r - rise) / (set - rise) * 13.2 : 19 + (r - set) * 5 / (24 - set);
     };
-    const clockOf = (hh) => { const h = Math.floor(hh), m = Math.round((hh - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
     window.__sun = { times: sunTimes, hour: skyHour, moon: (p) => { if (p != null) moonP = p; return moonP; } };
     const PRESET = { night: 23, dawn: 6.2, day: 12, sunset: 18.3, dusk: 18.3 };
     const phaseName = (h) => h < 5 ? 'night' : h < 6.8 ? 'dawn' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 19.2 ? 'sunset' : h < 21 ? 'evening' : 'night';
@@ -321,15 +320,16 @@
       try {
         const hit = JSON.parse(sessionStorage.getItem('wx2') || 'null');
         if (hit && Date.now() - hit.at < 20 * 60000) return setWx(hit.w);
-        const [r, aq] = await Promise.allSettled([
-          fetch('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu').then((x) => x.ok ? x.json() : null),
-          fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=27.67&longitude=85.32&current=us_aqi&timezone=Asia%2FKathmandu').then((x) => x.ok ? x.json() : null),
-        ]);
-        const c = r.value?.current; if (!c) return;
-        const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover, aqi: aq.value?.current?.us_aqi ?? null };
+        const get = (u) => fetch(u, { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined }).then((x) => (x.ok ? x.json() : null));
+        const aqP = get('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=27.67&longitude=85.32&current=us_aqi&timezone=Asia%2FKathmandu').catch(() => null);
+        const c = (await get('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu'))?.current;
+        if (!c) return;
+        const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover, aqi: null };
         if (c.visibility < 2500 && kindOf(w.code) === 'dry') w.code = 45;
+        setWx(w); // show the weather now; air quality joins when (if) it arrives
+        w.aqi = (await aqP)?.current?.us_aqi ?? null;
+        if (wx === w) readSky(); // skip if a preview replaced it meanwhile
         try { sessionStorage.setItem('wx2', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
-        setWx(w);
       } catch (e) { /* offline or blocked: keep the plain sky */ }
     };
     const makeClouds = () => {
@@ -378,7 +378,7 @@
       fillCard();
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
-      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${clockOf(sunTimes(n).set + 0.75)} Nepal time`;
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
@@ -693,11 +693,12 @@
     }).observe(cv);
     // paint once now; start animating after the page has loaded, so first load stays light on slow phones
     frame(true);
-    if (reduced) loadWx();
+    const wxGo = () => loadWx();
+    if (reduced) wxGo();
     if (!reduced) {
       let ready = false, seen = true;
       visibleWatch(heroEl, (v) => { seen = v; const was = running; running = v && ready; if (running && !was) frame(); });
-      const go = () => { ready = true; loadWx(); if (seen && !running) { running = true; frame(); } };
+      const go = () => { ready = true; wxGo(); if (seen && !running) { running = true; frame(); } };
       const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 800));
       document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
     }

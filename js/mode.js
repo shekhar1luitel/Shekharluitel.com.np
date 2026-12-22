@@ -80,5 +80,12 @@
       (window.__switchMode || basicSwitch)(b.getAttribute('data-m'), e);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  // mount as soon as the parser creates the nav's résumé link, before first paint, so the nav doesn't shift
+  var mounted = false;
+  function once() { if (!mounted) { mounted = true; mount(); } }
+  if (document.readyState === 'loading') {
+    var mo = new MutationObserver(function () { if (document.querySelector('.nav .nav-cv')) { mo.disconnect(); once(); } });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); once(); });
+  } else once();
 })();
