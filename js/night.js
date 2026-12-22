@@ -96,8 +96,8 @@
   }
 
   /* ---------------- shared canvas helpers ---------------- */
-  const fitCanvas = (cv) => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+  const fitCanvas = (cv, maxDpr = 2) => {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr);
     const w = cv.clientWidth, h = cv.clientHeight;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     const ctx = cv.getContext('2d');
@@ -140,7 +140,7 @@
   (function hero() {
     const cv = $('#hero-sky'); if (!cv || !cv.getContext('2d')) return;
     let ctx, W, H, stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
-    let mx = 0, my = 0, smx = 0, smy = 0, hoverX = -999, hoverY = -999, running = true, t = 0;
+    let mx = 0, my = 0, smx = 0, smy = 0, hoverX = -999, hoverY = -999, running = false, t = 0;
 
     // midpoint displacement ridge, values in 0..1
     const ridge = (n, rough, seedAmp) => {
@@ -157,7 +157,8 @@
     };
 
     const build = () => {
-      ({ ctx, w: W, h: H } = fitCanvas(cv));
+      // the hero is soft gradients and clouds: 1.25x density looks the same and costs far less per frame
+      ({ ctx, w: W, h: H } = fitCanvas(cv, 1.25));
       const count = Math.round((W * H) / 3800);
       stars = Array.from({ length: count }, () => ({
         x: Math.random(), y: Math.pow(Math.random(), 1.4) * 0.8,
@@ -524,8 +525,15 @@
       clearTimeout(rT);
       rT = setTimeout(() => { build(); if (reduced) frame(true); }, 120);
     }).observe(cv);
-    if (!reduced) visibleWatch(heroEl, (v) => { const was = running; running = v; if (v && !was) frame(); });
-    frame();
+    // paint once now; start animating after the page has loaded, so first load stays light on slow phones
+    frame(true);
+    if (!reduced) {
+      let ready = false, seen = true;
+      visibleWatch(heroEl, (v) => { seen = v; const was = running; running = v && ready; if (running && !was) frame(); });
+      const go = () => { ready = true; if (seen && !running) { running = true; frame(); } };
+      const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 800));
+      document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+    }
   })();
 
   /* ---------------- STACK: constellation map ---------------- */
@@ -570,7 +578,7 @@
     let ctx, W, H, scale, all = [], dust = [], active = null, hx = -999, hy = -999, t = 0, ignite = 0, running = false;
 
     const layout = () => {
-      ({ ctx, w: W, h: H } = fitCanvas(cv));
+      ({ ctx, w: W, h: H } = fitCanvas(cv, 1.5));
       const narrow = W < 700;
       scale = narrow ? Math.min(1, W / 360) * 0.78 : Math.min(W / 1100, H / 650);
       all = [];
@@ -745,6 +753,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       pwd: () => '/home/shekhar/probably-the-office',
       date: () => `${npTime().toDateString()}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
       time: () => cmds.date(),
+      skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
       history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
       sky: (a) => {
         const ok = ['day', 'night', 'dawn', 'sunset', 'live'];
@@ -759,6 +768,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       cat: (a) => !a ? 'cat what? (try: cat about.txt)'
         : /about/.test(a) ? 'Shekhar. Builds backends in Nepal. Likes clean schemas, quiet APIs and strong chiya. Dislikes N+1 queries and Friday deploys.'
         : /stack/.test(a) ? cmds.stack()
+        : /work|project/.test(a) ? cmds.work()
         : /resume/.test(a) ? 'binary file. try `resume` instead, it opens like a normal document.'
         : /secret/.test(a) ? 'Permission denied. nice try though.'
         : `cat: ${esc(a)}: no such file. the cat is confused. 🐈`,
