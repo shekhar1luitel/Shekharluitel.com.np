@@ -563,7 +563,7 @@
         { n: 'Git', w: 2.5, dx: 0, dy: 0, d: 'Feature branches, reviews, rebases — and a git huddle alias for standups.' },
         { n: 'Docker', w: 2, dx: -50, dy: 60, d: 'The sane way to run legacy PHP versions on rolling-release Arch.' },
         { n: 'Arch / Omarchy', w: 2, dx: 30, dy: 120, d: 'Daily driver. Fast, focused, occasionally humbling.' },
-        { n: 'Jira & Bitbucket', w: 1.5, dx: -110, dy: 10, d: 'Sprint flow, PR workflows; regular at Atlassian Community Nepal.' },
+        { n: 'Jira & Bitbucket', w: 1.5, dx: -110, dy: 32, d: 'Sprint flow, PR workflows; regular at Atlassian Community Nepal.' },
         { n: 'Postman', w: 1.2, dx: 60, dy: -60, d: 'Collections and environments for every API I ship.' },
       ] },
     ];
@@ -574,10 +574,14 @@
       const narrow = W < 700;
       scale = narrow ? Math.min(1, W / 360) * 0.78 : Math.min(W / 1100, H / 650);
       all = [];
+      // mobile: one cluster per row, spaced by each cluster's real height (label included)
+      const ext = groups.map((g) => { const ys = g.stars.map((st) => st.dy * scale); return { top: Math.min(...ys), h: Math.max(...ys) - Math.min(...ys) + 34 }; });
+      const room = H - 24 - 30, gap = Math.max(12, (room - ext.reduce((a, e) => a + e.h, 0)) / (groups.length - 1));
+      let cy = 24 + 34;
       groups.forEach((g, gi) => {
-        // mobile: one cluster per row, top to bottom
         const gx = narrow ? W * (gi === 1 ? 0.4 : 0.28) : g.x * W;
-        const gy = narrow ? H * (0.09 + gi * 0.19) : g.y * H;
+        const gy = narrow ? cy - ext[gi].top : g.y * H;
+        cy += ext[gi].h + gap;
         g.px = gx; g.py = gy;
         g.stars.forEach((s, i) => {
           s.x = gx + s.dx * scale; s.y = gy + s.dy * scale; s.g = g; s.order = gi * 6 + i;
@@ -590,7 +594,7 @@
 
     const frame = (once) => {
       if (!running && once !== true) return;
-      t += 1 / 60; ignite = Math.min(all.length + 4, ignite + (reduced ? 99 : 0.3));
+      t += 1 / 60; ignite = Math.min(groups.length * 6 + 4, ignite + (reduced ? 99 : 0.3));
       ctx.clearRect(0, 0, W, H);
       for (const d of dust) {
         ctx.fillStyle = `rgba(244,241,234,${0.15 + 0.15 * Math.sin(t + d.ph)})`;

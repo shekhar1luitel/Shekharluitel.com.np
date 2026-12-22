@@ -156,7 +156,7 @@ main > section[id] { scroll-margin-top: 5rem; }
 .portfolio-facts dd { margin: .2rem 0 0; font-size: clamp(.9rem, 1.5vw, 1.2rem); }
 
 /* ---------- section scaffolding ---------- */
-section:not(.hero) { padding: clamp(5rem, 12vw, 10rem) var(--pad); position: relative; }
+section:not(.hero) { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); position: relative; }
 .section-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--mist); margin: 0 0 1.2rem; }
 .section-tag span { font-family: var(--serif); font-style: italic; font-size: 1.15rem; letter-spacing: 0; color: var(--peach); text-transform: none; margin-right: .4rem; }
 .section-title { font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height: .95; letter-spacing: -.02em; margin: 0; }
@@ -309,6 +309,8 @@ html.day .project-card--aabhyas { --project-accent: #435c3d; }
 .ticket-name em { color: #b45a1e; }
 .ticket-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; color: #55595e; margin-top: 1.4rem; }
 .ticket-stub { font-size: 1.5rem; color: #2f7d55; transform: rotate(-4deg); align-self: flex-end; }
+@media (min-width: 1200px) { .board { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 901px) and (max-width: 1199px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .board { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.5rem .5rem 2rem; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); }
   .pin { flex: 0 0 72%; scroll-snap-align: center; }
@@ -565,6 +567,7 @@ html.day .hub-row > a::before { background: linear-gradient(90deg, rgba(180, 90,
 html.day .pin--photo, html.day .pin--ticket { box-shadow: 0 25px 50px -22px rgba(60, 40, 20, .45); }
 html.day .note { box-shadow: 0 22px 45px -22px rgba(60, 40, 20, .4); }
 html.day .note:nth-child(3n+1) { background: #fbf8f2; }
+html.day .note:nth-child(3n) { background: #e8dfcf; }
 html.day .note:hover { box-shadow: 0 30px 60px -22px rgba(60, 40, 20, .5); }
 html.day .hub-search { border-bottom-color: rgba(29, 33, 36, .3); }
 html.day .hub-search input, html.day .chip:hover, html.day .hub-title { color: #1d2124; }
