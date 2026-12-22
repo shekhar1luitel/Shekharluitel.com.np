@@ -57,6 +57,9 @@
   const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);
   const aqiWord = (a) => a <= 50 ? 'good' : a <= 100 ? 'moderate' : a <= 150 ? 'unhealthy for sensitive groups' : a <= 200 ? 'unhealthy' : 'very unhealthy';
   const hm = (x) => { const t = Math.round(x * 60), h = Math.floor(t / 60) % 24, m = t % 60; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+  const BS_SEASON = ['new year · rhododendrons on the hills', 'the hottest month · pre-monsoon storms', 'monsoon arrives · rice planting', 'full monsoon · everything is green',
+    'monsoon fading · Teej', 'clear skies come back · Dashain season', 'Tihar lights · the best mountain views', 'dry and clear · wedding season',
+    'the coldest month · fog in the Terai, chiya season', 'Maghe Sankranti · still cold', 'spring starts · Holi', 'warm and dusty · the year’s last month'];
   const bsText = (t) => { const b = bsDate(t); return b ? `${BS_EN[b.m]} ${b.d}, ${b.y} BS` : ''; };
   const statusFor = (h) => {
     if (h < 6) return "it's the middle of the night in Nepal — either asleep or chasing a bug.";
@@ -381,6 +384,7 @@
       const rows = [
         ['time', `${$('#hero-clock')?.textContent || ''}${bsText(t) ? ' · ' + bsText(t) : ''}`],
         ['sun', `rises ${hm(S.rise)} · sets ${hm(S.set)}`],
+        ...(bsDate(t) ? [['season', `${BS_EN[bsDate(t).m]}: ${BS_SEASON[bsDate(t).m]}`]] : []),
         ['moon', `${moonName(moonP)}, ${moonLit(moonP)}% lit`],
         ['weather', w ? `${w.temp}°C, ${w.label}, ${w.cover}% cloud` : wx?.demo ? `preview: ${wx.label} (reload for real)` : 'not loaded (offline?)'],
         ['air', w && w.aqi != null ? `US AQI ${w.aqi}, ${aqiWord(w.aqi)}` : '—'],
