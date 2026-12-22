@@ -20,8 +20,8 @@
     };
     const load = async () => {
       try {
-        const hit = JSON.parse(sessionStorage.getItem('camps') || 'null');
-        if (hit && Date.now() - hit.at < 30 * 60000) return show(hit.t);
+        let hit = null; try { hit = JSON.parse(sessionStorage.getItem('camps') || 'null'); } catch (e) {} // storage blocked or junk: just fetch
+        if (hit && Date.now() - hit.at < 30 * 60000 && Array.isArray(hit.t)) return show(hit.t);
         const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=27.715,28.400,28.530,28.083,28.004&longitude=85.520,83.687,83.878,85.415,86.853&elevation=2175,3210,4130,4380,5364&current=temperature_2m,wind_speed_10m&timezone=Asia%2FKathmandu', { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
         if (!r.ok) return;
         const d = await r.json();
@@ -420,7 +420,7 @@
     const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
 
     // adaptive quality: if frames are slow on this device, draw every other frame, then at lower resolution
-    let skip = false, lowRes = false, fc = 0, costSum = 0, costN = 0, lastT = 0, warm = 0;
+    let skip = false, lowRes = false, fc = 0, costs = [], costN = 0, lastT = 0, warm = 0;
     const frame = (once) => {
       if (!running && once !== true) return;
       if (once !== true && skip && (fc++ & 1)) { requestAnimationFrame(frame); return; }
@@ -657,10 +657,10 @@
       }
       if (once !== true && !lowRes) {
         // real time between drawn frames (includes painting, which happens after this code returns)
-        if (lastT && t0 - lastT < 1000 && ++warm > 8) { costSum += t0 - lastT; costN++; } // skip the noisy first frames
+        if (lastT && t0 - lastT < 1000 && ++warm > 8) { costs.push(t0 - lastT); costN++; } // skip the noisy first frames
         lastT = t0;
         if (costN === 10) { // slow devices get relief within ~20 frames, not ~45
-          const avg = costSum / costN; costSum = costN = 0;
+          const avg = costs.sort((a, b) => a - b)[costs.length >> 1]; costs.length = costN = 0; // median: one hitch (GC, font swap) can't downgrade a fast device
           if (!skip && avg > 24) skip = true;            // under ~40 fps: draw at half rate
           else if (skip && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
         }
@@ -938,12 +938,6 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 
     /* ---- natural-language-ish answers ---- */
     const talk = [
-      // romanized Nepali, the way people actually type it
-      [/\b(k ?(cha|xa|chha)|ke ?(cha|xa)|kasto ?(cha|xa|chha)|sanchai)\b/, () => `sanchai cha, hajur. tapai lai kasto cha? ${M('(all good. how are you? the servers are up and the chiya is hot.)')}`],
-      [/khana|bhat|dal ?bhat/, () => `khana khaye! dal bhat, obviously. ${M('(dal bhat power, 24 hour. the only fuel that scales.)')}`],
-      [/\b(dhanyabad|dhanyabaad|dhanyawad|dhanyabaad)\b/, () => 'dhanyabad hajur 🙏. come back any time.'],
-      [/\b(chiya|chai|tea)\b/, () => `chiya ready cha. ${M('4 cups a day. milk, sugar, a little ginger. this is not negotiable.')}`],
-      [/\b(ramro|ekdam ramro|jhakkas|dami)\b/, () => `dhanyabad! ${M('(thank you. tell your friends. or your recruiter.)')}`],
       [/\b(hi|hello|hey|namaste|namaskar|yo)\b/, () => pick(['namaste 🙏. type help, or just ask me something.', 'hello! you found the terminal. most people just scroll.', 'hey. coffee or chiya? (correct answer: chiya)'])],
       [/hir(e|ing)|job|work with|freelance|available|opportunit/, () => `Full-time at Veda App right now, but open to interesting consulting, architecture chats and good conversations.\nfastest route → ${L('mailto:' + MAIL, MAIL, false)} ${M('(or type the secret command… you’ll figure it out)')}`],
       [/salary|rate|price|cost|charge|money/, () => 'depends on the problem. a weird legacy codebase costs extra. emotional damages.'],
@@ -971,6 +965,12 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
       [/weather|rain|cold|hot/, () => 'look at the sky up top. it follows real Nepal time. close enough to a forecast.'],
       [/secret|cheat|easter|hidden/, () => 'secrets? in a portfolio? I would never. (try things. classic game cheat codes are a good start.)'],
       [/who.*(made|built|design)|how.*(made|built)/, () => 'hand-built with vanilla JS, canvas and CSS. no framework, no template. the mountains are randomly generated every visit.'],
+      // romanized Nepali, the way people actually type it
+      [/\b(k ?(cha|xa|chha)|ke ?(cha|xa)|kasto ?(cha|xa|chha)|sanchai)\b/, () => `sanchai cha, hajur. tapai lai kasto cha? ${M('(all good. how are you? the servers are up and the chiya is hot.)')}`],
+      [/\b(khana|dal ?bhat|bhat)\b/, () => `khana khaye! dal bhat, obviously. ${M('(dal bhat power, 24 hour. the only fuel that scales.)')}`],
+      [/\b(dhanyabad|dhanyabaad|dhanyawad|dhanyabaad)\b/, () => 'dhanyabad hajur 🙏. come back any time.'],
+      [/\b(chiya|chai)\b/, () => `chiya ready cha. ${M('4 cups a day. milk, sugar, a little ginger. this is not negotiable.')}`],
+      [/\b(ramro|ekdam ramro|jhakkas|dami)\b/, () => `dhanyabad! ${M('(thank you. tell your friends. or your recruiter.)')}`],
     ];
 
     const unknown = (raw) => {
