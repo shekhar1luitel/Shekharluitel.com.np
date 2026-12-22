@@ -662,6 +662,7 @@
   ${C('contact')}    how to reach him       ${C('resume')}     the boring PDF version
   ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
   ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|storm|clear&gt;
+  ${C('trek')}       the route to the backend
   ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
 ${M('or just ask something. "are you hiring?", "laravel or symfony?", "tabs or spaces?"')}
 ${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`,
@@ -702,6 +703,13 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       date: () => `${npTime().toDateString()}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
       time: () => cmds.date(),
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
+      trek: () => {
+        const camps = [[5364, 'Everest Base Camp', 'backend', 'PHP · Laravel · Symfony · CodeIgniter'], [4380, 'Gosaikunda', 'data', 'MySQL · indexes · Redis'],
+          [4130, 'Annapurna Base Camp', 'architecture', 'REST · multi-tenant · RBAC'], [3210, 'Poon Hill', 'frontend', 'React · Vue · Tailwind'], [2175, 'Nagarkot', 'tooling', 'Git · Docker · Arch Linux']];
+        const rows = camps.map(([m, place, cat, tools]) => `${m.toLocaleString('en-US').padStart(5)} m  ${place.padEnd(20)} ${C('█'.repeat(Math.round((m - 1400) / 220)).padEnd(19))} ${cat.padEnd(13)}${M(tools)}`);
+        return `${M('the route. altitude = how deep i go. (scroll to "Technical stack" for the pretty version)')}\n\n${rows.join('\n')}\n\n${M('       Kathmandu valley, 1,400 m: where every project starts.')}`;
+      },
+      route: () => cmds.trek(),
       weather: (a) => {
         const W = window.__wx; if (!W) return 'no sky on this page. try the homepage.';
         if (a) {
