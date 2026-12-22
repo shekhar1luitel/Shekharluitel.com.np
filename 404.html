@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Mansalva&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/night.css?v=17">
   <style>
-    .lost { min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden;
+    .lost { min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 2rem 2rem 14vh; position: relative; overflow: hidden;
       background:
         radial-gradient(1px 1px at 12% 18%, #f4f1ea, transparent), radial-gradient(1px 1px at 28% 42%, #f4f1ea, transparent),
         radial-gradient(1.5px 1.5px at 44% 12%, #ffd9b3, transparent), radial-gradient(1px 1px at 63% 33%, #f4f1ea, transparent),
@@ -21,12 +21,13 @@
         radial-gradient(1px 1px at 35% 25%, #f4f1ea, transparent), radial-gradient(1px 1px at 55% 22%, #ffd9b3, transparent),
         radial-gradient(1px 1px at 8% 35%, #f4f1ea, transparent), radial-gradient(1px 1px at 93% 22%, #f4f1ea, transparent),
         linear-gradient(#05070d, #0e1424 60%, #1e1e2c); }
-    .lost svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh; }
+    .lost { --mist: #8d95a8; --peach: #ffd9b3; --night: #0a0e16; --line: rgba(244, 241, 234, .16); color: #f4f1ea; }
+    .lost svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30vh; }
     .lost-code { font-family: var(--serif); font-weight: 300; font-size: clamp(7rem, 28vw, 20rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255, 217, 179, .7); position: relative; }
     .lost-note { font-family: var(--hand); color: var(--peach); font-size: clamp(1.4rem, 3vw, 2rem); transform: rotate(-2deg); margin: 1rem 0 .4rem; position: relative; }
     .lost-sub { color: var(--mist); max-width: 30rem; margin: 0 auto 2rem; position: relative; }
     .lost-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
-    .lost-links a { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: .7rem 1.2rem; transition: all .3s; }
+    .lost-links a { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: .7rem 1.2rem; background: rgba(10, 14, 22, .72); backdrop-filter: blur(6px); transition: all .3s; }
     .lost-links a:first-child { background: var(--peach); color: var(--night); border-color: var(--peach); }
     .lost-links a:hover { border-color: var(--peach); color: var(--peach); }
     .lost-links a:first-child:hover { color: var(--night); filter: brightness(1.05); }
@@ -41,7 +42,7 @@
     <div class="lost-links">
       <a href="/">back to base camp</a>
       <a href="/blog/">read the notes</a>
-      <a href="/resume/">see the CV</a>
+      <a href="/resume/">see the résumé</a>
     </div>
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 210 L90 150 L150 175 L240 95 L300 140 L360 110 L430 160 L520 60 L580 120 L640 90 L720 150 L800 80 L880 130 L960 100 L1040 160 L1120 120 L1200 150 L1200 300 L0 300Z" fill="#1c2436"/>
