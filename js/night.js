@@ -304,7 +304,7 @@
     };
     const makeClouds = () => {
       const cover = wx ? wx.cover / 100 : 0.45;
-      const n = Math.max(2, Math.round((W < 700 ? 4 : 7) * (0.35 + cover * 1.45)));
+      const n = Math.max(2, Math.min(W < 700 || lowRes ? 5 : 8, Math.round((W < 700 ? 4 : 7) * (0.35 + cover * 0.9)))); // overcast reads through the tint, not more sprites
       clouds = Array.from({ length: n }, (_, i) => {
         const z = rand(0.35, 1), w = Math.round(rand(260, 520) * z * (W < 700 ? 0.8 : 1)), h = Math.round(w * rand(0.32, 0.42));
         const puffs = Array.from({ length: Math.round(rand(9, 15)) }, () => {
@@ -365,8 +365,9 @@
       const ovk = wx ? Math.max(0, (wx.cover - 55) / 45) * (wx.kind === 'dry' || wx.kind === 'fog' ? 1 : 1.25) : 0; // 0 … ~1.25 overcast
       if (ovk > 0) {
         const wet = wx.kind === 'rain' || wx.kind === 'storm';
-        ctx.fillStyle = `rgba(${wet ? '126,134,146' : '160,166,176'},${Math.min(0.62, (wet ? 0.5 : 0.36) * ovk) * D})`; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = `rgba(14,18,28,${Math.min(0.5, 0.32 * ovk) * (1 - D)})`; ctx.fillRect(0, 0, W, H);
+        const da = Math.min(0.62, (wet ? 0.5 : 0.36) * ovk) * D, na = Math.min(0.5, 0.32 * ovk) * (1 - D);
+        if (da > 0.01) { ctx.fillStyle = `rgba(${wet ? '126,134,146' : '160,166,176'},${da})`; ctx.fillRect(0, 0, W, H); }
+        if (na > 0.01) { ctx.fillStyle = `rgba(14,18,28,${na})`; ctx.fillRect(0, 0, W, H); }
       }
       const veil = 1 - Math.min(0.75, ovk * 0.6); // sun and moon behind cloud (still tappable)
 
