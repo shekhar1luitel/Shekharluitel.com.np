@@ -194,7 +194,7 @@
 
     const build = () => {
       // the hero is soft gradients and clouds: 1.25x density looks the same and costs far less per frame
-      ({ ctx, w: W, h: H } = fitCanvas(cv, lowRes ? 0.75 : 1.25));
+      ({ ctx, w: W, h: H } = fitCanvas(cv, lowRes ? 0.75 : innerWidth < 700 ? 1 : 1.25));
       const count = Math.round((W * H) / 3800);
       stars = Array.from({ length: count }, () => ({
         x: Math.random(), y: Math.pow(Math.random(), 1.4) * 0.8,
@@ -633,9 +633,9 @@
       }
       if (once !== true && !lowRes) {
         // real time between drawn frames (includes painting, which happens after this code returns)
-        if (lastT && t0 - lastT < 1000 && ++warm > 30) { costSum += t0 - lastT; costN++; } // skip the noisy first frames
+        if (lastT && t0 - lastT < 1000 && ++warm > 8) { costSum += t0 - lastT; costN++; } // skip the noisy first frames
         lastT = t0;
-        if (costN === 15) {
+        if (costN === 10) { // slow devices get relief within ~20 frames, not ~45
           const avg = costSum / costN; costSum = costN = 0;
           if (!skip && avg > 24) skip = true;            // under ~40 fps: draw at half rate
           else if (skip && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
