@@ -9,7 +9,7 @@
   bar.innerHTML = '<span class="read-trail-fill"></span><span class="read-trail-alt"></span>';
   document.body.appendChild(bar);
   var fill = bar.firstChild, alt = bar.lastChild, idle, ticking = false;
-  var LOW = 1400, HIGH = 5364;
+  var LOW = 1400, HIGH = 5364, started = 0, took = 0;
 
   function update() {
     ticking = false;
@@ -21,7 +21,9 @@
     fill.style.transform = 'scaleX(' + p + ')';
     var m = Math.round((LOW + (HIGH - LOW) * p) / 10) * 10;
     if (p >= 0.985) m = HIGH;
-    alt.textContent = p >= 0.985 ? HIGH.toLocaleString('en-US') + ' m · base camp' : m.toLocaleString('en-US') + ' m';
+    if (p > 0.02 && !started) started = Date.now();            // the climb starts once reading starts
+    if (p >= 0.985 && !took && started) took = Math.max(1, Math.round((Date.now() - started) / 60000));
+    alt.textContent = p >= 0.985 ? HIGH.toLocaleString('en-US') + ' m · base camp' + (took ? ' · ' + took + ' min climb' : '') : m.toLocaleString('en-US') + ' m';
     alt.style.left = 'clamp(3.2rem, ' + (p * 100) + '%, calc(100% - 4.2rem))';
     bar.classList.toggle('is-top', p >= 0.985);
   }
