@@ -731,3 +731,5 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 .sky-day .hero-hint-more { color: #8d4c28; }
 .hero-hint-more { border: 0; padding: .22rem .5rem; border-radius: 99px; background: rgba(10, 14, 22, .6); text-decoration: underline dotted; text-underline-offset: 3px; }
 .sky-day .hero-hint-more { background: rgba(255, 248, 236, .88); }
+.foot-credit { display: block; margin-top: .3rem; }
+.foot-credit a, .sky-card-foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
