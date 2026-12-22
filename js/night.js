@@ -218,7 +218,7 @@
 
     const build = () => {
       // the hero is soft gradients and clouds: 1.25x density looks the same and costs far less per frame
-      ({ ctx, w: W, h: H } = fitCanvas(cv, lowRes ? 0.75 : innerWidth < 700 ? 1 : 1.25));
+      ({ ctx, w: W, h: H } = fitCanvas(cv, lowRes ? 0.75 : 1.25));
       const count = Math.round((W * H) / 3800);
       stars = Array.from({ length: count }, () => ({
         x: Math.random(), y: Math.pow(Math.random(), 1.4) * 0.8,
