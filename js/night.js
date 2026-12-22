@@ -241,8 +241,43 @@
       }
       return c;
     };
+    /* ---- live weather in Lalitpur (Open-Meteo, no key). The sky shows real clouds, rain, fog and snow ---- */
+    let wx = null, drops = [], flash = 0;
+    const WX = { 0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'foggy', 48: 'foggy', 51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle',
+      56: 'freezing drizzle', 57: 'freezing drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain', 66: 'freezing rain', 67: 'freezing rain',
+      71: 'light snow', 73: 'snow', 75: 'heavy snow', 77: 'snow grains', 80: 'rain showers', 81: 'rain showers', 82: 'heavy showers',
+      85: 'snow showers', 86: 'snow showers', 95: 'thunderstorm', 96: 'thunderstorm with hail', 99: 'thunderstorm with hail' };
+    const kindOf = (c) => c >= 95 ? 'storm' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : c === 45 || c === 48 ? 'fog' : 'dry';
+    const setWx = (w) => {
+      wx = w; wx.kind = kindOf(w.code); wx.label = WX[w.code] || 'some weather';
+      if (wx.kind === 'fog' && wx.cover < 60) wx.cover = 60;
+      const heavy = /heavy|thunder/.test(wx.label) ? 1.6 : /light|drizzle/.test(wx.label) ? 0.55 : 1;
+      const n = wx.kind === 'rain' || wx.kind === 'storm' ? Math.round((W < 700 ? 70 : 150) * heavy) : wx.kind === 'snow' ? (W < 700 ? 45 : 90) : 0;
+      drops = Array.from({ length: n }, () => ({ x: rand(0, W), y: rand(-H, H), z: rand(0.4, 1) }));
+      if (W) makeClouds();
+      readSky();
+      if (reduced) frame(true);
+    };
+    window.__wx = { get: () => wx, set: (kind) => {
+      const C = { rain: 63, storm: 95, snow: 73, fog: 45, clear: 0, cloudy: 3 };
+      setWx({ ...(wx || { temp: null }), code: C[kind], cover: kind === 'clear' ? 0 : 100, demo: true });
+    } };
+    const loadWx = async () => {
+      try {
+        const hit = JSON.parse(sessionStorage.getItem('wx') || 'null');
+        if (hit && Date.now() - hit.at < 20 * 60000) return setWx(hit.w);
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=27.67&longitude=85.32&current=temperature_2m,weather_code,cloud_cover,visibility&timezone=Asia%2FKathmandu');
+        if (!r.ok) return;
+        const c = (await r.json()).current;
+        const w = { temp: Math.round(c.temperature_2m), code: c.weather_code, cover: c.cloud_cover };
+        if (c.visibility < 2500 && kindOf(w.code) === 'dry') w.code = 45;
+        try { sessionStorage.setItem('wx', JSON.stringify({ at: Date.now(), w })); } catch (e) {}
+        setWx(w);
+      } catch (e) { /* offline or blocked: keep the plain sky */ }
+    };
     const makeClouds = () => {
-      const n = W < 700 ? 4 : 7;
+      const cover = wx ? wx.cover / 100 : 0.45;
+      const n = Math.max(2, Math.round((W < 700 ? 4 : 7) * (0.35 + cover * 1.45)));
       clouds = Array.from({ length: n }, (_, i) => {
         const z = rand(0.35, 1), w = Math.round(rand(260, 520) * z * (W < 700 ? 0.8 : 1)), h = Math.round(w * rand(0.32, 0.42));
         const puffs = Array.from({ length: Math.round(rand(9, 15)) }, () => {
@@ -261,9 +296,10 @@
       skyTarget = skyAt(h);
       body.classList.toggle('sky-day', skyTarget.day > 0.5);
       const lab = $('#sky-phase');
-      if (lab) lab.textContent = ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`;
+      const wxTxt = wx && !wx.demo ? ` · ${wx.temp}°C, ${wx.label}` : wx?.demo ? ` · preview: ${wx.label}` : '';
+      if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
       const hint = $('#hero-hint-text');
-      if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
+      if (hint) hint.textContent = wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
@@ -299,13 +335,20 @@
       const g = ctx.createLinearGradient(0, 0, 0, H);
       sky.stops.forEach((c, i) => g.addColorStop([0, 0.55, 0.85, 1][i], c));
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const ovk = wx ? Math.max(0, (wx.cover - 55) / 45) * (wx.kind === 'dry' || wx.kind === 'fog' ? 1 : 1.25) : 0; // 0 … ~1.25 overcast
+      if (ovk > 0) {
+        const wet = wx.kind === 'rain' || wx.kind === 'storm';
+        ctx.fillStyle = `rgba(${wet ? '126,134,146' : '160,166,176'},${Math.min(0.62, (wet ? 0.5 : 0.36) * ovk) * D})`; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = `rgba(14,18,28,${Math.min(0.5, 0.32 * ovk) * (1 - D)})`; ctx.fillRect(0, 0, W, H);
+      }
+      const veil = 1 - Math.min(0.75, ovk * 0.6); // sun and moon behind cloud (still tappable)
 
       // sun — arcs from east (left) to west (right) across the day
       if (D > 0.02) {
         const p = Math.max(0, Math.min(1, (sky.h - 5.8) / 13.2)), lift = Math.sin(Math.PI * p);
         const sx = W * (0.12 + 0.76 * p) + smx * 6, sy = H * (0.62 - (W < 700 ? 0.4 : 0.48) * lift) + smy * 4, sr = Math.max(22, Math.min(W, H) * 0.04);
         const warm = 1 - Math.min(1, lift * 1.6);
-        ctx.globalAlpha = Math.min(1, D * 1.4);
+        ctx.globalAlpha = Math.min(1, D * 1.4) * veil;
         const sg = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 9);
         sg.addColorStop(0, warm > 0.4 ? 'rgba(255,170,100,.55)' : 'rgba(255,245,220,.6)'); sg.addColorStop(1, 'rgba(255,230,200,0)');
         ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
@@ -316,7 +359,7 @@
 
       // moon
       if (SA > 0.02) {
-        ctx.globalAlpha = Math.min(1, SA * 1.2);
+        ctx.globalAlpha = Math.min(1, SA * 1.2) * veil;
         const mxp = W * 0.8 + smx * 8, myp = H * 0.22 + smy * 5, mr = Math.max(26, Math.min(W, H) * 0.045);
         const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
         glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
@@ -336,7 +379,7 @@
           let a = 0.45 + 0.55 * Math.sin(t * s.sp + s.ph) * 0.5 + 0.25;
           const hd = Math.hypot(x - hoverX, y - hoverY);
           if (hd < 140) a = Math.min(1, a + (1 - hd / 140) * 0.8);
-          a *= SA;
+          a *= SA * (1 - Math.min(0.85, ovk * 0.7));
           ctx.fillStyle = s.warm ? `rgba(255,217,179,${a})` : `rgba(244,241,234,${a})`;
           ctx.beginPath(); ctx.arc(x, y, s.r * (hd < 140 ? 1 + (1 - hd / 140) * 0.8 : 1), 0, 7); ctx.fill();
         }
@@ -461,6 +504,34 @@
         }
       }
 
+      // weather in front of the mountains: valley mist, rain streaks, snow, lightning
+      if (wx && (wx.kind === 'fog' || ovk > 0.6)) {
+        const mk = wx.kind === 'fog' ? 1 : 0.4, mg2 = ctx.createLinearGradient(0, H * 0.45, 0, H);
+        mg2.addColorStop(0, 'rgba(210,216,224,0)'); mg2.addColorStop(1, `rgba(${D > 0.5 ? '226,230,236' : '70,78,98'},${0.55 * mk})`);
+        ctx.fillStyle = mg2; ctx.fillRect(0, H * 0.45, W, H * 0.55);
+      }
+      if (drops.length && !reduced) {
+        if (wx.kind === 'snow') {
+          ctx.fillStyle = `rgba(250,250,252,${0.55 + 0.3 * D})`;
+          for (const d of drops) {
+            d.y += 0.6 + d.z * 0.9; d.x += Math.sin((d.y + d.z * 90) / 40) * 0.4;
+            if (d.y > H) { d.y = -4; d.x = rand(0, W); }
+            ctx.beginPath(); ctx.arc(d.x, d.y, 0.8 + d.z * 1.4, 0, 7); ctx.fill();
+          }
+        } else {
+          ctx.strokeStyle = D > 0.5 ? 'rgba(90,104,124,.35)' : 'rgba(190,205,230,.28)'; ctx.lineWidth = 1; ctx.beginPath();
+          for (const d of drops) {
+            const v = 9 + d.z * 9; d.y += v; d.x += v * 0.18;
+            if (d.y > H) { d.y = rand(-40, 0); d.x = rand(-W * 0.1, W); }
+            ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - v * 0.18 * 1.6, d.y - v * 1.6);
+          }
+          ctx.stroke();
+        }
+      }
+      if (wx && wx.kind === 'storm' && !reduced) {
+        if (flash <= 0 && Math.random() < 0.004) flash = 1;
+        if (flash > 0) { ctx.fillStyle = `rgba(235,240,255,${0.28 * flash})`; ctx.fillRect(0, 0, W, H); flash -= 0.08; }
+      }
       if (once !== true && !lowRes) {
         // real time between drawn frames (includes painting, which happens after this code returns)
         if (lastT && t0 - lastT < 1000 && ++warm > 30) { costSum += t0 - lastT; costN++; } // skip the noisy first frames
@@ -527,10 +598,11 @@
     }).observe(cv);
     // paint once now; start animating after the page has loaded, so first load stays light on slow phones
     frame(true);
+    if (reduced) loadWx();
     if (!reduced) {
       let ready = false, seen = true;
       visibleWatch(heroEl, (v) => { seen = v; const was = running; running = v && ready; if (running && !was) frame(); });
-      const go = () => { ready = true; if (seen && !running) { running = true; frame(); } };
+      const go = () => { ready = true; loadWx(); if (seen && !running) { running = true; frame(); } };
       const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 800));
       document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
     }
@@ -577,6 +649,7 @@
   ${C('work')}       things he shipped      ${C('writing')}    the blog
   ${C('contact')}    how to reach him       ${C('resume')}     the boring PDF version
   ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
+  ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|storm|clear&gt;
   ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
 ${M('or just ask something. "are you hiring?", "laravel or symfony?", "tabs or spaces?"')}
 ${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`,
@@ -617,6 +690,17 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       date: () => `${npTime().toDateString()}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
       time: () => cmds.date(),
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
+      weather: (a) => {
+        const W = window.__wx; if (!W) return 'no sky on this page. try the homepage.';
+        if (a) {
+          if (!['rain', 'storm', 'snow', 'fog', 'clear', 'cloudy'].includes(a)) return `usage: weather [rain | storm | snow | fog | clear | cloudy]  ${M('(preview only: reload for the real sky)')}`;
+          W.set(a); close(); scrollTo({ top: 0, behavior: 'smooth' }); return null;
+        }
+        const w = W.get();
+        if (!w) return `the weather report hasn’t arrived yet. ${M('(or open-meteo.com is blocked on this network)')}`;
+        if (w.demo) return `this is a preview: ${w.label}. reload the page for the real sky.`;
+        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
+      },
       history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
       sky: (a) => {
         const ok = ['day', 'night', 'dawn', 'sunset', 'live'];
