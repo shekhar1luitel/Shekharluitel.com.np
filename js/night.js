@@ -453,17 +453,23 @@
       if (!ridgeCols) colorRidges();
       const D = sky.day, SA = sky.starA;
 
-      // sky
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      sky.stops.forEach((c, i) => g.addColorStop([0, 0.55, 0.85, 1][i], c));
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // sky (the overcast tint is mixed into the gradient stops: same pixels as a flat tint on top, two full-screen fills fewer)
       const ovk = wx ? Math.max(0, (wx.cover - 55) / 45) * (wx.kind === 'dry' || wx.kind === 'fog' ? 1 : 1.25) : 0; // 0 … ~1.25 overcast
+      let stops = sky.stops;
       if (ovk > 0) {
         const wet = wx.kind === 'rain' || wx.kind === 'storm';
         const da = Math.min(0.62, (wet ? 0.5 : 0.36) * ovk) * D, na = Math.min(0.5, 0.32 * ovk) * (1 - D);
-        if (da > 0.01) { ctx.fillStyle = `rgba(${wet ? '126,134,146' : '160,166,176'},${da})`; ctx.fillRect(0, 0, W, H); }
-        if (na > 0.01) { ctx.fillStyle = `rgba(14,18,28,${na})`; ctx.fillRect(0, 0, W, H); }
+        const T1 = wet ? [126, 134, 146] : [160, 166, 176], T2 = [14, 18, 28];
+        stops = stops.map((c) => {
+          let v = c.match(/\d+/g).slice(0, 3).map(Number);
+          if (da > 0.01) v = v.map((x, j) => x * (1 - da) + T1[j] * da);
+          if (na > 0.01) v = v.map((x, j) => x * (1 - na) + T2[j] * na);
+          return `rgb(${v.map(Math.round).join(',')})`;
+        });
       }
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      stops.forEach((c, i) => g.addColorStop([0, 0.55, 0.85, 1][i], c));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       const veil = 1 - Math.min(0.75, ovk * 0.6); // sun and moon behind cloud (still tappable)
 
       // sun — arcs from east (left) to west (right) across the day
@@ -474,7 +480,7 @@
         ctx.globalAlpha = Math.min(1, D * 1.4) * veil;
         const sg = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 9);
         sg.addColorStop(0, warm > 0.4 ? 'rgba(255,170,100,.55)' : 'rgba(255,245,220,.6)'); sg.addColorStop(1, 'rgba(255,230,200,0)');
-        ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = sg; ctx.fillRect(sx - sr * 9, sy - sr * 9, sr * 18, sr * 18); // only the glow's box, not the whole canvas
         ctx.fillStyle = mix('#fff8e8', '#ffab66', warm); ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill();
         if (D > 0.5) orb = { x: sx, y: sy, r: sr };
         ctx.globalAlpha = 1;
@@ -486,7 +492,7 @@
         const mxp = W * (W < 900 ? 0.66 : W < 1200 ? 0.52 : 0.62) + smx * 8, myp = H * (W < 900 ? 0.31 : 0.22) + smy * 5, /* clear of the clock/weather label */ mr = Math.max(26, Math.min(W, H) * 0.045);
         const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
         glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
-        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = glow; ctx.fillRect(mxp - mr * 7, myp - mr * 7, mr * 14, mr * 14);
         ctx.fillStyle = '#ffe9d2'; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fill();
         if (D <= 0.5) orb = { x: mxp, y: myp, r: mr };
         ctx.fillStyle = 'rgba(10,14,22,.14)';
