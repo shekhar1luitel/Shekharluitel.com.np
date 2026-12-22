@@ -768,7 +768,7 @@ frontend  React · Vue · JS ES6+ · Tailwind          ${M('# where i visit')}
 data      MySQL · Redis · EXPLAIN, a lot of EXPLAIN
 tools     Git · Docker · Arch/Omarchy · Jira · Bitbucket
 ${M('not on the list: wordpress plugins at 2am. we don’t talk about that.')}`,
-      work: () => `01 ${L('https://veda-app.com', 'veda-app.com')}           core SaaS + mobile APIs for hundreds of schools
+      work: () => innerWidth < 640 ? `${[['https://veda-app.com', 'veda-app.com', 'core SaaS + mobile APIs for hundreds of schools'], ['https://inventory.ingrails.com', 'inventory.ingrails.com', 'multi-tenant ERP (Symfony + React)'], ['https://aabhyas.app/', 'aabhyas.app', 'exam prep for Nepal'], ['https://www.youtube.com/@sashwat_um', 'Sashwat UM', 'youtube, 600+ subscribers']].map(([u, t, d], i) => `0${i + 1} ${L(u, t)}\n   ${M(d)}`).join('\n')}\n${M('the code is in private orgs. no, you can’t see it. yes, it has tests. some.')}` : `01 ${L('https://veda-app.com', 'veda-app.com')}           core SaaS + mobile APIs for hundreds of schools
 02 ${L('https://inventory.ingrails.com', 'inventory.ingrails.com')} multi-tenant ERP (Symfony + React)
 03 ${L('https://aabhyas.app/', 'aabhyas.app')}             exam prep for Nepal
 04 ${L('https://www.youtube.com/@sashwat_um', 'Sashwat UM')}              youtube, 600+ subscribers
