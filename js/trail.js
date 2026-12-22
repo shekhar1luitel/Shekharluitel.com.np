@@ -1,0 +1,37 @@
+/* Reading trail for blog posts: a dotted trail across the top fills as you read,
+   and an altitude counter climbs from Kathmandu (1,400 m) to Everest Base Camp (5,364 m) at the end. */
+(function () {
+  var art = document.querySelector('.article-body');
+  if (!art) return;
+  var bar = document.createElement('div');
+  bar.className = 'read-trail';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span class="read-trail-fill"></span><span class="read-trail-alt"></span>';
+  document.body.appendChild(bar);
+  var fill = bar.firstChild, alt = bar.lastChild, idle, ticking = false;
+  var LOW = 1400, HIGH = 5364;
+
+  function update() {
+    ticking = false;
+    var r = art.getBoundingClientRect(), vh = window.innerHeight, y = window.scrollY;
+    var start = r.top + y - vh * 0.4;                       // the climb starts when the article reaches 40% of the screen
+    var end = Math.min(r.bottom + y - vh * 0.85,            // and ends when its last lines are on screen,
+      document.documentElement.scrollHeight - vh);          // or at the bottom of the page if that comes first
+    var p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 1;
+    fill.style.transform = 'scaleX(' + p + ')';
+    var m = Math.round((LOW + (HIGH - LOW) * p) / 10) * 10;
+    if (p >= 0.985) m = HIGH;
+    alt.textContent = p >= 0.985 ? HIGH.toLocaleString('en-US') + ' m · base camp' : m.toLocaleString('en-US') + ' m';
+    alt.style.left = 'clamp(3.2rem, ' + (p * 100) + '%, calc(100% - 4.2rem))';
+    bar.classList.toggle('is-top', p >= 0.985);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    bar.classList.add('is-moving');
+    clearTimeout(idle);
+    idle = setTimeout(function () { bar.classList.remove('is-moving'); }, 1400);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
