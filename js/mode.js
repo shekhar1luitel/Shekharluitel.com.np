@@ -3,6 +3,8 @@
    Also injects the ☀ / ☾ / ⟳ switch into the nav on every page. */
 (function () {
   var root = document.documentElement;
+  // JS is on: use the phone burger menu from the first paint (avoids the nav jumping when night.js loads)
+  root.classList.add('has-menu');
   function current() {
     var o = null;
     try { o = localStorage.getItem('sky-mode'); } catch (e) {}

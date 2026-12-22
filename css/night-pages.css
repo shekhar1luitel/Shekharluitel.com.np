@@ -1,3 +1,7 @@
+/* metric-matched fallbacks: text keeps its size and line breaks while the web fonts load (no layout jump) */
+@font-face { font-family: "Cormorant Fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"); size-adjust: 95.6%; ascent-override: 96.2%; descent-override: 30.3%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 96.7%; ascent-override: 100.3%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
 /* night skin for blog hub + articles — loaded after developer.css */
 
 html, html[data-theme="dark"], html[data-theme="light"] {
@@ -7,11 +11,11 @@ html, html[data-theme="dark"], html[data-theme="light"] {
   --ember: #ff9b5e;
   --mist: #8d95a8;
   --line: rgba(244, 241, 234, 0.12);
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
   --hand: "Mansalva", cursive;
 
-  --font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter Tight", "Inter Tight Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
   --bg-body: #0a0e16;
   --bg-surface: #0f1522;
   --bg-surface-elevated: #161d2d;
@@ -182,7 +186,7 @@ a { color: var(--peach); }
 
 /* ---------- DAY MODE (follows Nepal time / chosen mode) ---------- */
 html.day, html.day[data-theme="dark"], html.day[data-theme="light"] {
-  --night: #efe9dd; --mist: #5b6169; --line: rgba(29, 33, 36, .13); --peach: #b45a1e; --ember: #d9772f;
+  --night: #efe9dd; --mist: #5b6169; --line: rgba(29, 33, 36, .13); --peach: #a3511b; --ember: #d9772f;
   --bg-body: #efe9dd; --bg-surface: #f6f1e7; --bg-surface-elevated: #fbf8f2; --bg-card: rgba(251, 248, 242, .9);
   --border-subtle: rgba(29, 33, 36, .12); --border-active: rgba(180, 90, 30, .4);
   --text-primary: #1d2124; --text-secondary: #3a3f45; --text-muted: #5b6169;
@@ -199,7 +203,7 @@ html.day .article-body h2, html.day .article-body h3, html.day .article-body blo
 html.day .article-body :not(pre) > code { background: rgba(180, 90, 30, .1); }
 html.day .ai-quick-summary { background: #fbf8f2 !important; }
 html.day .btn-outline { color: #1d2124 !important; }
-html.day .btn-primary { color: #fbf8f2 !important; }
+html.day .btn-primary { color: #fbf8f2 !important; background: #8d4c28 !important; border-color: #8d4c28 !important; }
 html.day .category-pill.active { color: #fbf8f2 !important; }
 html.day .blog-search-box input { color: #1d2124 !important; }
 html.day .photo-grid img, html.day .article-body img { box-shadow: 0 20px 40px -20px rgba(60, 40, 20, .45); }
@@ -209,3 +213,4 @@ html.day .photo-grid img, html.day .article-body img { box-shadow: 0 20px 40px -
   .article-meta { column-gap: 1.1rem; }
   .article-meta > span:nth-child(2n) { display: none; }
 }
+article img, .article-body img { max-width: 100%; height: auto; }

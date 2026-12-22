@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="/js/mode.js?v=5"></script>
+  <script src="/js/mode.js?v=6"></script>
   <meta name="theme-color" content="#0a0e16">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Blog & Publications · Shekhar Luitel</title>
@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://shekharluitel.com.np/images/beyond-time-zones-1.jpg">
 
   <link rel="icon" href="/images/logosashwatum.png" type="image/png">
-    <link rel="stylesheet" href="/css/night.css?v=19">
+    <link rel="stylesheet" href="/css/night.css?v=23">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -132,7 +132,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav is-scrolled">
-    <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span><span class="nav-mark-l">Luitel</span></a>
+    <a href="/" class="nav-mark" aria-label="Shekhar Luitel — home"><span class="nav-mark-s">Shekhar</span> <span class="nav-mark-l">Luitel</span></a>
     <nav id="primary-nav" aria-label="Primary">
       <ul class="nav-links">
         <li><a href="/#work">Work</a></li>
@@ -157,13 +157,13 @@
           <span aria-hidden="true">⌕</span>
           <input type="search" id="hub-q" placeholder="search notes — atlassian, mysql, git, omarchy…" autocomplete="off">
         </label>
-        <div class="hub-chips" role="tablist" aria-label="Filter by category"><button type="button" class="chip is-on" data-cat="all">All <sup>9</sup></button><button type="button" class="chip" data-cat="atlassian">Community & events <sup>5</sup></button><button type="button" class="chip" data-cat="career">Career <sup>2</sup></button><button type="button" class="chip" data-cat="linux">Linux <sup>1</sup></button><button type="button" class="chip" data-cat="git">Git <sup>1</sup></button></div>
+        <div class="hub-chips" role="group" aria-label="Filter by category"><button type="button" class="chip is-on" data-cat="all" aria-pressed="true">All <sup>9</sup></button><button type="button" class="chip" aria-pressed="false" data-cat="atlassian">Community & events <sup>5</sup></button><button type="button" class="chip" aria-pressed="false" data-cat="career">Career <sup>2</sup></button><button type="button" class="chip" aria-pressed="false" data-cat="linux">Linux <sup>1</sup></button><button type="button" class="chip" aria-pressed="false" data-cat="git">Git <sup>1</sup></button></div>
       </div>
     </section>
 
     <a class="hub-feature" href="/blog/beyond-time-zones-system-of-work-global-teams/" data-reveal>
       <figure class="polaroid">
-        <img src="/images/beyond-time-zones-1.jpg" alt="Beyond Time Zones: Building a Smarter System of Work for Global Teams">
+        <img src="/images/beyond-time-zones-1.jpg" alt="Beyond Time Zones: Building a Smarter System of Work for Global Teams" width="800" height="600">
         <figcaption class="hand">newest · dec 2026</figcaption>
         <span class="tape tape--a"></span><span class="tape tape--b"></span>
       </figure>
@@ -186,7 +186,7 @@
             <span class="hub-excerpt">Notes from the Atlassian Community Kathmandu session with Sumira Shrestha on how distributed teams can work across time zones through better communication, documentation, ownership, handoffs and visibility.</span>
             <span class="hub-tags">#atlassian #systemofwork #remote</span>
           </span>
-          <img class="hub-thumb" src="/images/beyond-time-zones-1.jpg" alt="" loading="lazy">
+          <img class="hub-thumb" src="/images/beyond-time-zones-1.jpg" alt="" loading="lazy" width="800" height="600">
           <span class="hub-arrow">↗</span>
         </a>
       </li>
@@ -199,7 +199,7 @@
             <span class="hub-excerpt">Notes from volunteering at the ACE Lalitpur workshop &quot;Project Management for Nonprofits&quot; — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.</span>
             <span class="hub-tags">#atlassian #nonprofit #volunteering</span>
           </span>
-          <img class="hub-thumb" src="/images/ace-lalitpur-nonprofit-1.jpg" alt="" loading="lazy">
+          <img class="hub-thumb" src="/images/ace-lalitpur-nonprofit-1.jpg" alt="" loading="lazy" width="800" height="480">
           <span class="hub-arrow">↗</span>
         </a>
       </li>
@@ -277,7 +277,7 @@
             <span class="hub-excerpt">Key takeaways from Om Prakash Sharma&#x27;s session at ACE Lalitpur on architecting AI-First product organizations, multi-agent systems, and deploying Hermes Agents with Jira and Slack.</span>
             <span class="hub-tags">#ai #agents #mcp</span>
           </span>
-          <img class="hub-thumb" src="/images/hermes-agents-om-prakash.jpg" alt="" loading="lazy">
+          <img class="hub-thumb" src="/images/hermes-agents-om-prakash.jpg" alt="" loading="lazy" width="800" height="600">
           <span class="hub-arrow">↗</span>
         </a>
       </li>
@@ -290,7 +290,7 @@
             <span class="hub-excerpt">Reflections and event highlights from the Atlassian Community event at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket AI, Rovo Dev, Smart Commits, and CI/CD automation.</span>
             <span class="hub-tags">#atlassian #bitbucket #ai</span>
           </span>
-          <img class="hub-thumb" src="/images/atlassian-community-kathmandu.jpg" alt="" loading="lazy">
+          <img class="hub-thumb" src="/images/atlassian-community-kathmandu.jpg" alt="" loading="lazy" width="780" height="1040">
           <span class="hub-arrow">↗</span>
         </a>
       </li>
@@ -303,7 +303,7 @@
     <span class="foot-links"><a href="/">Home</a><a href="/feed.xml">RSS</a><a href="/resume/">Resume</a></span>
   </footer>
 
-  <script src="/js/night.js?v=16" defer></script>
+  <script src="/js/night.js?v=19" defer></script>
   <script>
   (() => {
     const q = document.getElementById('hub-q'), rows = [...document.querySelectorAll('.hub-row')];
@@ -321,7 +321,7 @@
     };
     q.addEventListener('input', apply);
     chips.forEach((c) => c.addEventListener('click', () => {
-      chips.forEach((x) => x.classList.toggle('is-on', x === c)); cat = c.dataset.cat; apply();
+      chips.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c); }); cat = c.dataset.cat; apply();
     }));
   })();
   </script>

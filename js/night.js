@@ -158,7 +158,7 @@
 
     const build = () => {
       // the hero is soft gradients and clouds: 1.25x density looks the same and costs far less per frame
-      ({ ctx, w: W, h: H } = fitCanvas(cv, 1.25));
+      ({ ctx, w: W, h: H } = fitCanvas(cv, lowRes ? 0.75 : 1.25));
       const count = Math.round((W * H) / 3800);
       stars = Array.from({ length: count }, () => ({
         x: Math.random(), y: Math.pow(Math.random(), 1.4) * 0.8,
@@ -276,8 +276,12 @@
     let ridgeCols = null;
     const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
 
+    // adaptive quality: if frames are slow on this device, draw every other frame, then at lower resolution
+    let skip = false, lowRes = false, fc = 0, costSum = 0, costN = 0, lastT = 0, warm = 0;
     const frame = (once) => {
       if (!running && once !== true) return;
+      if (once !== true && skip && (fc++ & 1)) { requestAnimationFrame(frame); return; }
+      const t0 = performance.now();
       t += 1 / 60;
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
       // ease toward the target sky (smooth when switching presets)
@@ -469,6 +473,16 @@
         }
       }
 
+      if (once !== true && !lowRes) {
+        // real time between drawn frames (includes painting, which happens after this code returns)
+        if (lastT && t0 - lastT < 1000 && ++warm > 30) { costSum += t0 - lastT; costN++; } // skip the noisy first frames
+        lastT = t0;
+        if (costN === 15) {
+          const avg = costSum / costN; costSum = costN = 0;
+          if (!skip && avg > 24) skip = true;            // under ~40 fps: draw at half rate
+          else if (skip && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
+        }
+      }
       if (!reduced && once !== true) requestAnimationFrame(frame);
     };
     window.__skyDraw = () => frame(true);
