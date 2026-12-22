@@ -384,6 +384,17 @@
       html.day .resume-container { box-shadow: 0 40px 90px -35px rgba(60,40,20,.45) !important; }
     }
   </style>
+  <style>
+    /* print: fit the CV on two A4 pages (rem-based sizes scale with the root) */
+    @media print {
+      html { font-size: 13px; }
+      @page { margin: 1.1cm 1.3cm; }
+      .cv-section { margin-top: 1rem !important; }
+      .section-heading { margin-bottom: .55rem !important; }
+      .exp-item, .edu-item, .skills-table tr { break-inside: avoid; }
+      .section-heading { break-after: avoid; }
+    }
+  </style>
 </head>
 <body>
 
