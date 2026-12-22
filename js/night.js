@@ -759,7 +759,11 @@ ${M('there may also be commands that are not on this list. i am not saying there
       whoami: () => `you? a visitor with good taste in websites.
 ${M('me:')} Shekhar Luitel. full stack developer (mid backend, junior frontend, honest about both) @ Veda App, Nepal.
 3+ years of PHP, Laravel, Symfony, React & MySQL. Started as an intern in 2023, still here, now with more opinions.`,
-      stack: () => `backend   PHP 8 · Laravel · Symfony · CodeIgniter   ${M('# where i live')}
+      stack: () => innerWidth < 640 ? `${C('backend')}  PHP 8 · Laravel · Symfony · CodeIgniter ${M('# where i live')}
+${C('frontend')} React · Vue · JS ES6+ · Tailwind ${M('# where i visit')}
+${C('data')}     MySQL · Redis · EXPLAIN, a lot of EXPLAIN
+${C('tools')}    Git · Docker · Arch/Omarchy · Jira · Bitbucket
+${M('not on the list: wordpress plugins at 2am. we don’t talk about that.')}` : `backend   PHP 8 · Laravel · Symfony · CodeIgniter   ${M('# where i live')}
 frontend  React · Vue · JS ES6+ · Tailwind          ${M('# where i visit')}
 data      MySQL · Redis · EXPLAIN, a lot of EXPLAIN
 tools     Git · Docker · Arch/Omarchy · Jira · Bitbucket
@@ -776,7 +780,9 @@ linkedin  ${L('https://www.linkedin.com/in/shekhar-luitel33/', 'shekhar-luitel33
 phone     +977 9846684310   ${M('(whatsapp works. calls at 3am do not.)')}`,
       resume: () => { open('/resume/', '_blank'); return 'opened the CV in a new tab. it’s the same person, just in a tie.'; },
       cv: () => cmds.resume(),
-      neofetch: () => `${C('        /\\         ')}  ${C('shekhar')}@${C('nepal')}
+      neofetch: () => innerWidth < 640 ? `${C('shekhar')}@${C('nepal')}
+----------------
+${[['OS', 'Arch Linux (Omarchy), btw'], ['Host', 'Veda App (वेद)'], ['Uptime', '3+ years in production'], ['Shell', 'zsh + one very lazy git alias'], ['Stack', 'PHP 8, Laravel, Symfony, React, MySQL'], ['Fuel', 'chiya (milk tea), 4 cups/day'], ['Location', 'Biratnagar ↔ Lalitpur'], ['Bugs', 'yes']].map(([k, v]) => `${C(k)}${' '.repeat(10 - k.length)}${v}`).join('\n')}` : `${C('        /\\         ')}  ${C('shekhar')}@${C('nepal')}
 ${C('       /  \\        ')}  ----------------
 ${C('      /\\   \\       ')}  ${C('OS')}       Arch Linux (Omarchy), btw
 ${C('     /  __  \\      ')}  ${C('Host')}     Veda App (वेद)
@@ -796,6 +802,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       trek: () => {
         const camps = [[5364, 'Everest Base Camp', 'backend', 'PHP · Laravel · Symfony · CodeIgniter'], [4380, 'Gosaikunda', 'data', 'MySQL · indexes · Redis'],
           [4130, 'Annapurna Base Camp', 'architecture', 'REST · multi-tenant · RBAC'], [3210, 'Poon Hill', 'frontend', 'React · Vue · Tailwind'], [2175, 'Nagarkot', 'tooling', 'Git · Docker · Arch Linux']];
+        if (innerWidth < 640) return `${M('the route. altitude = how deep i go.')}\n\n${camps.map(([m, place, cat, tools]) => `${m.toLocaleString('en-US')} m  ${place}\n  ${C('█'.repeat(Math.round((m - 1400) / 260)))} ${cat}\n  ${M(tools)}`).join('\n')}\n\n${M('Kathmandu valley, 1,400 m: where every project starts.')}`;
         const rows = camps.map(([m, place, cat, tools]) => `${m.toLocaleString('en-US').padStart(5)} m  ${place.padEnd(20)} ${C('█'.repeat(Math.round((m - 1400) / 220)).padEnd(19))} ${cat.padEnd(13)}${M(tools)}`);
         return `${M('the route. altitude = how deep i go. (scroll to "Technical stack" for the pretty version)')}\n\n${rows.join('\n')}\n\n${M('       Kathmandu valley, 1,400 m: where every project starts.')}`;
       },
