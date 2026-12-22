@@ -738,3 +738,6 @@ html.day .portfolio-facts dt { color: #8d4c28; }
 #contact-wx { margin-top: -1.2rem; }
 .camp-now { color: var(--mist); letter-spacing: .06em; }
 .trek-live { color: var(--peach); }
+/* iOS Safari zooms into any input under 16px on focus and leaves the page zoomed: keep inputs at 16px+ on touch screens */
+@media (pointer: coarse), (max-width: 900px) { .term-in input, .hub-search input, input, textarea, select { font-size: max(16px, 1em); } }
+.term-box { max-height: 100%; }

@@ -82,7 +82,7 @@
         let city = ''; try { city = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').split('/').pop().replace(/_/g, ' '); city = { Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh City', Kiev: 'Kyiv', Katmandu: 'Kathmandu' }[city] || city; } catch (e) {}
         const mine = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         const a = Math.abs(diff), hrs = Math.floor(a / 60), mins = a % 60, gap = `${hrs ? hrs + 'h' : ''}${hrs && mins ? ' ' : ''}${mins ? mins + 'm' : ''}`;
-        lo.textContent = `it’s ${mine}${city ? ' in ' + city : ' for you'} · Nepal is ${gap} ${diff < 0 ? 'ahead of' : 'behind'} you`;
+        lo.textContent = `it’s ${mine}${city ? ' in ' + city : ' for you'} · Nepal is ${gap} ${diff < 0 ? 'ahead of' : 'behind'} you${mins === 45 || mins === 15 ? ` (yes, the ${mins} minutes are real)` : ''}`;
       }
     }
   };
@@ -406,7 +406,7 @@
       if (cw) cw.textContent = wx && !wx.demo ? `here in Lalitpur: ${wx.temp}°C, ${wx.label}${wx.aqi > 100 ? ', hazy' : ''}.` : '';
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
-      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.aqi != null && wx.aqi <= 60 && wx.cover < 35 && skyTarget.day > 0.5 ? 'clear air over Kathmandu today: the Himalaya is out. here too.' : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
@@ -1007,12 +1007,16 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 
     /* ---- input, history, tab-complete ---- */
     const hist = []; let hi = 0;
+    // phones: keep the terminal inside the part of the screen the keyboard leaves visible
+    const vv = window.visualViewport;
+    const fitVV = () => { if (!vv || term.hidden) return; term.style.top = vv.offsetTop + 'px'; term.style.height = vv.height + 'px'; term.style.bottom = 'auto'; };
     const openT = () => {
       term.hidden = false;
+      if (vv) { vv.addEventListener('resize', fitVV); vv.addEventListener('scroll', fitVV); fitVV(); }
       if (!out.textContent) print(`${M('shekhar@nepal — tiny shell. type')} ${C('help')}${M(', or just ask something.')}`);
       setTimeout(() => input.focus(), 30);
     };
-    const close = () => { term.hidden = true; };
+    const close = () => { term.hidden = true; if (vv) { vv.removeEventListener('resize', fitVV); vv.removeEventListener('scroll', fitVV); } term.style.top = term.style.height = term.style.bottom = ''; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const raw = input.value.trim(); input.value = '';
