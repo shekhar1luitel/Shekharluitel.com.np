@@ -247,6 +247,9 @@
       [21, NIGHT, 1, 0], [24, NIGHT, 1, 0],
     ];
     // real sunrise/sunset for Lalitpur (NOAA approximation, ~1 min accurate), in Nepal clock hours
+    // moon age as a fraction of the synodic month (0 new, 0.5 full), from the new moon of 6 Jan 2000 18:14 UTC
+    const moonPhase = (ms) => ((((ms - 947182440000) / 864e5 / 29.530588853) % 1) + 1) % 1;
+    let moonP = moonPhase(Date.now());
     const sunTimes = (t) => {
       const N = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(t.getFullYear(), 0, 1)) / 864e5) + 1;
       const g = 2 * Math.PI / 365 * (N - 1), la = 27.67 * Math.PI / 180;
@@ -261,7 +264,7 @@
       return r < rise ? r * 5.8 / rise : r <= set ? 5.8 + (r - rise) / (set - rise) * 13.2 : 19 + (r - set) * 5 / (24 - set);
     };
     const clockOf = (hh) => { const h = Math.floor(hh), m = Math.round((hh - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
-    window.__sun = { times: sunTimes, hour: skyHour };
+    window.__sun = { times: sunTimes, hour: skyHour, moon: (p) => { if (p != null) moonP = p; return moonP; } };
     const PRESET = { night: 23, dawn: 6.2, day: 12, sunset: 18.3, dusk: 18.3 };
     const phaseName = (h) => h < 5 ? 'night' : h < 6.8 ? 'dawn' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 19.2 ? 'sunset' : h < 21 ? 'evening' : 'night';
     const skyAt = (h) => {
@@ -419,6 +422,15 @@
         ctx.fillStyle = 'rgba(10,14,22,.14)';
         ctx.beginPath(); ctx.arc(mxp - mr * .3, myp - mr * .2, mr * .22, 0, 7); ctx.fill();
         ctx.beginPath(); ctx.arc(mxp + mr * .35, myp + mr * .3, mr * .14, 0, 7); ctx.fill();
+        // tonight's real phase: shade the unlit part (lit side on the right while waxing, as seen from Nepal)
+        const k = Math.cos(2 * Math.PI * moonP), waning = moonP > 0.5;
+        if (k > -0.995) {
+          ctx.save(); ctx.translate(mxp, myp); if (waning) ctx.scale(-1, 1);
+          ctx.fillStyle = 'rgba(12,16,28,.86)'; ctx.beginPath();
+          ctx.arc(0, 0, mr + 0.5, -Math.PI / 2, Math.PI / 2, true);
+          ctx.ellipse(0, 0, (mr + 0.5) * Math.abs(k), mr + 0.5, 0, Math.PI / 2, -Math.PI / 2, k > 0);
+          ctx.fill(); ctx.restore();
+        }
         ctx.globalAlpha = 1;
       }
 
@@ -701,6 +713,7 @@
   ${C('neofetch')}   system info, obviously ${C('sky')} &lt;day|night|dawn|sunset|live&gt;
   ${C('weather')}    live Lalitpur weather  ${C('weather')} &lt;rain|snow|fog|storm|clear&gt;
   ${C('trek')}       the route to the backend
+  ${C('moon')}       tonight’s moon over Nepal
   ${C('ls')} ${C('cat')} ${C('pwd')} ${C('date')} ${C('echo')} ${C('history')} ${C('clear')} ${C('exit')}
 ${M('or just ask something. "are you hiring?", "laravel or symfony?", "tabs or spaces?"')}
 ${M('there may also be commands that are not on this list. i am not saying there are. i am not saying there aren’t.')}`,
@@ -748,6 +761,14 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return `${M('the route. altitude = how deep i go. (scroll to "Technical stack" for the pretty version)')}\n\n${rows.join('\n')}\n\n${M('       Kathmandu valley, 1,400 m: where every project starts.')}`;
       },
       route: () => cmds.trek(),
+      moon: () => {
+        const p = window.__sun?.moon(); if (p == null) return 'no sky on this page. try the homepage.';
+        const lit = Math.round((1 - Math.cos(2 * Math.PI * p)) * 50), age = p * 29.53;
+        const name = p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
+        const toFull = ((0.5 - p + 1) % 1) * 29.53, toNew = (1 - p) * 29.53;
+        const next = toFull < toNew ? `full moon in ${toFull < 1 ? 'under a day' : Math.round(toFull) + ' days'}` : `new moon (aunsi) in ${toNew < 1 ? 'under a day' : Math.round(toNew) + ' days'}`;
+        return `${name}, ${lit}% lit, ${Math.round(age)} days old. ${next}.\n${M('the moon in the hero is drawn at tonight’s real phase.')}`;
+      },
       weather: (a) => {
         const W = window.__wx; if (!W) return 'no sky on this page. try the homepage.';
         if (a) {
