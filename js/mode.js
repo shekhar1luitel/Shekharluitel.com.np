@@ -12,11 +12,23 @@
     if (q) o = q === 'live' ? null : q;
     return o;
   }
+  // real Lalitpur sunrise/sunset (NOAA approximation), stretched onto the sky keyframes (sun up 5.8 → down 19.0).
+  // Keep in step with sunTimes/skyHour in night.js.
+  function skyHour(t) {
+    var N = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(t.getFullYear(), 0, 1)) / 864e5) + 1;
+    var g = 2 * Math.PI / 365 * (N - 1), la = 27.67 * Math.PI / 180, c = Math.cos, s = Math.sin;
+    var eq = 229.18 * (0.000075 + 0.001868 * c(g) - 0.032077 * s(g) - 0.014615 * c(2 * g) - 0.040849 * s(2 * g));
+    var d = 0.006918 - 0.399912 * c(g) + 0.070257 * s(g) - 0.006758 * c(2 * g) + 0.000907 * s(2 * g) - 0.002697 * c(3 * g) + 0.00148 * s(3 * g);
+    var ha = Math.acos(c(90.833 * Math.PI / 180) / (c(la) * c(d)) - Math.tan(la) * Math.tan(d)) * 180 / Math.PI;
+    var rise = (720 - 4 * (85.32 + ha) - eq + 345) / 60, set = (720 - 4 * (85.32 - ha) - eq + 345) / 60;
+    var r = t.getHours() + t.getMinutes() / 60;
+    return r < rise ? r * 5.8 / rise : r <= set ? 5.8 + (r - rise) / (set - rise) * 13.2 : 19 + (r - set) * 5 / (24 - set);
+  }
   function apply() {
     var o = current();
     var P = { night: 23, dawn: 6.2, day: 12, sunset: 18.3 };
     var n = new Date(Date.now() + (345 + new Date().getTimezoneOffset()) * 60000);
-    var h = o && P[o] != null ? P[o] : n.getHours() + n.getMinutes() / 60;
+    var h = o && P[o] != null ? P[o] : skyHour(n);
     // daylight curve — same keyframes as the hero sky in night.js
     var K = [[0, 0], [4.8, 0], [5.8, .25], [7, .85], [9, 1], [16, 1], [17.6, .7], [18.6, .35], [19.6, .05], [21, 0], [24, 0]];
     var i = 0; while (K[i + 1][0] < h) i++;

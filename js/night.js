@@ -246,6 +246,22 @@
       [19.6, ['#0a0f22', '#171c38', '#3a2c48', '#5a3a45'], 0.8, 0.05],
       [21, NIGHT, 1, 0], [24, NIGHT, 1, 0],
     ];
+    // real sunrise/sunset for Lalitpur (NOAA approximation, ~1 min accurate), in Nepal clock hours
+    const sunTimes = (t) => {
+      const N = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(t.getFullYear(), 0, 1)) / 864e5) + 1;
+      const g = 2 * Math.PI / 365 * (N - 1), la = 27.67 * Math.PI / 180;
+      const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+      const d = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+      const ha = Math.acos(Math.cos(90.833 * Math.PI / 180) / (Math.cos(la) * Math.cos(d)) - Math.tan(la) * Math.tan(d)) * 180 / Math.PI;
+      return { rise: (720 - 4 * (85.32 + ha) - eq + 345) / 60, set: (720 - 4 * (85.32 - ha) - eq + 345) / 60 };
+    };
+    // the sky keyframes are drawn for a sun that rises at 5.8 and sets at 19.0: stretch the real day onto them
+    const skyHour = (t) => {
+      const r = t.getHours() + t.getMinutes() / 60, { rise, set } = sunTimes(t);
+      return r < rise ? r * 5.8 / rise : r <= set ? 5.8 + (r - rise) / (set - rise) * 13.2 : 19 + (r - set) * 5 / (24 - set);
+    };
+    const clockOf = (hh) => { const h = Math.floor(hh), m = Math.round((hh - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+    window.__sun = { times: sunTimes, hour: skyHour };
     const PRESET = { night: 23, dawn: 6.2, day: 12, sunset: 18.3, dusk: 18.3 };
     const phaseName = (h) => h < 5 ? 'night' : h < 6.8 ? 'dawn' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 19.2 ? 'sunset' : h < 21 ? 'evening' : 'night';
     const skyAt = (h) => {
@@ -324,7 +340,7 @@
     };
     const readSky = (snap) => {
       const ov = window.__sky;
-      const n = npTime(), h = PRESET[ov] ?? n.getHours() + n.getMinutes() / 60;
+      const n = npTime(), h = PRESET[ov] ?? skyHour(n);
       skyTarget = skyAt(h);
       body.classList.toggle('sky-day', skyTarget.day > 0.5);
       const lab = $('#sky-phase');
@@ -332,7 +348,7 @@
       if (lab) lab.textContent = (ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`) + wxTxt;
       const hint = $('#hero-hint-text');
       const fest = festFor(bsDate(n));
-      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
+      if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${clockOf(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
