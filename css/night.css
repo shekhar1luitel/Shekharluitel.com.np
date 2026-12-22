@@ -204,21 +204,45 @@ section:not(.hero) { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); position: r
 .letter-lead em { color: #b45a1e; }
 .letter-sign { font-size: 2rem; color: var(--ink); text-align: right; }
 
-/* ---------- sky / constellations ---------- */
-.sky { background: linear-gradient(var(--night), var(--night-2) 40%, var(--night)); }
-.sky-stage { position: relative; height: min(78vh, 720px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: radial-gradient(ellipse at 50% 120%, rgba(255, 155, 94, .12), transparent 60%); }
-.sky-canvas { width: 100%; height: 100%; display: block; }
-.star-card {
-  position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(330px, calc(100% - 3rem));
-  padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 4px;
-  background: rgba(10, 14, 22, .75); backdrop-filter: blur(8px); pointer-events: none;
+/* ---------- stack: trek route ---------- */
+.trek { --th: clamp(150px, 17vw, 230px); position: relative; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.trek-profile { position: absolute; left: 0; top: 0; width: 100%; height: var(--th); overflow: visible; }
+.trek-ridge { fill: url(#trek-fade); }
+.trek-fade-top { stop-color: rgba(244, 241, 234, .09); } .trek-fade-bot { stop-color: rgba(244, 241, 234, 0); }
+.trek-trail { fill: none; stroke: var(--peach); stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; opacity: .85; }
+.trek-camps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.camp { position: relative; padding: calc(var(--th) + 1.4rem) .8rem 0; text-align: center; }
+.camp::before { /* drop line from the camp down to its label */
+  content: ""; position: absolute; left: 50%; top: calc(var(--th) * var(--y) / 200 + 9px); height: calc(var(--th) * (1 - var(--y) / 200) + .4rem);
+  border-left: 1px dotted rgba(244, 241, 234, .22);
 }
-.star-card-group { font-family: var(--mono); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--peach); }
-.star-card-name { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: .2rem 0 .3rem; line-height: 1.05; }
-.star-card-desc { margin: 0; color: var(--mist); font-size: .92rem; line-height: 1.5; }
-.stack-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem 2rem; margin-top: 3rem; }
-.stack-list h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.5rem; margin: 0 0 .2rem; color: var(--peach); }
-.stack-list p { margin: 0; color: var(--mist); font-size: .92rem; }
+.camp-pin { position: absolute; left: 50%; top: calc(var(--th) * var(--y) / 200 - 7px); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--night); border: 2px solid var(--peach); box-shadow: 0 0 0 5px rgba(255, 217, 179, .08); transition: transform .4s var(--ease), box-shadow .4s; }
+.camp:last-child .camp-pin::before { content: ""; position: absolute; left: 4px; bottom: 12px; width: 1.5px; height: 26px; background: var(--paper); }
+.camp:last-child .camp-pin::after { content: ""; position: absolute; left: 5.5px; bottom: 26px; border-style: solid; border-width: 6px 0 6px 15px; border-color: transparent transparent transparent var(--ember); }
+.camp:hover .camp-pin { transform: scale(1.35); box-shadow: 0 0 0 8px rgba(255, 217, 179, .14); }
+.camp-alt { margin: 0; font: .7rem var(--mono); letter-spacing: .14em; color: var(--peach); }
+.camp-place { margin: .25rem 0 0; font-size: 1.15rem; line-height: 1.2; color: var(--mist); }
+.camp h3 { margin: .5rem 0 .15rem; font: italic 400 clamp(1.6rem, 2.3vw, 2.1rem)/1.05 var(--serif); color: var(--paper); transition: color .3s; }
+.camp:hover h3 { color: var(--peach); }
+.camp-note { margin: 0 0 .7rem; font: italic 1rem/1.35 var(--serif); color: var(--mist); }
+.camp-tools { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--paper-2); }
+.trek-legend { margin: 2.6rem 0 0; font: .68rem var(--mono); letter-spacing: .1em; color: var(--mist); text-align: right; }
+.trek-legend span { color: var(--peach); }
+html.day .trek-fade-top { stop-color: rgba(29, 33, 36, .1); } html.day .trek-fade-bot { stop-color: rgba(29, 33, 36, 0); }
+html.day .camp::before { border-left-color: rgba(29, 33, 36, .25); }
+html.day .camp h3 { color: #1d2124; }
+html.day .camp-pin { box-shadow: 0 0 0 5px rgba(180, 90, 30, .1); }
+@media (max-width: 900px) {
+  .trek-profile { display: none; }
+  .trek-camps { grid-template-columns: 1fr; gap: 2.2rem; padding-left: 2.2rem; }
+  .trek-camps::before { content: ""; position: absolute; left: 6px; top: .5rem; bottom: .5rem; border-left: 2px dotted var(--peach); opacity: .6; }
+  .camp { padding: 0; text-align: left; }
+  .camp::before { display: none; }
+  .camp-pin { left: -2.2rem; top: .15rem; margin-left: 0; }
+  .camp-note { margin-bottom: .4rem; }
+  .trek-legend { text-align: left; }
+}
 
 /* ---------- logbook ---------- */
 .log { list-style: none; margin: 0; padding: 0; max-width: 1150px; }
@@ -333,7 +357,7 @@ html.day .project-card:hover { box-shadow: 0 32px 60px -22px rgba(60, 40, 20, .5
 @media (min-width: 901px) and (max-width: 1199px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .board { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.5rem .5rem 2rem; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); }
-  .pin { flex: 0 0 72%; scroll-snap-align: center; }
+  .pin { flex: 0 0 min(72%, 300px); scroll-snap-align: center; }
   .pin:nth-child(even) { margin-top: 1.5rem; }
 }
 
@@ -434,9 +458,6 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .log-year span { display: inline; margin-left: .6rem; }
 
 
-  .sky-stage { height: auto; }
-  .sky-canvas { height: 820px; }
-  .star-card { position: relative; left: auto; bottom: auto; width: auto; margin: 0 1rem 1rem; }
     .contact-grid a { border-right: 0; border-bottom: 1px solid var(--line); }
   .contact-grid a:last-child { border-bottom: 0; }
 }
@@ -578,10 +599,6 @@ html.day .nav-burger span { background: #1d2124; }
 html.day .sky-day .nav:not(.is-scrolled, .is-open) .nav-burger span { background: #fff; }
 html.day .letter { background-color: #fbf8f2; box-shadow: 0 40px 90px -35px rgba(70, 45, 20, .35), 0 0 0 1px rgba(0, 0, 0, .04); }
 html.day .letter-wrap { background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(217, 119, 47, .1), transparent 70%); }
-html.day .sky-stage { background: radial-gradient(ellipse at 50% 120%, rgba(255, 155, 94, .16), transparent 60%), #0b1019; border-color: rgba(29, 33, 36, .2); box-shadow: 0 30px 70px -30px rgba(40, 30, 20, .45); }
-html.day .star-card { color: #f4f1ea; }
-html.day .star-card-desc { color: #a9b0bf; }
-html.day .star-card-group { color: #ffd9b3; }
 html.day .log-year { -webkit-text-stroke-color: rgba(29, 33, 36, .35); }
 html.day .log-entry--edu .log-year { -webkit-text-stroke-color: rgba(29, 33, 36, .2); }
 html.day .hub-row > a::before { background: linear-gradient(90deg, rgba(180, 90, 30, .07), transparent); }

@@ -263,7 +263,7 @@
       const lab = $('#sky-phase');
       if (lab) lab.textContent = ov && PRESET[ov] ? `${ov === "day" ? "morning" : ov} mode · your choice` : `live sky · ${phaseName(h)} in Nepal`;
       const hint = $('#hero-hint-text');
-      if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'drag across the sky to draw a constellation' : 'the stars come out after 7 PM Nepal time';
+      if (hint) hint.textContent = skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : 'the stars come out after 7 PM Nepal time';
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
     window.__skyRefresh = readSky;
@@ -339,18 +339,6 @@
           a *= SA;
           ctx.fillStyle = s.warm ? `rgba(255,217,179,${a})` : `rgba(244,241,234,${a})`;
           ctx.beginPath(); ctx.arc(x, y, s.r * (hd < 140 ? 1 + (1 - hd / 140) * 0.8 : 1), 0, 7); ctx.fill();
-        }
-      }
-
-      // hover web (night only)
-      if (hoverX > -900 && !current && SA > 0.3) {
-        ctx.lineWidth = 0.6;
-        for (const s of stars) {
-          const [x, y] = starPos(s), d = Math.hypot(x - hoverX, y - hoverY);
-          if (d < 120) {
-            ctx.strokeStyle = `rgba(255,217,179,${(1 - d / 120) * 0.35 * SA})`;
-            ctx.beginPath(); ctx.moveTo(hoverX, hoverY); ctx.lineTo(x, y); ctx.stroke();
-          }
         }
       }
 
@@ -518,8 +506,6 @@
         else if (orbTaps.length >= 3) window.__toast?.(`${5 - orbTaps.length} more…`);
         return;
       }
-      current = { pts: [], life: 1 };
-      const s = nearestStar(x, y, 46); if (s) current.pts.push(s);
     });
     const finish = () => {
       if (!current) return;
@@ -548,143 +534,6 @@
       const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 800));
       document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
     }
-  })();
-
-  /* ---------------- STACK: constellation map ---------------- */
-  (function constellations() {
-    const cv = $('#constellations'); if (!cv || !cv.getContext('2d')) return;
-    cv.closest('.sky-stage').hidden = false;
-    const card = $('#star-card');
-    const groups = [
-      { name: 'Backend', x: 0.2, y: 0.3, stars: [
-        { n: 'PHP 8+', w: 3, dx: 0, dy: 0, d: 'Typed properties, attributes, enums — the language I think in.' },
-        { n: 'Laravel', w: 3, dx: 70, dy: -50, d: 'Eloquent, queues, events, middleware, service providers, REST controllers.' },
-        { n: 'Symfony', w: 2.5, dx: 140, dy: -10, d: 'DI, Doctrine, service-oriented ERP modules for Inventory Symphony.' },
-        { n: 'CodeIgniter', w: 2.5, dx: 90, dy: 60, d: 'Where Veda’s core APIs started: HMVC, custom libs, performance tuning.' },
-        { n: 'Queues & jobs', w: 1.5, dx: -40, dy: 80, d: 'Push-notification queues and background processing that never drops a message.' },
-      ] },
-      { name: 'Frontend', x: 0.76, y: 0.24, stars: [
-        { n: 'React', w: 2.5, dx: 0, dy: 0, d: 'Hooks, context, clean state flow — portals and dashboards for Veda & Inventory.' },
-        { n: 'JavaScript', w: 2, dx: -80, dy: 40, d: 'ES6+, async/await, fetch, modular code. (This whole site is vanilla JS.)' },
-        { n: 'Vue', w: 1.5, dx: 70, dy: 50, d: 'Single-file components and reactive dashboards.' },
-        { n: 'Tailwind', w: 1.2, dx: 10, dy: 100, d: 'Used for Aabhyas’ calm, mobile-first UI.' },
-      ] },
-      { name: 'Data', x: 0.47, y: 0.47, stars: [
-        { n: 'MySQL', w: 3, dx: 0, dy: 0, d: 'Schema design, normalization, composite indexes, ACID transactions.' },
-        { n: 'EXPLAIN', w: 2, dx: 80, dy: 30, d: 'Slow-query logs and query plans — turning 9-second reports into 200ms.' },
-        { n: 'Redis', w: 1.6, dx: -60, dy: 55, d: 'Caching hot reads behind high-traffic mobile endpoints.' },
-        { n: 'N+1 hunting', w: 1.3, dx: 30, dy: 90, d: 'Eager loading and batching; my favourite kind of bug to kill.' },
-      ] },
-      { name: 'Architecture', x: 0.58, y: 0.8, stars: [
-        { n: 'REST APIs', w: 3, dx: 0, dy: 0, d: '100+ endpoints shipped: versioned, paginated, token-authed, predictable.' },
-        { n: 'Multi-tenant', w: 2.5, dx: 90, dy: -40, d: 'Tenant isolation across hundreds of schools sharing one platform.' },
-        { n: 'RBAC & auth', w: 2, dx: 170, dy: 10, d: 'Role-based permissions, CSRF, injection-proof input handling.' },
-        { n: 'ERP logic', w: 1.6, dx: -80, dy: -30, d: 'Stock allocation, requisitions, approvals and audit trails.' },
-      ] },
-      { name: 'Tooling', x: 0.87, y: 0.62, stars: [
-        { n: 'Git', w: 2.5, dx: 0, dy: 0, d: 'Feature branches, reviews, rebases — and a git huddle alias for standups.' },
-        { n: 'Docker', w: 2, dx: -50, dy: 60, d: 'The sane way to run legacy PHP versions on rolling-release Arch.' },
-        { n: 'Arch / Omarchy', w: 2, dx: 30, dy: 120, d: 'Daily driver. Fast, focused, occasionally humbling.' },
-        { n: 'Jira & Bitbucket', w: 1.5, dx: -110, dy: 32, d: 'Sprint flow, PR workflows; regular at Atlassian Community Nepal.' },
-        { n: 'Postman', w: 1.2, dx: 60, dy: -60, d: 'Collections and environments for every API I ship.' },
-      ] },
-    ];
-    let ctx, W, H, scale, all = [], dust = [], active = null, hx = -999, hy = -999, t = 0, ignite = 0, running = false;
-
-    const layout = () => {
-      ({ ctx, w: W, h: H } = fitCanvas(cv, 1.5));
-      const narrow = W < 700;
-      scale = narrow ? Math.min(1, W / 360) * 0.78 : Math.min(W / 1100, H / 650);
-      all = [];
-      // mobile: one cluster per row, spaced by each cluster's real height (label included)
-      const ext = groups.map((g) => { const ys = g.stars.map((st) => st.dy * scale); return { top: Math.min(...ys), h: Math.max(...ys) - Math.min(...ys) + 34 }; });
-      const room = H - 24 - 30, gap = Math.max(12, (room - ext.reduce((a, e) => a + e.h, 0)) / (groups.length - 1));
-      let cy = 24 + 34;
-      groups.forEach((g, gi) => {
-        const gx = narrow ? W * (gi === 1 ? 0.4 : 0.28) : g.x * W;
-        const gy = narrow ? cy - ext[gi].top : g.y * H;
-        cy += ext[gi].h + gap;
-        g.px = gx; g.py = gy;
-        g.stars.forEach((s, i) => {
-          s.x = gx + s.dx * scale; s.y = gy + s.dy * scale; s.g = g; s.order = gi * 6 + i;
-          s.ph = s.ph ?? rand(0, 6.28);
-          all.push(s);
-        });
-      });
-      dust = Array.from({ length: Math.round((W * H) / 2600) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(0.2, 0.9), ph: rand(0, 6.28) }));
-    };
-
-    const frame = (once) => {
-      if (!running && once !== true) return;
-      t += 1 / 60; ignite = Math.min(groups.length * 6 + 4, ignite + (reduced ? 99 : 0.3));
-      ctx.clearRect(0, 0, W, H);
-      for (const d of dust) {
-        ctx.fillStyle = `rgba(244,241,234,${0.15 + 0.15 * Math.sin(t + d.ph)})`;
-        ctx.fillRect(d.x, d.y, d.r, d.r);
-      }
-
-      // hover detection
-      let near = null, nd = 32 * 32;
-      for (const s of all) { const d = (s.x - hx) ** 2 + (s.y - hy) ** 2; if (d < nd) { nd = d; near = s; } }
-      if (near !== active) {
-        active = near || active; // keep last selection when leaving
-        if (near) {
-          card.querySelector('.star-card-group').textContent = near.g.name;
-          card.querySelector('.star-card-name').textContent = near.n;
-          card.querySelector('.star-card-desc').textContent = near.d;
-        }
-      }
-
-      for (const g of groups) {
-        const lit = g.stars.filter((s) => s.order < ignite);
-        const isG = active && active.g === g;
-        ctx.strokeStyle = isG ? 'rgba(255,217,179,.65)' : 'rgba(244,241,234,.18)';
-        ctx.lineWidth = isG ? 1.2 : 0.8;
-        ctx.beginPath();
-        lit.forEach((s, i) => (i ? ctx.lineTo(s.x, s.y) : ctx.moveTo(s.x, s.y)));
-        if (lit.length === g.stars.length && g.stars.length > 3) ctx.lineTo(g.stars[1].x, g.stars[1].y);
-        ctx.stroke();
-
-        if (lit.length) {
-          ctx.font = `italic ${Math.round(26 * Math.max(scale, 0.75))}px "Cormorant Garamond", serif`;
-          ctx.fillStyle = isG ? '#ffd9b3' : 'rgba(244,241,234,.5)';
-          const top = Math.min(...g.stars.map((st) => st.y));
-          ctx.fillText(g.name, g.px - 24 * scale, top - 22);
-        }
-        for (const s of lit) {
-          const on = s === active, r = (1.4 + s.w) * (on ? 1.6 : 1);
-          const tw = 0.75 + 0.25 * Math.sin(t * 1.8 + s.ph);
-          const gl = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * 6);
-          gl.addColorStop(0, `rgba(255,217,179,${(on ? 0.5 : 0.22) * tw})`); gl.addColorStop(1, 'rgba(255,217,179,0)');
-          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(s.x, s.y, r * 6, 0, 7); ctx.fill();
-          ctx.fillStyle = on ? '#fff3e6' : `rgba(244,241,234,${0.7 + 0.3 * tw})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 7); ctx.fill();
-          if (on) { ctx.strokeStyle = 'rgba(255,217,179,.6)'; ctx.beginPath(); ctx.arc(s.x, s.y, r + 8 + Math.sin(t * 3) * 2, 0, 7); ctx.stroke(); }
-          ctx.font = `${on ? 13 : 11}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = on ? '#ffd9b3' : 'rgba(141,149,168,.9)';
-          ctx.fillText(s.n, s.x + r + 7, s.y + 4);
-        }
-      }
-      if (!reduced) requestAnimationFrame(frame);
-    };
-
-    const pos = (e) => {
-      const r = cv.getBoundingClientRect();
-      hx = e.clientX - r.left; hy = e.clientY - r.top;
-      if (reduced) frame(true);
-    };
-    cv.addEventListener('pointermove', pos);
-    cv.addEventListener('pointerdown', pos);
-    cv.addEventListener('pointerleave', () => { hx = hy = -999; });
-
-    layout();
-    let rT;
-    new ResizeObserver(() => {
-      clearTimeout(rT);
-      rT = setTimeout(() => { layout(); if (reduced) frame(true); }, 120);
-    }).observe(cv);
-    if (reduced) frame(true);
-    else visibleWatch(cv, (v) => { const was = running; running = v; if (v && !was) frame(); });
   })();
 
   /* ---------------- terminal (press ~) ----------------

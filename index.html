@@ -43,7 +43,7 @@
   <link rel="alternate" type="application/rss+xml" title="Shekhar Luitel — RSS Feed" href="/feed.xml">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/night.css?v=25">
+  <link rel="stylesheet" href="/css/night.css?v=28">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -235,24 +235,58 @@
     <section class="sky" id="sky">
       <div class="section-head">
         <h2 class="section-title">Technical <em>stack</em></h2>
-        <p class="section-sub">The languages, frameworks and tools I use to build and ship software.</p>
+        <p class="section-sub">The route I take on most projects: from the tools I open every morning up to the backend, where I spend most of my time.</p>
       </div>
 
-      <div class="sky-stage" hidden>
-        <canvas id="constellations" class="sky-canvas" aria-hidden="true"></canvas>
-        <aside class="star-card" id="star-card" aria-live="polite">
-          <span class="star-card-group">—</span>
-          <h3 class="star-card-name">Pick a star</h3>
-          <p class="star-card-desc">Hover or tap a star to explore a tool.</p>
-        </aside>
-      </div>
-
-      <div class="stack-list" id="stack-list">
-        <div><h3>Backend</h3><p>PHP 8+, Laravel, Symfony, CodeIgniter 3/4, Queues &amp; jobs</p></div>
-        <div><h3>Frontend</h3><p>React.js, Vue.js, JavaScript ES6+, Tailwind CSS</p></div>
-        <div><h3>Data</h3><p>MySQL, schema design, composite indexes, query tuning, Redis caching</p></div>
-        <div><h3>Architecture</h3><p>RESTful APIs, multi-tenant SaaS, ERP &amp; inventory logic, RBAC &amp; auth</p></div>
-        <div><h3>Tooling</h3><p>Git, Docker, Arch Linux &amp; Ubuntu, Nginx, Postman, Jira &amp; Bitbucket</p></div>
+      <div class="trek">
+        <svg class="trek-profile" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="trek-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="trek-fade-top"/><stop offset="1" class="trek-fade-bot"/></linearGradient></defs>
+          <polygon class="trek-ridge" points="0,194 25,188.3 50,182.6 75,186.4 100,181 125,172.8 150,177.0 175,172.4 200,172 225,155.6 250,151.6 275,134.8 300,131 325,128.3 350,121.5 375,120.0 400,124 425,113.7 450,110.1 475,91.0 500,87 525,87.9 550,98.3 575,107.5 600,106 625,99.1 650,88.6 675,88.7 700,74 725,73.2 750,90.0 775,87.6 800,96 825,73.8 850,56.1 875,41.6 900,27 925,42.2 950,44.0 975,60.4 1000,70 1000,200 0,200"/>
+          <polyline class="trek-trail" points="0,194 25,188.3 50,182.6 75,186.4 100,181 125,172.8 150,177.0 175,172.4 200,172 225,155.6 250,151.6 275,134.8 300,131 325,128.3 350,121.5 375,120.0 400,124 425,113.7 450,110.1 475,91.0 500,87 525,87.9 550,98.3 575,107.5 600,106 625,99.1 650,88.6 675,88.7 700,74 725,73.2 750,90.0 775,87.6 800,96 825,73.8 850,56.1 875,41.6 900,27 925,42.2 950,44.0 975,60.4 1000,70" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ol class="trek-camps" aria-label="Technical stack, from daily tools up to the backend">
+          <li class="camp" style="--y:181">
+            <span class="camp-pin" aria-hidden="true"></span>
+            <p class="camp-alt">2,175 m</p>
+            <p class="camp-place hand">Nagarkot</p>
+            <h3>Tooling</h3>
+            <p class="camp-note">where every day starts</p>
+            <p class="camp-tools">Git, Docker, Arch Linux &amp; Ubuntu, Nginx, Postman, Jira &amp; Bitbucket</p>
+          </li>
+          <li class="camp" style="--y:131">
+            <span class="camp-pin" aria-hidden="true"></span>
+            <p class="camp-alt">3,210 m</p>
+            <p class="camp-place hand">Poon Hill</p>
+            <h3>Frontend</h3>
+            <p class="camp-note">the view people see</p>
+            <p class="camp-tools">React, Vue, JavaScript ES6+, Tailwind CSS</p>
+          </li>
+          <li class="camp" style="--y:87">
+            <span class="camp-pin" aria-hidden="true"></span>
+            <p class="camp-alt">4,130 m</p>
+            <p class="camp-place hand">Annapurna Base Camp</p>
+            <h3>Architecture</h3>
+            <p class="camp-note">where the shape gets decided</p>
+            <p class="camp-tools">REST APIs, multi-tenant SaaS, ERP &amp; inventory logic, RBAC &amp; auth</p>
+          </li>
+          <li class="camp" style="--y:74">
+            <span class="camp-pin" aria-hidden="true"></span>
+            <p class="camp-alt">4,380 m</p>
+            <p class="camp-place hand">Gosaikunda</p>
+            <h3>Data</h3>
+            <p class="camp-note">cold, clear and deep</p>
+            <p class="camp-tools">MySQL, schema design, composite indexes, query tuning, Redis caching</p>
+          </li>
+          <li class="camp" style="--y:27">
+            <span class="camp-pin" aria-hidden="true"></span>
+            <p class="camp-alt">5,364 m</p>
+            <p class="camp-place hand">Everest Base Camp</p>
+            <h3>Backend</h3>
+            <p class="camp-note">where I spend most of my days</p>
+            <p class="camp-tools">PHP 8+, Laravel, Symfony, CodeIgniter 3/4, queues &amp; jobs</p>
+          </li>
+        </ol>
+        <p class="trek-legend"><span aria-hidden="true">▲</span> altitude = how deep I go. the trail climbs toward the backend.</p>
       </div>
     </section>
 
@@ -436,6 +470,6 @@
     </div>
   </div>
 
-  <script src="/js/night.js?v=19" defer></script>
+  <script src="/js/night.js?v=20" defer></script>
 </body>
 </html>
