@@ -413,7 +413,7 @@
       // moon
       if (SA > 0.02) {
         ctx.globalAlpha = Math.min(1, SA * 1.2) * veil;
-        const mxp = W * 0.8 + smx * 8, myp = H * 0.22 + smy * 5, mr = Math.max(26, Math.min(W, H) * 0.045);
+        const mxp = W * (W < 900 ? 0.66 : W < 1200 ? 0.52 : 0.62) + smx * 8, myp = H * (W < 900 ? 0.31 : 0.22) + smy * 5, /* clear of the clock/weather label */ mr = Math.max(26, Math.min(W, H) * 0.045);
         const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
         glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
         ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
