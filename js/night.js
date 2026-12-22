@@ -757,7 +757,8 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const w = W.get();
         if (!w) return `the weather report hasn’t arrived yet. ${M('(or open-meteo.com is blocked on this network)')}`;
         if (w.demo) return `this is a preview: ${w.label}. reload the page for the real sky.`;
-        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
+        const S = window.__sun?.times(npTime()), hm = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+        return `Lalitpur, Nepal: ${w.temp}°C, ${w.label}, ${w.cover}% cloud cover.${S ? `\nsunrise ${hm(S.rise)} · sunset ${hm(S.set)} (the sky and the page theme follow these)` : ''}\n${M('the hero sky uses this live. data: open-meteo.com · try: weather rain')}`;
       },
       history: () => hist.length ? hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n') : 'empty. a fresh start. enjoy it.',
       sky: (a) => {
