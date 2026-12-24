@@ -56,3 +56,28 @@
     else prompt('Copy this link:', url);
   });
 })();
+
+/* photo viewer: tap (or Enter) on a post photo to see it full-screen */
+(function () {
+  var imgs = document.querySelectorAll('.article-body img, .article-figure img, .photo-grid img');
+  if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
+  var dlg = document.createElement('dialog');
+  dlg.className = 'photo-view';
+  dlg.setAttribute('aria-label', 'Photo');
+  dlg.innerHTML = '<button type="button" class="photo-view-x" aria-label="Close photo">×</button><img alt=""><p class="photo-view-cap"></p>';
+  document.body.appendChild(dlg);
+  var big = dlg.querySelector('img'), cap = dlg.querySelector('.photo-view-cap');
+  var open = function (im) {
+    big.src = im.currentSrc || im.src; big.alt = im.alt;
+    cap.textContent = im.alt;
+    dlg.showModal();
+  };
+  dlg.addEventListener('click', function () { dlg.close(); });          // a tap anywhere closes it
+  dlg.addEventListener('close', function () { big.removeAttribute('src'); });
+  [].forEach.call(imgs, function (im) {
+    im.classList.add('photo-zoomable'); im.tabIndex = 0; im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', 'View larger: ' + (im.alt || 'photo'));
+    im.addEventListener('click', function () { open(im); });
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(im); } });
+  });
+})();
