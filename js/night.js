@@ -889,7 +889,9 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const CITY = { london: 'Europe/London', uk: 'Europe/London', berlin: 'Europe/Berlin', germany: 'Europe/Berlin', paris: 'Europe/Paris', amsterdam: 'Europe/Amsterdam',
           'new york': 'America/New_York', nyc: 'America/New_York', boston: 'America/New_York', toronto: 'America/Toronto', chicago: 'America/Chicago',
           'san francisco': 'America/Los_Angeles', sf: 'America/Los_Angeles', 'los angeles': 'America/Los_Angeles', seattle: 'America/Los_Angeles',
-          dubai: 'Asia/Dubai', doha: 'Asia/Qatar', delhi: 'Asia/Kolkata', india: 'Asia/Kolkata', bangalore: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', dhaka: 'Asia/Dhaka',
+          dubai: 'Asia/Dubai', doha: 'Asia/Qatar', qatar: 'Asia/Qatar', kuwait: 'Asia/Kuwait', riyadh: 'Asia/Riyadh', 'saudi arabia': 'Asia/Riyadh', bahrain: 'Asia/Bahrain', muscat: 'Asia/Muscat', oman: 'Asia/Muscat',
+          'kuala lumpur': 'Asia/Kuala_Lumpur', malaysia: 'Asia/Kuala_Lumpur', 'hong kong': 'Asia/Hong_Kong', korea: 'Asia/Seoul', israel: 'Asia/Jerusalem', 'tel aviv': 'Asia/Jerusalem',
+          australia: 'Australia/Sydney', 'us': 'America/New_York', usa: 'America/New_York', delhi: 'Asia/Kolkata', india: 'Asia/Kolkata', bangalore: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', dhaka: 'Asia/Dhaka',
           singapore: 'Asia/Singapore', tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', seoul: 'Asia/Seoul', sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', utc: 'UTC' };
         const tz = CITY[a] || a.replace(/(^|\/|_)([a-z])/g, (m, p, c) => p + c.toUpperCase());
         let here;
