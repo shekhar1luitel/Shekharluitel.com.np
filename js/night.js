@@ -831,7 +831,7 @@
         const rows = [['whoami', 'who is this guy'], ['stack', 'what he works with'], ['work', 'things he shipped'], ['writing', 'the blog'],
           ['contact', 'how to reach him'], ['resume', 'the boring PDF version'], ['neofetch', 'system info, obviously'],
           ['sky', 'day|night|dawn|sunset|live'], ['weather', 'live, or try: weather haze'],
-          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal'], ['patro', 'this month, Nepali calendar'], ['holidays', 'the next festivals in Nepal']];
+          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal'], ['patro', 'this month, Nepali calendar'], ['holidays', 'the next festivals in Nepal'], ['time london', 'any city vs Nepal time']];
         const list = rows.map(([c, d]) => `  ${C(c)}${' '.repeat(Math.max(1, 10 - c.length))}${d}`);
         return `${M('things you can type:')}
 ${list.join('\n')}
@@ -884,7 +884,21 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return `up ${since(2023, 6)} in production (first job: Jul 2023). at Veda App for ${since(2023, 11)}.\n${M('load average: 0.42, 0.37, 0.31 (mostly chiya)')}`;
       },
       date: () => `${npTime().toDateString()}${bsText(npTime()) ? ' (' + bsText(npTime()) + ')' : ''}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
-      time: () => cmds.date(),
+      time: (a) => {
+        if (!a) return cmds.date();
+        const CITY = { london: 'Europe/London', uk: 'Europe/London', berlin: 'Europe/Berlin', germany: 'Europe/Berlin', paris: 'Europe/Paris', amsterdam: 'Europe/Amsterdam',
+          'new york': 'America/New_York', nyc: 'America/New_York', boston: 'America/New_York', toronto: 'America/Toronto', chicago: 'America/Chicago',
+          'san francisco': 'America/Los_Angeles', sf: 'America/Los_Angeles', 'los angeles': 'America/Los_Angeles', seattle: 'America/Los_Angeles',
+          dubai: 'Asia/Dubai', doha: 'Asia/Qatar', delhi: 'Asia/Kolkata', india: 'Asia/Kolkata', bangalore: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', dhaka: 'Asia/Dhaka',
+          singapore: 'Asia/Singapore', tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', seoul: 'Asia/Seoul', sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', utc: 'UTC' };
+        const tz = CITY[a] || a.replace(/(^|\/|_)([a-z])/g, (m, p, c) => p + c.toUpperCase());
+        let here;
+        try { here = new Date().toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }); } catch (e) { return `I don’t know where “${esc(a)}” is. try a city like london, tokyo or new york.`; }
+        const off = (z) => { const d = new Date(); return Math.round((new Date(d.toLocaleString('en-US', { timeZone: z })) - new Date(d.toLocaleString('en-US', { timeZone: 'UTC' }))) / 60000); };
+        const g = 345 - off(tz), h = Math.floor(Math.abs(g) / 60), m = Math.abs(g) % 60, gap = [h && `${h}h`, m && `${m}m`].filter(Boolean).join(' ');
+        const place = esc(CITY[a] && a.length > 3 ? a.replace(/\b[a-z]/g, (c) => c.toUpperCase()) : CITY[a] ? a.toUpperCase() : tz.split('/').pop().replace(/_/g, ' '));
+        return `${here} in ${place}. ${g === 0 ? 'same time as Nepal.' : `Nepal is ${gap} ${g > 0 ? 'ahead' : 'behind'}.`} ${M(`it’s ${$('#hero-clock')?.textContent || ''} here.`)}`;
+      },
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
       trek: () => {
         const camps = [[5364, 'Everest Base Camp', 'backend', 'PHP · Laravel · Symfony · CodeIgniter'], [4380, 'Gosaikunda', 'data', 'MySQL · indexes · Redis'],
