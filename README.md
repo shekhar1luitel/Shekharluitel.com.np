@@ -23,7 +23,7 @@ Shekhar Luitel’s portfolio: hand-built static HTML, CSS and vanilla JavaScript
 ## Editing
 
 - CSS/JS links carry `?v=N`. Bump `N` on every page that uses the file when you change it, or browsers keep the old copy.
-- New post: copy an existing `blog/<post>/` folder, then add it to `blog/index.html`, `feed.xml` and `sitemap.xml`.
+- New post: copy an existing `blog/<post>/` folder, then add it to `blog/index.html`, `feed.xml` and `sitemap.xml`. Read time = words ÷ 200, rounded up; it appears on the post, its cards on `index.html` and `blog/index.html`, and in other posts' related cards. Add lunar festival dates to `FEST_Y` in `js/night.js` and the post to `llms.txt` too.
 - Local preview: `python3 -m http.server 8765` in the repo root.
 - Résumé PDF: after editing `resume/index.html`, rebuild `resume/Shekhar-Luitel-Resume.pdf` (A4) with the local preview running:
   `chromium --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=resume/Shekhar-Luitel-Resume.pdf http://localhost:8765/resume/`
