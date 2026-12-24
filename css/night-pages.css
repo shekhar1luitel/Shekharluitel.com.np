@@ -242,12 +242,14 @@ html.day .read-trail-alt { color: #fbf8f2; }
   /* day mode keeps code blocks dark; paper drops backgrounds, so print code as dark ink in a light box */
   .article-body pre, .article-body pre code, .article-body code { background: #f4f2ee !important; color: #1b1b1b !important; border: 1px solid #d6d2ca !important; }
   .article-body pre code { border: 0 !important; }
-  .article-body pre *, .code-box, .code-box * { color: #1b1b1b !important; }
-  .code-box { background: #f4f2ee !important; border: 1px solid #d6d2ca !important; white-space: pre-wrap !important; }
+  .article-body pre *, html body .code-box, html body .code-box * { color: #1b1b1b !important; }
+  html.day body .code-box, html body .code-box { background: #f4f2ee !important; border: 1px solid #d6d2ca !important; white-space: pre-wrap !important; }
   .article-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; word-break: break-all; }
 }
 /* day mode keeps code blocks dark: give their text a light peach */
 html.day .article-body pre code { color: #f2b27a; }
+/* the git-huddle post's .code-box blocks (cyan/green text) stay dark in day mode too */
+html.day .code-box { background: #070a10 !important; border-color: #070a10 !important; }
 .read-trail.is-top .read-trail-alt { left: auto !important; right: .6rem; transform: none; }
 /* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
 html { touch-action: manipulation; }
