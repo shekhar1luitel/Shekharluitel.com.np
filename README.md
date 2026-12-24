@@ -32,10 +32,6 @@ Weather, air quality and trek-camp temperatures come from [Open-Meteo](https://o
 
 The Bikram Sambat calendar table in `js/night.js` covers 2083–2084 BS only. Extend it before 2085 BS (April 2028).
 
-## Leftovers
-
-`.eleventy.js`, `package.json`, `content/` and `assets/` are from an older Eleventy build. They are not used by the live site, but they are publicly readable.
-
 ## License
 
 MIT © 2024 Shekhar Luitel
