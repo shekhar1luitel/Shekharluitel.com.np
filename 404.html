@@ -47,6 +47,7 @@
       <a href="/blog/">read the notes</a>
       <a href="/resume/">see the résumé</a>
     </div>
+    <p class="lost-guess" aria-live="polite" style="min-height:1.7em;margin:1.2rem 0 0;font-family:var(--hand);font-size:1.15rem;color:#e3dece"></p>
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 210 L90 150 L150 175 L240 95 L300 140 L360 110 L430 160 L520 60 L580 120 L640 90 L720 150 L800 80 L880 130 L960 100 L1040 160 L1120 120 L1200 150 L1200 300 L0 300Z" fill="#1c2436"/>
       <path d="M520 60 L545 85 L530 82 L515 92 L500 80Z M800 80 L822 102 L808 98 L792 106 L780 96Z" fill="rgba(244,241,234,.5)"/>
@@ -54,5 +55,35 @@
       <path d="M0 280 L200 262 L400 278 L600 258 L800 276 L1000 262 L1200 274 L1200 300 L0 300Z" fill="#0a0e16"/>
     </svg>
   </main>
+  <script>
+  /* "did you mean": match the broken path against the posts in the feed (so new posts are picked up automatically) */
+  (function () {
+    var out = document.querySelector('.lost-guess');
+    var path = decodeURIComponent(location.pathname).toLowerCase();
+    if (!out || path === '/404.html') return;
+    var words = function (t) { return t.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !/^(the|and|for|with|why|use|blog|index|html|php|www)$/.test(w); }); };
+    var tri = function (t) { var g = {}, x = '  ' + t + ' '; for (var i = 0; i < x.length - 2; i++) g[x.substr(i, 3)] = 1; return g; };
+    var sim = function (a, b) { var A = tri(a), B = tri(b), n = 0, k; for (k in A) if (B[k]) n++; return n / (Object.keys(A).length + Object.keys(B).length - n || 1); };
+    var asked = words(path), last = path.replace(/\/+$/, '').split('/').pop() || '';
+    var show = function (href, title) { var a = document.createElement('a'); a.href = href; a.textContent = title; a.style.color = 'var(--peach, #f6c9a0)'; out.append('maybe you were looking for ', a, '?'); };
+    var SECTIONS = { contact: ['#contact', 'Say namaste (contact)'], work: ['#work', 'Selected work'], projects: ['#work', 'Selected work'], about: ['#letter', 'About me'],
+      stack: ['#sky', 'Technical stack'], skills: ['#sky', 'Technical stack'], experience: ['#logbook', 'Work experience'], writing: ['#writing', 'Selected writing'] };
+    if (/^(resume|cv)(\.html|\.pdf)?$/.test(last)) return show('/resume/', 'the résumé');
+    if (SECTIONS[last]) return show('/' + SECTIONS[last][0], SECTIONS[last][1]);
+    if (!asked.length) return;
+    fetch('/feed.xml').then(function (r) { return r.ok ? r.text() : ''; }).then(function (xml) {
+      var doc = new DOMParser().parseFromString(xml, 'text/xml'), best = null, bestScore = 0;
+      [].forEach.call(doc.querySelectorAll('item'), function (it) {
+        var link = (it.querySelector('link') || {}).textContent || '', title = (it.querySelector('title') || {}).textContent || '';
+        var slug = link.replace(/\/+$/, '').split('/').pop(), have = words(slug + ' ' + title), hit = 0;
+        asked.forEach(function (w) { if (have.some(function (h) { return h === w || (w.length > 3 && (h.indexOf(w) === 0 || w.indexOf(h) === 0)); })) hit++; });
+        var score = hit / asked.length * 0.6 + sim(last, slug) * 0.8;
+        if (score > bestScore) { bestScore = score; best = { link: link, title: title }; }
+      });
+      if (!best || bestScore < 0.3) return;
+      show(best.link.replace(/^https?:\/\/[^/]+/, ''), best.title);
+    }).catch(function () {});
+  })();
+  </script>
 </body>
 </html>
