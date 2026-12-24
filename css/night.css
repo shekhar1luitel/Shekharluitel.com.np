@@ -482,7 +482,7 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .nav.is-open .nav-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
   .nav.is-open .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-  .hero { min-height: clamp(34rem, 83svh, 44rem); padding-top: 9rem; }
+  .hero { min-height: clamp(36.1rem, calc(83svh + 2.1rem), 46.1rem); padding-top: 9rem; padding-bottom: 7.6rem; } /* room for a 3-line sky hint under the buttons */
   .hero::after { background: linear-gradient(0deg, rgba(9, 14, 25, .92), rgba(9, 14, 25, .63) 53%, transparent 85%); }
   .sky-day .hero::after { background: linear-gradient(0deg, #fcf1df, rgba(252, 241, 223, .88) 61%, transparent 87%); }
   .hero-meta { top: 5rem; }
@@ -747,3 +747,4 @@ html { touch-action: manipulation; }
 .patro-c { text-align: center; line-height: 1.7; }
 .patro-h { color: var(--mist); }
 .patro-today { background: var(--peach); color: #0a0e16; border-radius: 4px; }
+@media (max-width: 359px) { .hero { padding-top: 10.2rem; } } /* the meta line wraps to 3 lines on the narrowest phones */
