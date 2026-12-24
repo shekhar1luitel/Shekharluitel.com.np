@@ -905,7 +905,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         })).join('');
         const fests = Array.from({ length: len }, (_, i) => { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - b.d + 1 + i, 12), f = festFor({ y: b.y, m: b.m, d: i + 1 }, dt); return f ? `${devDigits(i + 1)} ${festName(f)}` : ''; }).filter(Boolean);
         const fest = festFor(b, t);
-        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="group" aria-label="${BS_EN[b.m]} ${b.y} calendar, today is the ${b.d}th">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}${fests.length ? '\n' + M('this month: ' + fests.join(' · ')) : ''}`;
+        return `<span lang="ne">${C(BS_NE[b.m] + ' ' + devDigits(b.y))}</span>  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" lang="ne" role="group" aria-label="${BS_EN[b.m]} ${b.y} calendar, today is the ${b.d}th">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}${fests.length ? '\n' + M('this month: ' + fests.join(' · ')) : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
       holidays: () => {
