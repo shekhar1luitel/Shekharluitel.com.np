@@ -1,87 +1,40 @@
 # ShekharLuitel.com.np
 
-Shekhar Luitel’s portfolio uses static HTML, CSS and JavaScript. The homepage, blog and résumé live in `index.html`, `blog/` and `resume/`. The homepage’s Nepal-time sky and interactive terminal use `js/night.js`, with shared day/night preferences in `js/mode.js`.
+Shekhar Luitel’s portfolio: hand-built static HTML, CSS and vanilla JavaScript. No build step.
 
-Eleventy copies those public pages and their assets into `dist/`. It also builds the additional Markdown pages, notes and project write-ups under `content/` using Nunjucks layouts.
+## How it is served
 
-## Project structure
+- GitHub Pages serves the **root of `main`** as it is (`.nojekyll`, custom domain in `CNAME`).
+- Cloudflare sits in front as a proxy and cache. After a push, the plain URLs can serve the old HTML until Cloudflare's cache refreshes (or is purged). A `?query` skips the cache, so don't use one to check a deploy.
+- Every file in the repo is public at its path, so keep drafts and private notes out of it.
 
-```
-assets/         Static assets (CSS, JS, images)
-  css/
-    base.css    Global tag styles and component rules
-    themes.css  Theme tokens for light, dark, berry, and blueprint modes
-    syntax.css  Minimal syntax highlighting overrides
-  js/
-    theme.js    Theme switcher (system/light/dark/berry/blueprint)
-content/
-  notes/        Markdown posts with front matter
-  pages/        Top-level pages (home, work, notes, about, contact)
-    work/       Project case studies referenced from the work index
-includes/       Shared partials (header, footer)
-layouts/        Base, home, page, work, and note layouts
-```
+## Pages
 
-## Getting started
+| Path | Files |
+|---|---|
+| `/` | `index.html`, `css/night.css`, `js/night.js` (live Nepal-time sky, weather, terminal) |
+| `/blog/` | `blog/index.html` (same CSS/JS as the homepage) |
+| `/blog/<post>/` | `blog/<post>/index.html`, `css/night-pages.css`, `css/developer.css`, `js/trail.js` (altitude reading trail, share button) |
+| `/resume/` | `resume/index.html` (inline styles, print-ready) |
+| 404 | `404.html` |
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server with live reload:
-   ```bash
-   npm run dev
-   ```
-   Eleventy will watch content and asset folders, rebuilding to `dist/` and serving via Browsersync.
-3. Generate a production build:
-   ```bash
-   npm run build
-   ```
-   Outputs the static site to `dist/` for deployment.
+`js/mode.js` runs in the `<head>` of every page and picks day or night from real sunrise/sunset in Lalitpur.
 
-## Theming
+## Editing
 
-The public portfolio follows Nepal time by default. The morning and night buttons store an override in `localStorage`. The Markdown pages have a separate theme switcher that updates the `<html>` element's `data-theme` and `data-resolved-theme` attributes. Available options:
+- CSS/JS links carry `?v=N`. Bump `N` on every page that uses the file when you change it, or browsers keep the old copy.
+- New post: copy an existing `blog/<post>/` folder, then add it to `blog/index.html`, `feed.xml` and `sitemap.xml`.
+- Local preview: `python3 -m http.server 8765` in the repo root.
 
-- `system` (default, follows OS preference)
-- `light`
-- `dark`
-- `berry`
-- `blueprint`
+## Live data
 
-Color tokens live in `assets/css/themes.css`. Base typography, layout, and component rules stay in `assets/css/base.css` using tag selectors, custom elements (e.g., `<project-card>`), and attribute variants (e.g., `[variant="ghost"]`).
+Weather, air quality and trek-camp temperatures come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, no key). Its free tier is for non-commercial use.
 
-## Content authoring
+The Bikram Sambat calendar table in `js/night.js` covers 2083–2084 BS only. Extend it before 2085 BS (April 2028).
 
-- Edit `index.html` to update the portfolio’s featured work and `blog/` to update the public writing.
-- Create additional Eleventy pages in `content/pages/` with front matter specifying a layout and permalink.
-- Add notes in `content/notes/` with `layout: note.njk`, `date`, `tags`, and `excerpt` fields.
-- Add project case studies under `content/pages/work/`, then reference them automatically via front matter (`order`, `featured`).
+## Leftovers
 
-## Accessibility & SEO
-
-- Skip link, semantic landmarks, ARIA-friendly navigation with `aria-current`.
-- Inline critical CSS in the base layout to limit flash of unstyled content.
-- The public feed (`/feed.xml`) and sitemap (`/sitemap.xml`) are maintained at the repository root and copied into the build.
-
-## Deployment
-
-### Netlify
-
-1. Create a new Netlify site from your Git repository.
-2. Set the build command to `npm run build` and the publish directory to `dist`.
-3. Enable form notifications if you want Netlify to capture submissions from the contact form (`name="contact"`).
-
-### Vercel
-
-1. Import the repository into Vercel.
-2. Use the default build command `npm run build` and output directory `dist` (configure under "Build & Output Settings").
-3. Disable serverless functions—this is a purely static export.
-
-## Performance targets
-
-- Keep CSS payload under ~8 KB uncompressed across `base.css`, `themes.css`, and `syntax.css`.
-- Avoid client-side frameworks. The public portfolio uses vanilla JavaScript and loads its optional 3D effect when enabled.
+`.eleventy.js`, `package.json`, `content/` and `assets/` are from an older Eleventy build. They are not used by the live site, but they are publicly readable.
 
 ## License
 
