@@ -551,7 +551,7 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
 .hub-row > a:hover::before { transform: scaleX(1); }
 .hub-no { font-family: var(--mono); font-size: .75rem; color: var(--mist); }
 .hub-when { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--mist); line-height: 1.7; text-transform: uppercase; }
-.hub-when > span { display: block; }
+.hub-when > * { display: block; }
 .hub-main { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
 .hub-title { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.1; color: var(--paper); transition: color .3s; }
 .hub-row > a:hover .hub-title { color: var(--peach); }
@@ -573,8 +573,8 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
   .hub-when { grid-column: 1; }
   .hub-main { grid-column: 1; }
   .hub-arrow { grid-column: 2; grid-row: 1 / span 2; }
-  .hub-when > span { display: inline; }
-  .hub-when > span + span::before { content: " · "; }
+  .hub-when > * { display: inline; }
+  .hub-when > * + *::before { content: " · "; }
 }
 
 /* ---------- terminal fun ---------- */
