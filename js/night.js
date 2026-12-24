@@ -897,11 +897,15 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const t = npTime(), b = bsDate(t);
         if (!b) return 'my patro only covers 2083–2084 BS. time to buy a new calendar.';
         const len = BS.m[b.y - BS.y0][b.m], first = (t.getDay() - (b.d - 1) % 7 + 7) % 7; // weekday of day 1 (0 = Aaitabar)
-        const cell = (x, cls = '') => `<span class="patro-c${cls}">${x}</span>`;
+        const cell = (x, cls = '', tip = '') => `<span class="patro-c${cls}"${tip ? ` title="${tip}"` : ''}>${x}</span>`;
         const head = ['आ', 'सो', 'मं', 'बु', 'बि', 'शु', 'श'].map((d) => cell(d, ' patro-h')).join('');
-        const days = Array(first).fill(cell('')).concat(Array.from({ length: len }, (_, i) => cell(devDigits(i + 1), i + 1 === b.d ? ' patro-today' : ''))).join('');
+        const days = Array(first).fill(cell('')).concat(Array.from({ length: len }, (_, i) => {
+          const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - b.d + 1 + i, 12), f = festFor({ y: b.y, m: b.m, d: i + 1 }, dt);
+          return cell(devDigits(i + 1), (i + 1 === b.d ? ' patro-today' : '') + (f ? ' patro-fest' : ''), f ? festName(f) : '');
+        })).join('');
+        const fests = Array.from({ length: len }, (_, i) => { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - b.d + 1 + i, 12), f = festFor({ y: b.y, m: b.m, d: i + 1 }, dt); return f ? `${devDigits(i + 1)} ${festName(f)}` : ''; }).filter(Boolean);
         const fest = festFor(b, t);
-        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
+        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}${fests.length ? '\n' + M('this month: ' + fests.join(' · ')) : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
       holidays: () => {

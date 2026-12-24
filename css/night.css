@@ -748,3 +748,4 @@ html { touch-action: manipulation; }
 .patro-h { color: var(--mist); }
 .patro-today { background: var(--peach); color: #0a0e16; border-radius: 4px; }
 @media (max-width: 359px) { .hero { padding-top: 10.2rem; } } /* the meta line wraps to 3 lines on the narrowest phones */
+.patro-fest { text-decoration: underline 2px var(--peach); text-underline-offset: 4px; cursor: help; }
