@@ -894,10 +894,16 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const tz = CITY[a] || a.replace(/(^|\/|_)([a-z])/g, (m, p, c) => p + c.toUpperCase());
         let here;
         try { here = new Date().toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }); } catch (e) { return `I don’t know where “${esc(a)}” is. try a city like london, tokyo or new york.`; }
-        const off = (z) => { const d = new Date(); return Math.round((new Date(d.toLocaleString('en-US', { timeZone: z })) - new Date(d.toLocaleString('en-US', { timeZone: 'UTC' }))) / 60000); };
-        const g = 345 - off(tz), h = Math.floor(Math.abs(g) / 60), m = Math.abs(g) % 60, gap = [h && `${h}h`, m && `${m}m`].filter(Boolean).join(' ');
+        const off = (z) => { // minutes ahead of UTC, from formatToParts (parsing a locale string back into a Date is not reliable across browsers)
+          const d = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d);
+          const v = (k) => +p.find((x) => x.type === k).value;
+          return Math.round((Date.UTC(v('year'), v('month') - 1, v('day'), v('hour') % 24, v('minute')) - Math.floor(d.getTime() / 60000) * 60000) / 60000);
+        };
+        const g = 345 - off(tz);
+        if (!Number.isFinite(g)) return `${here} in ${esc(a)}.`;
+        const h = Math.floor(Math.abs(g) / 60), m = Math.abs(g) % 60, gap = [h && `${h}h`, m && `${m}m`].filter(Boolean).join(' ');
         const place = esc(CITY[a] && a.length > 3 ? a.replace(/\b[a-z]/g, (c) => c.toUpperCase()) : CITY[a] ? a.toUpperCase() : tz.split('/').pop().replace(/_/g, ' '));
-        return `${here} in ${place}. ${g === 0 ? 'same time as Nepal.' : `Nepal is ${gap} ${g > 0 ? 'ahead' : 'behind'}.`} ${M(`it’s ${$('#hero-clock')?.textContent || ''} here.`)}`;
+        return `${here} in ${place}. ${g === 0 ? 'same time as Nepal.' : `Nepal is ${gap} ${g > 0 ? 'ahead' : 'behind'}.`} ${M(`it’s ${hm(npTime().getHours() + npTime().getMinutes() / 60)} in Nepal.`)}`;
       },
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
       trek: () => {

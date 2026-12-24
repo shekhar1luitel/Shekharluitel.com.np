@@ -78,6 +78,8 @@
     im.classList.add('photo-zoomable'); im.tabIndex = 0; im.setAttribute('role', 'button');
     im.setAttribute('aria-label', 'View larger: ' + (im.alt || 'photo'));
     im.addEventListener('click', function () { open(im); });
-    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(im); } });
+    // Enter opens on keydown; Space on keyup, or its keyup would "click" the close button that gets focus and shut the viewer at once
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(im); } else if (e.key === ' ') e.preventDefault(); });
+    im.addEventListener('keyup', function (e) { if (e.key === ' ') { e.preventDefault(); open(im); } });
   });
 })();
