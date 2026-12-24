@@ -40,6 +40,9 @@
   }
   window.__modeApply = apply;
   apply();
+  // pages without night.js (posts, CV) catch up with sunrise/sunset when the reader comes back to the tab,
+  // never mid-paragraph
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') apply(); });
 
   // fallback switch for pages without night.js (articles, CV)
   function basicSwitch(v, ev) {
