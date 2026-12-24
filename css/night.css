@@ -522,6 +522,9 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
 .hub-search span { color: var(--peach); font-size: 1.3rem; }
 .hub-search input { flex: 1; background: none; border: 0; outline: 0; color: var(--paper); font-family: var(--serif); font-style: italic; font-size: 1.35rem; }
 .hub-search input::placeholder { color: var(--mist); opacity: .7; }
+.hub-kbd { font: 500 .78rem/1 var(--mono, monospace); color: var(--mist); border: 1px solid currentColor; border-radius: 4px; padding: .18rem .42rem; opacity: .7; }
+.hub-search:focus-within .hub-kbd, .hub-search:has(input:not(:placeholder-shown)) .hub-kbd { visibility: hidden; }
+@media (hover: none) { .hub-kbd { display: none; } }
 .hub-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chip { background: none; border: 1px solid var(--line); color: var(--mist); border-radius: 99px; padding: .45rem .95rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; transition: all .3s; }
 .chip sup { color: var(--peach); font-size: .65rem; }
