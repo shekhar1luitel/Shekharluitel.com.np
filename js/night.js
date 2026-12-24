@@ -64,6 +64,17 @@
   };
   GFEST['2-8'] = 'it’s International Women’s Day: a holiday in Nepal too.';
   const festFor = (b, t) => (b && (FEST_Y[`${b.y}-${b.m}-${b.d}`] || FEST[`${b.m}-${b.d}`])) || (t && GFEST[`${t.getMonth()}-${t.getDate()}`]) || '';
+  // the next `max` festivals within `days` of Nepal-time `from`: [{ i: days away, t: date, name }]
+  const festName = (f) => f.replace(/^naya barsha! /, '').replace(/^(it’s|happy)\s+/i, '').split(/[:!,]/)[0].replace(/\s*today\.?$/, '').replace(/\.$/, '').replace(/ in Nepal$/, '');
+  const nextFests = (from, max = 5, days = 120) => {
+    const out = [];
+    for (let i = 0; i < days && out.length < max; i++) {
+      const t = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, 12), f = festFor(bsDate(t), t);
+      if (f) out.push({ i, t, name: festName(f) });
+    }
+    return out;
+  };
+  const inDays = (i) => (i === 0 ? 'today' : i === 1 ? 'tomorrow' : `in ${i} days`);
   window.__bs = { date: bsDate, fest: festFor };
   const moonName = (p) => p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
   const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);
@@ -411,6 +422,7 @@
         ['moon', `${moonName(moonP)}, ${moonLit(moonP)}% lit`],
         ['weather', w ? `${w.temp}°C, ${w.label}, ${w.cover}% cloud` : wx?.demo ? `preview: ${wx.label} (reload for real)` : 'not loaded (offline?)'],
         ['air', w && w.aqi != null ? `US AQI ${w.aqi}, ${aqiWord(w.aqi)}` : '—'],
+        ...nextFests(t, 1, 60).map((x) => ['holiday', `${x.name}, ${inDays(x.i)}`]),
       ];
       $('#sky-card-list').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     };
@@ -893,13 +905,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
       holidays: () => {
-        const now = npTime(), out = [];
-        for (let i = 0; i < 120 && out.length < 5; i++) {
-          const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12), f = festFor(bsDate(t), t);
-          if (!f) continue;
-          const name = f.replace(/^naya barsha! /, '').replace(/^(it’s|happy)\s+/i, '').split(/[:!,]/)[0].replace(/\s*today\.?$/, '').replace(/\.$/, '').replace(/ in Nepal$/, '');
-          out.push(`${(i === 0 ? 'today' : i === 1 ? 'tomorrow' : `in ${i} days`).padEnd(11)} ${M(t.toDateString().slice(4, 10))}  ${name}`);
-        }
+        const out = nextFests(npTime()).map((x) => `${inDays(x.i).padEnd(11)} ${M(x.t.toDateString().slice(4, 10))}  ${x.name}`);
         return out.length ? `${C('coming up in Nepal')}\n${out.join('\n')}` : 'no holidays I know of in the next 4 months. back to work, I guess.';
       },
       parba: () => cmds.holidays(), festivals: () => cmds.holidays(),
