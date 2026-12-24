@@ -11,6 +11,16 @@
 - LinkedIn: https://www.linkedin.com/in/shekhar-luitel33/
 - Core Expertise: PHP, Laravel, Symfony, React.js, MySQL, RESTful APIs, Docker, Linux (Omarchy/Arch), Git workflows, CI/CD, Atlassian Tools.
 
+## Selected Work (production systems)
+- Veda App (https://veda-app.com, education SaaS for schools in Nepal; web, iOS and Android): REST APIs for attendance, exams and fees; tenant-scoped access, query tuning, background jobs, and ConnectIPS fee collection with signed requests and duplicate-charge protection. Stack: PHP, CodeIgniter, MySQL, Redis.
+- Inventory Symphony (https://inventory.ingrails.com, multi-tenant ERP): procurement and stock workflows across departments; each institution's data kept separate; requisitions tracked through approval, purchasing and stock allocation, with audit trails. Stack: Symfony, React, MySQL.
+- Aabhyas (https://aabhyas.app/, exam preparation for Loksewa, engineering, medical and banking candidates in Nepal): multiple-choice drills, timed mock exams, instant scores and a performance dashboard. Stack: Laravel, React, Tailwind.
+
+## Contact
+- Email: shekharluitelofficial@gmail.com
+- Résumé: https://shekharluitel.com.np/resume/
+- Status: full-time at Veda App; open to interesting consulting, architecture chats and good conversations.
+
 ## Published Engineering Articles & Notes
 
 ### 1. Inside Atlassian Community Kathmandu: The Evolution of Bitbucket into an AI-Native Platform
@@ -46,7 +56,7 @@
 - Published: September 2026
 - Category: Career & Architecture
 - Key Topics: Shekhar Luitel career journey, Veda App retrospective, BCA engineering intern to full stack developer, high concurrency mobile APIs, MySQL indexing and query optimization, Veda Inventory Symphony (Symfony, React), Aabhyas App (Laravel, React).
-- Summary: An honest retrospective on 3+ years at Veda App, growing from an intern in 2023 to leading backend APIs supporting 50,000+ daily active users, architecting multi-tenant ERP systems, and launching exam preparation platforms in Nepal.
+- Summary: An honest retrospective on 3+ years at Veda App, growing from an intern in 2023 to leading backend APIs supporting 50,000+ active users, architecting multi-tenant ERP systems, and launching exam preparation platforms in Nepal.
 
 ### 6. Volunteering at ACE Lalitpur: Project Management for Nonprofits with Jira, Confluence & Loom
 - URL: https://shekharluitel.com.np/blog/ace-lalitpur-project-management-for-nonprofits/
