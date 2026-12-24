@@ -860,7 +860,7 @@ ${M('the code is in private orgs. no, you can’t see it. yes, it has tests. som
       contact: () => `email     ${L('mailto:' + MAIL, MAIL, false)}
 linkedin  ${L('https://www.linkedin.com/in/shekhar-luitel33/', 'shekhar-luitel33')}
 phone     +977 9846684310   ${M('(whatsapp works. calls at 3am do not.)')}`,
-      resume: () => { open('/resume/', '_blank'); return 'opened the CV in a new tab. it’s the same person, just in a tie.'; },
+      resume: () => { open('/resume/', '_blank'); return `opened the CV in a new tab. it’s the same person, just in a tie.\n${M('need a file to attach? ')}<a href="/resume/Shekhar-Luitel-Resume.pdf" download>Shekhar-Luitel-Resume.pdf</a>`; },
       cv: () => cmds.resume(),
       neofetch: () => innerWidth < 640 ? `${C('shekhar')}@${C('nepal')}
 ----------------
