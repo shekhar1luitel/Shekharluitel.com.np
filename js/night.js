@@ -857,7 +857,7 @@ ${M('not on the list: wordpress plugins at 2am. we don’t talk about that.')}`,
 04 ${L('https://www.youtube.com/@sashwat_um', 'Sashwat UM')}              youtube, 600+ subscribers
 ${M('the code is in private orgs. no, you can’t see it. yes, it has tests. some.')}`,
       writing: (a) => { const to = a ? '/blog/?q=' + encodeURIComponent(a) : '/blog/'; setTimeout(() => { location.href = to; }, 700); return a ? `searching the notes for “${esc(a)}”…` : 'opening the blog… bring chiya, some posts are long.'; },
-      blog: () => cmds.writing(),
+      blog: (a) => cmds.writing(a),
       contact: () => `email     ${L('mailto:' + MAIL, MAIL, false)}
 linkedin  ${L('https://www.linkedin.com/in/shekhar-luitel33/', 'shekhar-luitel33')}
 phone     +977 9846684310   ${M('(whatsapp works. calls at 3am do not.)')}`,
