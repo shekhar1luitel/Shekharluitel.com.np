@@ -818,7 +818,7 @@
         const rows = [['whoami', 'who is this guy'], ['stack', 'what he works with'], ['work', 'things he shipped'], ['writing', 'the blog'],
           ['contact', 'how to reach him'], ['resume', 'the boring PDF version'], ['neofetch', 'system info, obviously'],
           ['sky', 'day|night|dawn|sunset|live'], ['weather', 'live, or try: weather haze'],
-          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal'], ['patro', 'this month, Nepali calendar']];
+          ['trek', 'the route to the backend'], ['moon', 'tonight’s moon over Nepal'], ['patro', 'this month, Nepali calendar'], ['holidays', 'the next festivals in Nepal']];
         const list = rows.map(([c, d]) => `  ${C(c)}${' '.repeat(Math.max(1, 10 - c.length))}${d}`);
         return `${M('things you can type:')}
 ${list.join('\n')}
@@ -892,6 +892,17 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
+      holidays: () => {
+        const now = npTime(), out = [];
+        for (let i = 0; i < 120 && out.length < 5; i++) {
+          const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12), f = festFor(bsDate(t), t);
+          if (!f) continue;
+          const name = f.replace(/^naya barsha! /, '').replace(/^(it’s|happy)\s+/i, '').split(/[:!,]/)[0].replace(/\s*today\.?$/, '').replace(/\.$/, '').replace(/ in Nepal$/, '');
+          out.push(`${(i === 0 ? 'today' : i === 1 ? 'tomorrow' : `in ${i} days`).padEnd(11)} ${M(t.toDateString().slice(4, 10))}  ${name}`);
+        }
+        return out.length ? `${C('coming up in Nepal')}\n${out.join('\n')}` : 'no holidays I know of in the next 4 months. back to work, I guess.';
+      },
+      parba: () => cmds.holidays(), festivals: () => cmds.holidays(),
       moon: () => {
         const p = window.__sun?.moon(); if (p == null) return 'no sky on this page. try the homepage.';
         const lit = moonLit(p), age = p * 29.53, name = moonName(p);
