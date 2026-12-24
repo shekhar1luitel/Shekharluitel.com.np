@@ -51,7 +51,9 @@
   // holidays fixed to a Bikram Sambat date (lunar ones like Dashain move, so they're left out)
   const FEST = { '0-1': 'naya barsha! it’s Nepali New Year today.', '1-15': 'it’s Republic Day in Nepal today.', '2-15': 'it’s Asar 15: rice planting and dahi chiura across Nepal today.',
     '5-3': 'it’s Constitution Day in Nepal today.', '8-27': 'it’s Prithvi Jayanti, National Unity Day in Nepal.', '9-1': 'happy Maghe Sankranti: chaku, til and ghee in every kitchen today.', '10-7': 'it’s Democracy Day in Nepal today.' };
-  const festFor = (b) => (b ? FEST[`${b.m}-${b.d}`] || '' : '');
+  // holidays on the English calendar that Nepal also keeps (keyed by Nepal-time month-day, 0-based month)
+  const GFEST = { '11-25': 'it’s Christmas: a public holiday in Nepal too. merry Christmas!' };
+  const festFor = (b, t) => (b && FEST[`${b.m}-${b.d}`]) || (t && GFEST[`${t.getMonth()}-${t.getDate()}`]) || '';
   window.__bs = { date: bsDate, fest: festFor };
   const moonName = (p) => p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
   const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);
@@ -420,7 +422,7 @@
       const cw = $('#contact-wx');
       if (cw) cw.textContent = wx && !wx.demo ? `here in Lalitpur: ${wx.temp}°C, ${wx.label}${wx.aqi > 100 ? ', hazy' : ''}.` : '';
       const hint = $('#hero-hint-text');
-      const fest = festFor(bsDate(n));
+      const fest = festFor(bsDate(n), n);
       if (hint) hint.textContent = fest ? fest : wx && !wx.demo && wx.kind !== 'dry' ? `it’s ${wx.label} in Lalitpur right now. so is this sky.` : wx && !wx.demo && wx.aqi > 100 ? `hazy over the valley today (AQI ${wx.aqi}). the Himalaya is hiding here too.` : wx && !wx.demo && wx.aqi != null && wx.aqi <= 60 && wx.cover < 35 && skyTarget.day > 0.5 ? 'clear air over Kathmandu today: the Himalaya is out. here too.' : wx && !wx.demo && wx.cover < 25 && skyTarget.day < 0.3 ? `clear night over Lalitpur${moonP > 0.4 && moonP < 0.6 ? ', and a big moon' : ''}. go outside and look up.` : wx && !wx.demo && wx.cover > 80 ? 'grey over Lalitpur today. the sky here agrees.' : skyTarget.starA > 0.4 ? 'this sky follows real Nepal time' : `the stars come out after ${hm(sunTimes(n).set + 0.75)} Nepal time`;
       if (snap === true) { sky = skyTarget; ridgeCols = null; }
     };
@@ -872,7 +874,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         const cell = (x, cls = '') => `<span class="patro-c${cls}">${x}</span>`;
         const head = ['आ', 'सो', 'मं', 'बु', 'बि', 'शु', 'श'].map((d) => cell(d, ' patro-h')).join('');
         const days = Array(first).fill(cell('')).concat(Array.from({ length: len }, (_, i) => cell(devDigits(i + 1), i + 1 === b.d ? ' patro-today' : ''))).join('');
-        const fest = festFor(b);
+        const fest = festFor(b, t);
         return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
