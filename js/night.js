@@ -794,7 +794,7 @@
      Answers almost anything, a little sarcastically.
      Secret commands are deliberately NOT listed in `help`. */
   (function terminal() {
-    if (!$('#term')) document.body.insertAdjacentHTML('beforeend', `<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden><div class="term-box"><div class="term-bar"><span></span><span></span><span></span><b>shekhar@nepal: ~</b><button type="button" id="term-close" aria-label="Close terminal">esc</button></div><div class="term-out" id="term-out"></div><form class="term-in" id="term-form"><label for="term-input">$</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type help"></form></div></div>`);
+    if (!$('#term')) document.body.insertAdjacentHTML('beforeend', `<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden><div class="term-box"><div class="term-bar"><span></span><span></span><span></span><b>shekhar@nepal: ~</b><button type="button" id="term-close" aria-label="Close terminal">esc</button></div><div class="term-out" id="term-out" tabindex="0" aria-label="Terminal output"></div><form class="term-in" id="term-form"><label for="term-input">$</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type help"></form></div></div>`);
     if (!$('#term-fab')) document.body.insertAdjacentHTML('beforeend', '<button type="button" class="term-fab" id="term-fab" aria-label="Open terminal">&gt;_</button>');
     const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
     $$('#term-open, #term-fab').forEach((button) => { button.hidden = false; });
@@ -905,7 +905,7 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
         })).join('');
         const fests = Array.from({ length: len }, (_, i) => { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - b.d + 1 + i, 12), f = festFor({ y: b.y, m: b.m, d: i + 1 }, dt); return f ? `${devDigits(i + 1)} ${festName(f)}` : ''; }).filter(Boolean);
         const fest = festFor(b, t);
-        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="table" aria-label="${BS_EN[b.m]} ${b.y} calendar">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}${fests.length ? '\n' + M('this month: ' + fests.join(' · ')) : ''}`;
+        return `${C(BS_NE[b.m] + ' ' + devDigits(b.y))}  ${M(`(${BS_EN[b.m]} ${b.y})`)}\n<span class="patro" role="group" aria-label="${BS_EN[b.m]} ${b.y} calendar, today is the ${b.d}th">${head}${days}</span>${M(`today: ${['Aaitabar', 'Sombar', 'Mangalbar', 'Budhabar', 'Bihibar', 'Shukrabar', 'Sanibar'][t.getDay()]}, ${BS_EN[b.m]} ${b.d}.`)}${fest ? ' ' + fest : ''}${fests.length ? '\n' + M('this month: ' + fests.join(' · ')) : ''}`;
       },
       calendar: () => cmds.patro(), cal: () => cmds.patro(),
       holidays: () => {

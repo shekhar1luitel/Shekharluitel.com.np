@@ -749,3 +749,6 @@ html { touch-action: manipulation; }
 .patro-today { background: var(--peach); color: #0a0e16; border-radius: 4px; }
 @media (max-width: 359px) { .hero { padding-top: 10.2rem; } } /* the meta line wraps to 3 lines on the narrowest phones */
 .patro-fest { text-decoration: underline 2px var(--peach); text-underline-offset: 4px; cursor: help; }
+/* the terminal is always dark: keep the night palette inside it in day mode */
+html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --paper: #f4f1ea; --paper-2: #e9e3d6; --mist: #8d95a8; --line: rgba(244, 241, 234, .12); --peach: #ffd9b3; --ember: #ff9b5e; }
+.term-out:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px; }
