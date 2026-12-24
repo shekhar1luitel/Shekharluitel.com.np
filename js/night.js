@@ -53,7 +53,17 @@
     '5-3': 'it’s Constitution Day in Nepal today.', '8-27': 'it’s Prithvi Jayanti, National Unity Day in Nepal.', '9-1': 'happy Maghe Sankranti: chaku, til and ghee in every kitchen today.', '10-7': 'it’s Democracy Day in Nepal today.' };
   // holidays on the English calendar that Nepal also keeps (keyed by Nepal-time month-day, 0-based month)
   const GFEST = { '11-25': 'it’s Christmas: a public holiday in Nepal too. merry Christmas!' };
-  const festFor = (b, t) => (b && FEST[`${b.m}-${b.d}`]) || (t && GFEST[`${t.getMonth()}-${t.getDate()}`]) || '';
+  Object.assign(FEST, { '8-15': 'happy Tamu Lhosar: the Gurung new year.', '9-16': 'it’s Martyrs’ Day (Shahid Diwas) in Nepal today.' });
+  // lunar festivals move every year: 2083 BS dates from the government holiday list, checked against the moon phase
+  const FEST_Y = {
+    '2083-8-9': 'it’s Dhanya Purnima (Jyapu Diwas): the rice-harvest full moon in Kathmandu.',
+    '2083-9-24': 'happy Sonam Lhosar: the Tamang new year.', '2083-9-28': 'it’s Saraswati Puja: a good day to start learning something.',
+    '2083-10-22': 'it’s Maha Shivaratri: bonfires tonight and crowds at Pashupatinath.', '2083-10-25': 'happy Gyalpo Lhosar: the Sherpa and Tibetan new year.',
+    '2083-11-7': 'happy Holi! colours across the hills today (the Terai plays tomorrow).', '2083-11-8': 'happy Holi in the Terai today.',
+    '2083-11-23': 'it’s Ghode Jatra: horse races at Tundikhel today.',
+  };
+  GFEST['2-8'] = 'it’s International Women’s Day: a holiday in Nepal too.';
+  const festFor = (b, t) => (b && (FEST_Y[`${b.y}-${b.m}-${b.d}`] || FEST[`${b.m}-${b.d}`])) || (t && GFEST[`${t.getMonth()}-${t.getDate()}`]) || '';
   window.__bs = { date: bsDate, fest: festFor };
   const moonName = (p) => p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous' : p < 0.53 ? 'full moon (purnima)' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
   const moonLit = (p) => Math.round((1 - Math.cos(2 * Math.PI * p)) * 50);

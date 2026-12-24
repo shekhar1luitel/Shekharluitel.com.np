@@ -30,7 +30,7 @@ Shekhar Luitel’s portfolio: hand-built static HTML, CSS and vanilla JavaScript
 
 Weather, air quality and trek-camp temperatures come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, no key). Its free tier is for non-commercial use.
 
-The Bikram Sambat calendar table in `js/night.js` covers 2083–2084 BS only. Extend it before 2085 BS (April 2028).
+The Bikram Sambat calendar table in `js/night.js` covers 2083–2084 BS only. Extend it before 2085 BS (April 2028). Lunar festival dates (`FEST_Y`) are filled in for 2083 BS only: add 2084 from the government holiday list before April 2027.
 
 ## License
 
