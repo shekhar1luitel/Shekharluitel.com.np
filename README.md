@@ -28,6 +28,16 @@ Shekhar Luitel’s portfolio: hand-built static HTML, CSS and vanilla JavaScript
 - Résumé PDF: after editing `resume/index.html`, rebuild `resume/Shekhar-Luitel-Resume.pdf` (A4) with the local preview running:
   `chromium --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=resume/Shekhar-Luitel-Resume.pdf http://localhost:8765/resume/`
 
+### Share cards
+
+Posts without a wide photo get a 1200×630 card in `images/og-<slug>.jpg` (used by `og:image` and `twitter:image`). To make one, fill in the placeholders in `tools/og-card.html` (wrap a word of the title in `<em>` to colour it), save the result as `card.html`, then:
+
+```sh
+chromium --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot=card.png card.html
+magick card.png -strip -quality 84 images/og-<slug>.jpg
+```
+
+
 ## Live data
 
 Weather, air quality and trek-camp temperatures come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, no key). Its free tier is for non-commercial use.

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<!-- share-card template: replace {{KICK}} {{TITLE}} {{HAND}}, then render (see README "Share cards") -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Mansalva&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#070a12}
+.c{position:relative;width:1200px;height:630px;background:radial-gradient(circle at 982px 160px,rgba(255,226,196,.16),transparent 330px),linear-gradient(180deg,#05070d 0%,#0b1020 55%,#121a30 100%);color:#f2ede4;font-family:'JetBrains Mono',monospace}
+.moon{position:absolute;left:940px;top:118px;width:84px;height:84px;border-radius:50%;background:#ffe7d1;box-shadow:0 0 60px 8px rgba(255,220,190,.18)}
+.s{position:absolute;width:2px;height:2px;border-radius:50%;background:#cfd6e6;opacity:.55}
+.kick,h1,.hand,.foot{z-index:2}
+.kick{position:absolute;left:72px;top:150px;font-size:17px;letter-spacing:.28em;text-transform:uppercase;color:#c9ccd6}
+.kick:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#7fe0a5;margin-right:14px;vertical-align:1px}
+h1{position:absolute;left:68px;top:178px;width:820px;margin:0;font:400 76px/1.02 'Cormorant Garamond',serif;letter-spacing:-.01em}
+h1 em{color:#ffd9b8;font-style:italic}
+.hand{position:absolute;left:74px;top:356px;font:30px 'Mansalva',cursive;color:#ffd2a8;transform:rotate(-2deg);transform-origin:left}
+svg{position:absolute;left:0;bottom:0}
+.foot{position:absolute;bottom:40px;font-size:17px;letter-spacing:.2em;color:#aab0bf}
+</style></head><body><div class="c">
+<i class="s" style="left:288px;top:74px"></i><i class="s" style="left:624px;top:56px"></i><i class="s" style="left:732px;top:150px"></i><i class="s" style="left:840px;top:88px"></i><i class="s" style="left:1090px;top:74px"></i><i class="s" style="left:1128px;top:250px"></i><i class="s" style="left:120px;top:126px"></i><i class="s" style="left:444px;top:188px"></i>
+<div class="moon"></div>
+<div class="kick">{{KICK}}</div>
+<h1>{{TITLE}}</h1>
+<div class="hand">{{HAND}}</div>
+<svg width="1200" height="230" viewBox="0 0 1200 290" preserveAspectRatio="none"><polygon fill="#3c4560" points="0,160 110,100 190,130 300,30 370,80 450,50 540,110 640,0 710,70 800,35 870,100 960,30 1050,80 1130,50 1200,90 1200,290 0,290"/><polygon fill="#a9adb8" points="300,30 278,58 300,48 322,60"/><polygon fill="#a9adb8" points="640,0 616,30 640,20 666,32"/><polygon fill="#a9adb8" points="960,30 938,60 960,50 986,62"/><polygon fill="#1a2033" points="0,200 140,160 300,190 440,145 600,185 760,150 920,185 1080,155 1200,175 1200,290 0,290"/><polygon fill="#0c0f18" points="0,262 300,240 600,225 900,240 1200,230 1200,290 0,290"/></svg>
+<div class="foot" style="left:72px">SHEKHAR LUITEL · BLOG</div>
+<div class="foot" style="right:72px">SHEKHARLUITEL.COM.NP</div>
+</div></body></html>
