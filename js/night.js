@@ -856,6 +856,10 @@ ${C('  /.\`        \`.\\   ')}  ${C('Stack')}    PHP 8, Laravel, Symfony, React,
       'ls -a': () => cmds.ls(),
       'ls -la': () => cmds.ls(),
       pwd: () => '/home/shekhar/probably-the-office',
+      uptime: () => {
+        const t = npTime(), since = (y0, m0) => { const n = (t.getFullYear() - y0) * 12 + t.getMonth() - m0; const y = Math.floor(n / 12), mo = n % 12, pl = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`; return [y && pl(y, 'year'), mo && pl(mo, 'month')].filter(Boolean).join(', ') || 'a few weeks'; };
+        return `up ${since(2023, 6)} in production (first job: Jul 2023). at Veda App for ${since(2023, 11)}.\n${M('load average: 0.42, 0.37, 0.31 (mostly chiya)')}`;
+      },
       date: () => `${npTime().toDateString()}${bsText(npTime()) ? ' (' + bsText(npTime()) + ')' : ''}, ${$('#hero-clock')?.textContent || ''}. ${statusFor(npTime().getHours())}`,
       time: () => cmds.date(),
       skills: () => cmds.stack(), projects: () => cmds.work(), experience: () => cmds.work(),
