@@ -787,7 +787,7 @@
     /* ---- effects ---- */
     const toast = (msg) => {
       $$('.toast').forEach((x) => x.remove());
-      const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg;
+      const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = msg;
       document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200);
     };
     const meteors = (n = 40) => { window.__meteors = (window.__meteors || 0) + n; };
@@ -1221,4 +1221,12 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
       }
     });
   })();
+
+  /* email links also copy the address: on a laptop with no mail app set up, mailto: does nothing visible */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard) return;
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    navigator.clipboard.writeText(addr).then(() => window.__toast?.(`copied ${addr}`), () => {});
+  });
 })();
