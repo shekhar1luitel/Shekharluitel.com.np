@@ -74,17 +74,19 @@
     if (SECTIONS[last]) return show('/' + SECTIONS[last][0], SECTIONS[last][1]);
     if (!asked.length) return;
     fetch('/feed.xml').then(function (r) { return r.ok ? r.text() : ''; }).then(function (xml) {
-      var doc = new DOMParser().parseFromString(xml, 'text/xml'), best = null, bestScore = 0, known = {};
+      var doc = new DOMParser().parseFromString(xml, 'text/xml'), best = null, bestScore = 0, texts = [];
       [].forEach.call(doc.querySelectorAll('item'), function (it) {
         var link = (it.querySelector('link') || {}).textContent || '', title = (it.querySelector('title') || {}).textContent || '';
         var slug = link.replace(/\/+$/, '').split('/').pop(), have = words(slug + ' ' + title), hit = 0;
-        asked.forEach(function (w) { if (have.some(function (h) { return h === w || (w.length > 3 && (h.indexOf(w) === 0 || w.indexOf(h) === 0)); })) { hit++; known[w] = 1; } });
+        texts.push((title + ' ' + ((it.querySelector('description') || {}).textContent || '')).toLowerCase());
+        asked.forEach(function (w) { if (have.some(function (h) { return h === w || (w.length > 3 && (h.indexOf(w) === 0 || w.indexOf(h) === 0)); })) hit++; });
         var score = hit / asked.length * 0.6 + sim(last, slug) * 0.8;
         if (score > bestScore) { bestScore = score; best = { link: link, title: title }; }
       });
       if (!best || bestScore < 0.3) {
-        // no close post: search the notes for the address words some post does contain, else just list the notes
-        var q = asked.filter(function (w) { return known[w]; }).slice(0, 2).join(' '), a = document.createElement('a');
+        // no close post: search the notes for one address word that a post's title or summary contains as is
+        // (the blog filter is an exact substring match), else just list the notes
+        var q = asked.filter(function (w) { return texts.some(function (t) { return t.indexOf(w) > -1; }); })[0] || '', a = document.createElement('a');
         a.href = q ? '/blog/?q=' + encodeURIComponent(q) : '/blog/'; a.textContent = q ? 'search the notes for “' + q + '”' : 'browse all the notes'; a.style.color = 'var(--peach, #f6c9a0)';
         return out.append('nothing by that name — ', a, '?');
       }
