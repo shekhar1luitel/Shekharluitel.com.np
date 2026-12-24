@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Shekhar Luitel — Engineering Blog &amp; Publications</title>
     <link>https://shekharluitel.com.np/blog/</link>
@@ -17,6 +17,7 @@
       <pubDate>Mon, 21 Dec 2026 10:00:00 +0545</pubDate>
       <category>Atlassian Community</category>
       <description><![CDATA[Notes from the Atlassian Community Kathmandu session with Sumira Shrestha on how distributed teams can work across time zones through better communication, documentation, ownership, handoffs and visibility.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/beyond-time-zones-1.jpg" medium="image" type="image/jpeg" width="800" height="600" />
     </item>
 
     <item>
@@ -26,6 +27,7 @@
       <pubDate>Wed, 09 Dec 2026 20:00:00 +0545</pubDate>
       <category>Atlassian Community</category>
       <description><![CDATA[Notes from volunteering at the ACE Lalitpur workshop "Project Management for Nonprofits" — how nonprofits can plan with Jira, document in Confluence, share with Loom, and apply for Atlassian’s nonprofit program.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/ace-lalitpur-nonprofit-1.jpg" medium="image" type="image/jpeg" width="800" height="480" />
     </item>
 
     <item>
@@ -35,6 +37,7 @@
       <pubDate>Wed, 09 Dec 2026 19:00:00 +0545</pubDate>
       <category>Atlassian Community</category>
       <description><![CDATA[Notes from the Atlassian Community Kathmandu System of Work Summit 2026 at Hotel Marriott Kathmandu: sessions on the future of work, the System of Work, an open session, and the Atlassian Quiz Show.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/system-of-work-summit-2026.jpg" medium="image" type="image/jpeg" width="1200" height="800" />
     </item>
 
     <item>
@@ -44,6 +47,7 @@
       <pubDate>Wed, 09 Dec 2026 18:00:00 +0545</pubDate>
       <category>Career &amp; Reflection</category>
       <description><![CDATA[A short reflection on continuous learning as a backend developer: system design, performance in real-world applications, and building systems where users never notice the complexity behind them.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-backend-development-is-problem-solving.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
     </item>
 
     <item>
@@ -53,6 +57,7 @@
       <pubDate>Mon, 14 Sep 2026 08:00:00 +0545</pubDate>
       <category>Git &amp; Productivity</category>
       <description><![CDATA[How a single custom Git alias fetches a clean bullet list of yesterday's commits across all branches, saving hours during morning standups.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-why-i-use-git-huddle-command-daily-standups.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
     </item>
 
     <item>
@@ -62,6 +67,7 @@
       <pubDate>Thu, 10 Sep 2026 09:00:00 +0545</pubDate>
       <category>Linux &amp; Workstation</category>
       <description><![CDATA[A realistic look into adopting Arch Linux and Omarchy as a daily backend engineer, solving legacy PHP compilation via Docker, and maximizing terminal efficiency.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-omarchy-linux-developer-guide.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
     </item>
 
     <item>
@@ -71,6 +77,7 @@
       <pubDate>Tue, 01 Sep 2026 09:00:00 +0545</pubDate>
       <category>Career &amp; Architecture</category>
       <description><![CDATA[An honest retrospective on starting as an engineering intern in 2023 while finishing my BCA, optimizing heavy MySQL queries, and shipping REST APIs supporting 50k+ active users.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-three-years-at-veda-app-journey.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
     </item>
 
     <item>
@@ -80,6 +87,7 @@
       <pubDate>Fri, 24 Jul 2026 14:00:00 +0545</pubDate>
       <category>Atlassian Community Events</category>
       <description><![CDATA[Key takeaways from Om Prakash Sharma's session at ACE Lalitpur on architecting AI-First product organizations, multi-agent systems, and deploying Hermes Agents with Jira and Slack.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/hermes-agents-om-prakash.jpg" medium="image" type="image/jpeg" width="800" height="600" />
     </item>
 
     <item>
@@ -89,6 +97,7 @@
       <pubDate>Sun, 21 Jun 2026 10:00:00 +0545</pubDate>
       <category>Atlassian Community Events</category>
       <description><![CDATA[Reflections and event highlights from the Atlassian Community gathering at The Soaltee Kathmandu with Saroj Poddar. Exploring Bitbucket's transformation into an AI-native workspace with Atlassian Intelligence and Rovo Dev.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-atlassian-community-kathmandu-bitbucket-ai.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
     </item>
   </channel>
 </rss>
