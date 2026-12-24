@@ -752,3 +752,4 @@ html { touch-action: manipulation; }
 /* the terminal is always dark: keep the night palette inside it in day mode */
 html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --paper: #f4f1ea; --paper-2: #e9e3d6; --mist: #8d95a8; --line: rgba(244, 241, 234, .12); --peach: #ffd9b3; --ember: #ff9b5e; }
 .term-out:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px; }
+@media (max-width: 640px) { .hero-hint { font-size: .98rem; } } /* keep the hint a smaller paint than the intro, so the intro stays the LCP */
