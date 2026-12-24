@@ -98,7 +98,8 @@
     const c = $('#hero-clock'); if (c) c.textContent = label;
     const bs = $('#hero-bs'), b = bsDate(t);
     if (bs) { bs.textContent = b ? `${BS_NE[b.m]} ${devDigits(b.d)}, ${devDigits(b.y)}` : ''; bs.title = bsText(t); }
-    const s = $('#contact-status'); if (s) s.textContent = statusFor(hh);
+    const fest = hh >= 6 && hh < 22 ? festFor(b, t) : '';
+    const s = $('#contact-status'); if (s) s.textContent = fest ? `it’s ${festName(fest)} here today — I’ll still reply, maybe a little slower.` : statusFor(hh);
     // the visitor's own time, so people abroad know when a reply is likely
     const lo = $('#contact-local');
     if (lo) {
