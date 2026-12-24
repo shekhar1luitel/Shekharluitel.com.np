@@ -226,7 +226,21 @@ picture { display: contents; } picture > source { display: none; }
 .read-trail.is-top .read-trail-alt::before { content: "▲ "; }
 html.day .read-trail { background: repeating-linear-gradient(90deg, rgba(29, 33, 36, .2) 0 2px, transparent 2px 7px); }
 html.day .read-trail-alt { color: #fbf8f2; }
-@media print { .read-trail { display: none; } }
+/* print / save as PDF: paper colours, only the article */
+@media print {
+  @page { margin: 1.6cm 1.8cm; }
+  /* trail.js switches to the day palette for printing; this just whitens the paper */
+  :root, html, body { color-scheme: light !important; background: #fff !important; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  .nav, .grain, .read-trail, .mode-toggle, .mobile-menu-btn, .article-back-nav, .related-posts-section, .timeline-card:has(.devto-reaction-btn),
+  .foot, .photo-view, ins.adsbygoogle, iframe, .term, .term-fab { display: none !important; }
+  .article-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  img { max-width: 100% !important; transform: none !important; }
+  figure, pre, blockquote, table, .ai-quick-summary, .faq-card, .photo-grid img { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  pre, code { white-space: pre-wrap !important; word-break: break-word; }
+  .article-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; word-break: break-all; }
+}
 /* day mode keeps code blocks dark: give their text a light peach */
 html.day .article-body pre code { color: #f2b27a; }
 .read-trail.is-top .read-trail-alt { left: auto !important; right: .6rem; transform: none; }

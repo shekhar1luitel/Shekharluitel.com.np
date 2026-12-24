@@ -83,3 +83,7 @@
     im.addEventListener('keyup', function (e) { if (e.key === ' ') { e.preventDefault(); open(im); } });
   });
 })();
+
+// printing: day palette (dark ink on light paper) and the FAQ answers opened; both undone afterwards
+window.addEventListener('beforeprint', function () { var r = document.documentElement; if (!r.classList.contains('day')) { r.classList.add('day'); r.dataset.printDay = '1'; } document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; d.dataset.printOpened = '1'; }); });
+window.addEventListener('afterprint', function () { var r = document.documentElement; if (r.dataset.printDay) { r.classList.remove('day'); delete r.dataset.printDay; } document.querySelectorAll('details[data-print-opened]').forEach(function (d) { d.open = false; delete d.dataset.printOpened; }); });
