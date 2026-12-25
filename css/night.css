@@ -596,7 +596,9 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
    blog hub (/blog/)
    ========================================================== */
 .page-hub .hub { padding: 7rem var(--pad) 4rem; max-width: 1320px; margin: 0 auto; }
-.hub-head { margin-bottom: 4rem; }
+.hub > .hub-head { margin-bottom: 4rem; padding: 0; } /* beat the generic section padding: one left edge for heading, card and list, and no doubled gaps */
+/* the newest note is the feature card; the list skips it until a filter or search is on, then the card steps aside */
+.hub:not(.is-filtered) .hub-row.is-featured, .hub.is-filtered .hub-feature { display: none; }
 .hub-head .section-title { font-size: clamp(3.2rem, 9vw, 7.5rem); }
 .hub-note { color: var(--peach); font-size: 1.5rem; margin: .8rem 0 2.4rem; transform: rotate(-1.5deg); transform-origin: left; }
 .hub-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
@@ -704,7 +706,7 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
   .portfolio-facts dd { margin-top: .12rem; }
   .page-hub .hub { padding-top: 6rem; }
   .hub-feature { padding: 1.2rem; gap: 1.4rem; margin-bottom: 3rem; }
-  .hub-head { margin-bottom: 2.4rem; }
+  .hub > .hub-head { margin-bottom: 2.4rem; }
   .hub-search input { font-size: 1.15rem; }
 }
 
@@ -837,4 +839,4 @@ html { touch-action: manipulation; }
 /* the terminal is always dark: keep the night palette inside it in day mode */
 html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --paper: #f4f1ea; --paper-2: #e9e3d6; --mist: #8d95a8; --line: rgba(244, 241, 234, .12); --peach: #ffd9b3; --ember: #ff9b5e; }
 .term-out:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px; }
-@media (max-width: 640px) { .hero-hint { font-size: .98rem; } } /* keep the hint a smaller paint than the intro, so the intro stays the LCP */
+@media (max-width: 640px) { .hero-hint { font-size: .98rem; left: var(--pad); right: var(--pad); } .hero-hint-btn { text-align: left; text-wrap: pretty; } } /* phones: the hint joins the hero's left column instead of a ragged right edge */ /* keep the hint a smaller paint than the intro, so the intro stays the LCP */
