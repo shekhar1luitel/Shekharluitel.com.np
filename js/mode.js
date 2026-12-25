@@ -24,6 +24,8 @@
     var r = t.getHours() + t.getMinutes() / 60;
     return r < rise ? r * 5.8 / rise : r <= set ? 5.8 + (r - rise) / (set - rise) * 13.2 : 19 + (r - set) * 5 / (24 - set);
   }
+  // the highlighted button is the current mode: say so to screen readers too
+  function pressed() { var day = root.classList.contains('day'); [].forEach.call(document.querySelectorAll('.mode-toggle [data-m]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-m') === 'day') === day)); }); }
   function apply() {
     var o = current();
     var P = { night: 23, dawn: 6.2, day: 12, sunset: 18.3 };
@@ -35,6 +37,7 @@
     var k = (h - K[i][0]) / (K[i + 1][0] - K[i][0] || 1), d = K[i][1] + (K[i + 1][1] - K[i][1]) * k;
     root.classList.toggle('day', d > 0.5);
     root.setAttribute('data-mode', o || 'live');
+    pressed();
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = d > 0.5 ? '#efe9dd' : '#0a0e16';
   }
@@ -81,6 +84,7 @@
     if (nav && cv) nav.insertBefore(t, cv);
     else if (slot) slot.insertBefore(t, slot.firstChild);
     else { t.classList.add('mode-toggle--float'); document.body.appendChild(t); }
+    pressed();
     t.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       (window.__switchMode || basicSwitch)(b.getAttribute('data-m'), e);
