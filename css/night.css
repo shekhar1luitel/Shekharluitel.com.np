@@ -93,6 +93,10 @@ main > section[id] { scroll-margin-top: 5rem; }
   color: #f4f1ea; touch-action: pan-y;
 }
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+/* until the canvas draws its first frame (and before night.js runs) the hero shows the same sky as a plain gradient,
+   so a daytime visit never flashes the night palette or a flat cream block */
+.hero-canvas { background: radial-gradient(ellipse at 76% 22%, #26334e, transparent 65%), linear-gradient(#0b101b, #141e31); }
+html.day .hero-canvas, html.day:not(.sky-stage) .hero { background: linear-gradient(#7896b2, #8ca7bc 20%, #abbecd 38%, #cbd2d8 55%, #d9d7d1 76%, #e6dfd2); }
 /* sky stage (night.js moves the canvas to <body>): the sky stays fixed behind the whole page */
 html.sky-stage .hero-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: -1; }
 html.sky-stage .hero { background: none; }

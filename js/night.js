@@ -808,7 +808,8 @@
     let rT;
     new ResizeObserver(() => {
       clearTimeout(rT);
-      rT = setTimeout(() => { build(); if (reduced) frame(true); }, 120);
+      // the observer also fires once on start: rebuilding at the same size only wiped the first frame (a blank sky until load)
+      rT = setTimeout(() => { if (cv.clientWidth === W && cv.clientHeight === H) return; build(); frame(true); }, 120);
     }).observe(cv);
     // paint once now; start animating after the page has loaded, so first load stays light on slow phones
     frame(true);
