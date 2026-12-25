@@ -416,7 +416,7 @@ section.work { padding-block: clamp(3.8rem, 7vw, 6rem); }
 }
 .project-card:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 34px 70px -24px rgba(0, 0, 0, .9), inset 0 -2px rgba(90, 60, 20, .12); }
 .project-card::before { /* the sheet inside, peeking above the folder */
-  content: ""; position: absolute; top: -.7rem; right: 1.4rem; width: 52%; height: .75rem;
+  content: ""; position: absolute; top: -.7rem; right: 1.4rem; width: min(52%, calc(100% - 12.5rem)); /* never over the tab label on narrow cards */ height: .75rem;
   background: #f7f3ea; border-radius: 2px 2px 0 0; transform: rotate(1.2deg); box-shadow: 0 -1px 0 rgba(29, 33, 36, .08);
 }
 .project-card::after { /* rubber stamp */
