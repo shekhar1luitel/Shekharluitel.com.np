@@ -123,12 +123,17 @@ html.scenes .alt-mark { transition: translate 1s cubic-bezier(.65, 0, .35, 1); }
 html.scenes .contact-grid { width: 100%; } /* flex column + margin:auto shrinks the grid to one row of cards, clipped on phones */
 html.scenes main > section.contact .foot { margin-top: auto; }
 /* the change: the old scene lifts and dissolves, the next rises in piece by piece */
-@keyframes sc-out { to { opacity: 0; translate: 0 calc(var(--dir, 1) * -7vh); filter: blur(8px); } }
+@keyframes sc-out { to { opacity: 0; translate: 0 calc(var(--dir, 1) * -5vh); filter: blur(6px); } }
 @keyframes sc-in { from { opacity: 0; translate: 0 calc(var(--dir, 1) * 11vh); filter: blur(10px); } }
 .sc-leave { pointer-events: none; z-index: 1; }
-.sc-leave .sc-a { animation: sc-out .5s cubic-bezier(.7, 0, .84, 0) forwards; animation-delay: calc(var(--k, 0) * .03s); }
+.sc-leave .sc-a { animation: sc-out .4s cubic-bezier(.4, 0, 1, 1) forwards; animation-delay: calc(var(--k, 0) * .015s); } /* done by .535s, before night.js drops the scene at .56s */
 .sc-enter { z-index: 2; }
-.sc-enter .sc-a { animation: sc-in 1.05s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.38s + var(--k, 0) * .085s); }
+.sc-enter .sc-a { animation: sc-in .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.22s + var(--k, 0) * .05s); }
+/* a framed container (contact grid) must come and go with its cards, or an empty box shows over the old scene */
+.sc-enter .contact-grid { animation: sc-frame .6s .22s both; }
+.sc-leave .contact-grid { animation: sc-frame-out .25s forwards; }
+@keyframes sc-frame { from { border-color: transparent; } }
+@keyframes sc-frame-out { to { border-color: transparent; } }
 @media (max-width: 899px) { @keyframes sc-out { to { opacity: 0; translate: 0 calc(var(--dir, 1) * -6vh); } } @keyframes sc-in { from { opacity: 0; translate: 0 calc(var(--dir, 1) * 9vh); } } }
 .scene-cue { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; display: grid; justify-items: center; gap: .45rem; font: 500 .6rem/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--mist); opacity: 0; animation: cue-in 1s 2.4s forwards; pointer-events: none; z-index: 3; }
 .scene-cue i { width: 1px; height: 2.2rem; background: linear-gradient(currentColor, transparent); animation: cue-drop 1.8s cubic-bezier(.65, 0, .35, 1) infinite; transform-origin: top; }
@@ -472,23 +477,29 @@ section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); pa
 }
 
 /* ---------- writing ---------- */
-.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
+/* six notes: 6 / 3 / 2 / 1 columns only, so a row is never left with an orphan */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+@media (min-width: 1680px) { .notes { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.notes-all { display: block; width: fit-content; margin: 2.2rem 0 0 auto; color: var(--peach); font-size: 1.7rem; rotate: -2deg; transition: transform .4s var(--ease), opacity 1s var(--ease), color .3s; }
+.notes-all:hover { transform: translateX(6px); }
 .note {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 230px;
   padding: 2rem 1.6rem 1.6rem; background: var(--paper); color: var(--ink); border-radius: 2px;
   box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .7);
   transition: transform .5s var(--ease), box-shadow .5s;
 }
-.note:nth-child(3n+1) { --r: -1.6deg; }
-.note:nth-child(3n+2) { --r: 1.2deg; background: #fbe9d4; }
-.note:nth-child(3n) { --r: -.6deg; background: var(--paper-2); }
+/* a 4-step cycle: on a 3-column board a 3-step one paints vertical stripes */
+.note:nth-child(4n+1) { --r: -1.6deg; }
+.note:nth-child(4n+2) { --r: 1.2deg; background: #fbe9d4; }
+.note:nth-child(4n+3) { --r: -.6deg; background: var(--paper-2); }
+.note:nth-child(4n) { --r: .9deg; background: #fbe9d4; }
 .note, .note.will-reveal:is(.in, :focus) { transform: rotate(var(--r)); }
 .note.will-reveal:not(.in, :focus) { transform: translateY(40px) rotate(var(--r)); }
 .note:hover, .note.will-reveal.in:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .8); }
 .note-meta { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #8a6a4f; }
 .note h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.15; margin: 0; }
 .note-pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb98a, #c4561a); box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
-.note--all { justify-content: center; align-items: center; background: transparent !important; border: 1px dashed rgba(255, 217, 179, .4); box-shadow: none; color: var(--peach); font-size: 1.8rem; }
 
 /* ---------- contact ---------- */
 .contact { text-align: center; padding-bottom: 6rem !important; background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255, 155, 94, .14), transparent 70%); }
@@ -682,7 +693,6 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
   .log-entry { padding: 1.8rem 0; }
   .notes { grid-template-columns: 1fr; gap: 1.6rem; }
   .note { min-height: 0; padding: 1.8rem 1.4rem 1.4rem; gap: 1.2rem; }
-  .note--all { min-height: 90px; }
   .swipe-hint { display: block; font-family: var(--hand); color: var(--peach); font-size: 1.15rem; text-align: right; margin: -1rem 0 .4rem; }
   .contact-big { font-size: clamp(3rem, 15vw, 4.6rem); }
   .contact-grid { margin-top: 2.4rem; }
@@ -718,8 +728,8 @@ html.day .letter-wrap { background: radial-gradient(ellipse 60% 50% at 70% 40%, 
 html.day .hub-row > a::before { background: linear-gradient(90deg, rgba(180, 90, 30, .07), transparent); }
 html.day .pin--photo, html.day .pin--ticket { box-shadow: 0 25px 50px -22px rgba(60, 40, 20, .45); }
 html.day .note { box-shadow: 0 22px 45px -22px rgba(60, 40, 20, .4); }
-html.day .note:nth-child(3n+1) { background: #fbf8f2; }
-html.day .note:nth-child(3n) { background: #e8dfcf; }
+html.day .note:nth-child(4n+1) { background: #fbf8f2; }
+html.day .note:nth-child(4n+3) { background: #e8dfcf; }
 html.day .note:hover { box-shadow: 0 30px 60px -22px rgba(60, 40, 20, .5); }
 html.day .hub-search { border-bottom-color: rgba(29, 33, 36, .3); }
 html.day .hub-search input, html.day .chip:hover, html.day .hub-title { color: #1d2124; }

@@ -161,14 +161,17 @@
   if ('IntersectionObserver' in window) {
     const navMap = new Map(navLinks.filter((link) => link.hash)
       .map((link) => [link.hash.slice(1), link]));
+    const setActive = (cur) => navMap.forEach((link, id) => {
+      const active = id === cur;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
+    });
+    // scenes: every section is a fixed full screen, so the observer can't tell which one is showing; the scene change says
+    addEventListener('scenechange', (e) => setActive(e.detail.id));
     const navIO = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navMap.forEach((link, id) => {
-        const active = id === entry.target.id;
-        link.classList.toggle('is-active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
-      });
+      if (!entry.isIntersecting || window.__scene) return;
+      setActive(entry.target.id);
     }), { rootMargin: '-45% 0px -50% 0px' });
     $$('main > section[id]').forEach((section) => navIO.observe(section));
 
