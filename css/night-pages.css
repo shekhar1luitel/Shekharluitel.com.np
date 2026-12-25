@@ -245,10 +245,10 @@ html.day .read-trail-alt { color: #fbf8f2; }
   :root, html, body { color-scheme: light !important; background: #fff !important; }
   *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
   .nav, .grain, .read-trail, .mode-toggle, .mobile-menu-btn, .article-back-nav, .related-posts-section, .timeline-card:has(.devto-reaction-btn),
-  .foot, .photo-view, ins.adsbygoogle, iframe, .term, .term-fab { display: none !important; }
+  .foot, .skip-link, .photo-view, ins.adsbygoogle, iframe, .term, .term-fab { display: none !important; }
   .article-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
   img { max-width: 100% !important; transform: none !important; }
-  figure, pre, blockquote, table, .ai-quick-summary, .faq-card, .photo-grid img { break-inside: avoid; }
+  figure, pre, .code-box, blockquote, table, .ai-quick-summary, .faq-card, .photo-grid img { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
   pre, code { white-space: pre-wrap !important; word-break: break-word; }
   /* day mode keeps code blocks dark; paper drops backgrounds, so print code as dark ink in a light box */

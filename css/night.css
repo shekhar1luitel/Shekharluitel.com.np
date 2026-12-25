@@ -952,3 +952,4 @@ html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --pap
 
 /* 901–1100px: the full desktop nav (name, six links, toggle, résumé) fits without running off the right edge */
 @media (min-width: 901px) and (max-width: 1100px) { .nav { gap: 1.1rem; } .nav-links { gap: 1.05rem; } .nav-links a { letter-spacing: .1em; } }
+@media print { .skip-link { display: none !important; } } /* fixed, so it printed at the foot of every page */
