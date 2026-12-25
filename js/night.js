@@ -492,12 +492,13 @@
     const colorRidges = () => { ridgeCols = ridges.map((r) => [mix(r.top, r.dtop, sky.day), mix(r.bot, r.dbot, sky.day)]); };
 
     // adaptive quality: if frames are slow on this device, draw every other frame, then at lower resolution
-    let skip = false, lowRes = false, fc = 0, costs = [], costN = 0, lastT = 0, warm = 0;
+    let skip = false, lowRes = false, still = false, stillT = 0, fc = 0, costs = [], costN = 0, lastT = 0, warm = 0;
     const frame = (once) => {
       if (!running && once !== true) return;
       if (once !== true && ((skip && (fc++ & 1)) || (far && (fc2++ % 3)))) { requestAnimationFrame(frame); return; }
       const t0 = performance.now();
       t += 1 / 60;
+      if (still) { sink = sinkT; smx = mx; smy = my; if (sky !== skyTarget) { sky = skyTarget; ridgeCols = null; } } // ~1 fps: easing would crawl, so arrive at once
       if (Math.abs(sinkT - sink) > 0.0005) sink += (sinkT - sink) * 0.045; // the camera eases up/down the mountain
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
       // ease toward the target sky (smooth when switching presets)
@@ -747,17 +748,18 @@
         if (flash <= 0 && Math.random() < 0.004) flash = 1;
         if (flash > 0) { ctx.fillStyle = `rgba(235,240,255,${0.28 * flash})`; ctx.fillRect(0, 0, W, H); flash -= 0.08; }
       }
-      if (once !== true && !lowRes) {
+      if (once !== true && !still) {
         // real time between drawn frames (includes painting, which happens after this code returns)
         if (lastT && t0 - lastT < 1000 && ++warm > 8) { costs.push(t0 - lastT); costN++; } // skip the noisy first frames
         lastT = t0;
         if (costN === 10) { // slow devices get relief within ~20 frames, not ~45
           const avg = costs.reduce((x, c) => x + Math.min(c, 60), 0) / costs.length; costs.length = costN = 0; // each frame capped at 60ms: one hitch (GC, font swap) can't downgrade a fast device, a slow one still averages high
           if (!skip && avg > 24) skip = true;            // under ~40 fps: draw at half rate
-          else if (skip && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
+          else if (skip && !lowRes && avg > 50) { lowRes = true; build(); } // still under ~20 fps: lower resolution
+          else if (lowRes && avg > 50) still = true; // even that is too much for this device: hold the sky, redraw about once a second
         }
       }
-      if (!reduced && once !== true) requestAnimationFrame(frame);
+      if (!reduced && once !== true) { if (still) { clearTimeout(stillT); stillT = setTimeout(() => requestAnimationFrame(frame), 1000); } else requestAnimationFrame(frame); }
     };
     window.__skyDraw = () => frame(true);
     // each mode shows off its own animation when you switch to it
