@@ -25,6 +25,7 @@ Shekhar Luitel’s portfolio: hand-built static HTML, CSS and vanilla JavaScript
 - CSS/JS links carry `?v=N`. Bump `N` on every page that uses the file when you change it, or browsers keep the old copy.
 - New post: copy an existing `blog/<post>/` folder, then add it to `blog/index.html`, `feed.xml` (with a `media:content` line pointing at its share image) and `sitemap.xml`. Read time = words ÷ 200, rounded up; it appears on the post, its cards on `index.html` and `blog/index.html`, and in other posts' related cards. Add the post to `llms.txt` too. On `blog/index.html` the newest post is the feature card: point the card at it and move the `is-featured` class onto its `hub-row` (that row is hidden while no filter is on).
 - Local preview: `python3 -m http.server 8765` in the repo root.
+- Homepage scenes are one screen each (only the logbook scrolls). After layout changes check real viewports, not screen sizes: 1366×657 and 1280×649 (budget laptops), 1024×768, 820×1180, 390×664, 375×553 (iPhone SE in Safari) and 844×390 (phone sideways). Height tiers sit next to the scene rules at the top of `css/night.css`.
 - Résumé PDF: after editing `resume/index.html`, rebuild `resume/Shekhar-Luitel-Resume.pdf` (A4) with the local preview running:
   `chromium --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=resume/Shekhar-Luitel-Resume.pdf http://localhost:8765/resume/`
 

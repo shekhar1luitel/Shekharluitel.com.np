@@ -1,0 +1,1 @@
+- [x] e19da05 + this: tablet portrait / iPad landscape / 650px laptop tiers, scenes fit (logbook scrolls by design)
