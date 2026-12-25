@@ -1507,6 +1507,12 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   scenes[cur].classList.add('is-scene'); announce();
   root.classList.add('scenes-ready');
   const canScroll = (sc, dir) => dir > 0 ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2 : sc.scrollTop > 2;
+  // a scene taller than the screen fades out at its foot while there's more below, so "keep scrolling" is visible
+  const markMore = (sc) => sc.classList.toggle('has-more', canScroll(sc, 1));
+  scenes.forEach((sc) => sc.addEventListener('scroll', () => markMore(sc), { passive: true }));
+  addEventListener('resize', () => markMore(scenes[cur]));
+  addEventListener('scenechange', () => { const sc = scenes[cur]; setTimeout(() => markMore(sc), 1550); }); // after the entrance: pieces still sliding in add overflow
+  requestAnimationFrame(() => markMore(scenes[cur]));
   const go = (to, opts = {}) => {
     to = Math.max(0, Math.min(n - 1, to));
     if (to === cur) return;
