@@ -67,6 +67,7 @@
     + 'html:not(.day) .mode-toggle [data-m="night"],html.day .mode-toggle [data-m="day"]{display:none}'
     + '.mode-toggle button{width:40px;height:40px;font-size:18px;opacity:1;border:1px solid var(--line,rgba(128,128,128,.3));background:rgba(128,128,128,.1)!important;color:inherit!important;transition:transform .15s}'
     + 'html:not(.day) .mode-toggle [data-m="day"]{color:#ffd9b3!important}html.day .mode-toggle [data-m="night"]{color:#1d2124!important}}'
+    + '[data-mode-slot] .mode-toggle{align-self:center}'
     + '@media print{.mode-toggle{display:none}}';
 
   function mount() {
@@ -76,7 +77,9 @@
     t.innerHTML = '<button type="button" data-m="day" title="Switch to morning" aria-label="Switch to morning mode"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>'
       + '<button type="button" data-m="night" title="Switch to night" aria-label="Switch to night mode"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button>';
     var nav = document.querySelector('.nav'), cv = nav && nav.querySelector('.nav-cv');
+    var slot = document.querySelector('[data-mode-slot]'); // a page without the nav (résumé) can host it in its own toolbar
     if (nav && cv) nav.insertBefore(t, cv);
+    else if (slot) slot.insertBefore(t, slot.firstChild);
     else { t.classList.add('mode-toggle--float'); document.body.appendChild(t); }
     t.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -87,7 +90,7 @@
   var mounted = false;
   function once() { if (!mounted) { mounted = true; mount(); } }
   if (document.readyState === 'loading') {
-    var mo = new MutationObserver(function () { if (document.querySelector('.nav .nav-cv')) { mo.disconnect(); once(); } });
+    var mo = new MutationObserver(function () { if (document.querySelector('.nav .nav-cv, [data-mode-slot]')) { mo.disconnect(); once(); } });
     mo.observe(document.documentElement, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); once(); });
   } else once();

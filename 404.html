@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="/js/mode.js?v=9"></script>
+  <script src="/js/mode.js?v=10"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0e16">
   <meta name="robots" content="noindex">
@@ -36,6 +36,17 @@
     .lost-links a:first-child { background: var(--peach); color: var(--night); border-color: var(--peach); }
     .lost-links a:hover { border-color: var(--peach); color: var(--peach); }
     .lost-links a:first-child:hover { color: var(--night); filter: brightness(1.05); }
+    /* morning: the same trail at first light, so the day/night toggle means something here too */
+    html.day .lost { background: linear-gradient(#e6dccb, #efe7da 55%, #f5eee3); color: #1d2124; --mist: #5d5850; --peach: #8d4c28; --line: rgba(29, 33, 36, .18); }
+    html.day .lost-code { -webkit-text-stroke-color: rgba(141, 76, 40, .75); }
+    html.day .lost-links a { background: rgba(251, 248, 242, .6); }
+    html.day .lost-links a:first-child { background: #b45a1e; border-color: #b45a1e; color: #fbf8f2; }
+    html.day .lost-links a:first-child:hover { color: #fbf8f2; }
+    html.day .lost-guess { color: #413c36 !important; }
+    html.day .lost svg path:nth-of-type(1) { fill: #d9cfbf; }
+    html.day .lost svg path:nth-of-type(2) { fill: rgba(255, 252, 246, .95); }
+    html.day .lost svg path:nth-of-type(3) { fill: #cdc2b0; }
+    html.day .lost svg path:nth-of-type(4) { fill: #bfb3a0; }
   </style>
 </head>
 <body>
