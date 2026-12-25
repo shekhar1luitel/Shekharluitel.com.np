@@ -218,6 +218,10 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 .sky-day .hero::after {
   background: radial-gradient(ellipse at 20% 76%, rgba(255, 245, 230, .96), rgba(255, 245, 230, .78) 34%, transparent 72%);
 }
+/* portrait screens: the ellipse would stretch across the whole width and bury the ridges; veil only the band the text sits in */
+@media (max-aspect-ratio: 1/1) {
+  .sky-day .hero::after { background: linear-gradient(180deg, transparent 46%, rgba(255, 245, 230, .72) 60%, rgba(255, 245, 230, .9) 78%); }
+}
 .sky-day .hero-title em, .sky-day .hero-kicker { color: #773b15; }
 .sky-day .hero-lede { color: #29313b; }
 .sky-day .hero-link { color: #24221e; background: #fffaf0; border-color: #9a7960; }
@@ -566,8 +570,9 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .nav.is-open .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
   .hero { min-height: clamp(36.1rem, calc(83svh + 2.1rem), 46.1rem); padding-top: 9rem; padding-bottom: 7.6rem; } /* room for a 3-line sky hint under the buttons */
-  .hero::after { background: linear-gradient(0deg, rgba(9, 14, 25, .92), rgba(9, 14, 25, .63) 53%, transparent 85%); }
-  .sky-day .hero::after { background: linear-gradient(0deg, #fcf1df, rgba(252, 241, 223, .88) 61%, transparent 87%); }
+  /* veil only the band the text sits in (tablets: the lower ~40%), so the ridges still read above it */
+  .hero::after { background: linear-gradient(0deg, rgba(9, 14, 25, .92), rgba(9, 14, 25, .62) 40%, transparent 58%); }
+  .sky-day .hero::after { background: linear-gradient(0deg, #fcf1df, rgba(252, 241, 223, .86) 38%, transparent 56%); }
   .hero-meta { top: 5rem; }
   /* phones: clock, Nepali date and weather as one small line under the place name */
   .hero-meta--tr { top: 6.3rem; left: var(--pad); right: auto; text-align: left; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; font-size: .62rem; }
@@ -849,4 +854,5 @@ html { touch-action: manipulation; }
 /* the terminal is always dark: keep the night palette inside it in day mode */
 html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --paper: #f4f1ea; --paper-2: #e9e3d6; --mist: #8d95a8; --line: rgba(244, 241, 234, .12); --peach: #ffd9b3; --ember: #ff9b5e; }
 .term-out:focus-visible { outline: 2px solid var(--peach); outline-offset: -2px; }
+@media (max-width: 640px) { .hero::after { background: linear-gradient(0deg, rgba(9, 14, 25, .92), rgba(9, 14, 25, .62) 56%, transparent 78%); } .sky-day .hero::after { background: linear-gradient(0deg, #fcf1df, rgba(252, 241, 223, .86) 56%, transparent 76%); } } /* phones: the text starts higher */
 @media (max-width: 640px) { .hero-hint { font-size: .98rem; left: var(--pad); right: var(--pad); } .hero-hint-btn { text-align: left; text-wrap: pretty; } } /* phones: the hint joins the hero's left column instead of a ragged right edge */ /* keep the hint a smaller paint than the intro, so the intro stays the LCP */
