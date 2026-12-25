@@ -42,7 +42,7 @@
       navMenu.classList.toggle('open');
       const isOpen = navMenu.classList.contains('open');
       mobileMenuBtn.setAttribute('aria-expanded', isOpen);
-      mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
+      mobileMenuBtn.classList.toggle('is-open', isOpen); // the two bars cross into an X in CSS
     });
 
     // Close on nav click
@@ -50,7 +50,7 @@
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.textContent = '☰';
+        mobileMenuBtn.classList.remove('is-open');
       });
     });
 
@@ -59,7 +59,7 @@
       if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
         navMenu.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.textContent = '☰';
+        mobileMenuBtn.classList.remove('is-open');
       }
     });
 
@@ -68,7 +68,7 @@
       if (e.key === 'Escape' && navMenu.classList.contains('open')) {
         navMenu.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.textContent = '☰';
+        mobileMenuBtn.classList.remove('is-open');
       }
     });
   }
