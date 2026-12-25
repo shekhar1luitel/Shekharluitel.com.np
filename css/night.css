@@ -508,7 +508,7 @@ section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); pa
 .contact-big em { color: var(--peach); }
 .contact-arrow { font-size: .4em; transition: transform .5s var(--ease); }
 .contact-big:hover .contact-arrow { transform: translate(8px, -8px) rotate(12deg); }
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; max-width: 1100px; margin: 4rem auto 2rem; border: 1px solid var(--line); text-align: left; }
+.contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-width: 1100px; margin: 4rem auto 2rem; border: 1px solid var(--line); text-align: left; }
 .contact-grid a { padding: 1.4rem 1.6rem; border-right: 1px solid var(--line); font-size: .95rem; overflow-wrap: anywhere; transition: background .3s, color .3s; }
 .contact-grid a:last-child { border-right: 0; }
 .contact-grid a:hover { background: rgba(255, 217, 179, .07); color: var(--peach); }
@@ -583,8 +583,18 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   .log-year { width: 112px; font-size: 2rem; }
 
 
-    .contact-grid a { border-right: 0; border-bottom: 1px solid var(--line); }
-  .contact-grid a:last-child { border-bottom: 0; }
+}
+/* four ways to reach me: 4 across, 2 x 2, or a stack, never 3 + an orphan, and the email never splits mid-word */
+@media (max-width: 1099px) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-grid a { border-right: 0; border-bottom: 1px solid var(--line); }
+  .contact-grid a:nth-child(odd) { border-right: 1px solid var(--line); }
+  .contact-grid a:nth-last-child(-n+2) { border-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-grid a:nth-child(odd) { border-right: 0; }
+  .contact-grid a:nth-last-child(2) { border-bottom: 1px solid var(--line); }
 }
 
 @media (prefers-reduced-motion: reduce) {
