@@ -262,6 +262,10 @@ html.day .article-body pre code { color: #f2b27a; }
 /* the git-huddle post's .code-box blocks (cyan/green text) stay dark in day mode too */
 html.day .code-box { background: #070a10 !important; border-color: #070a10 !important; }
 .read-trail.is-top .read-trail-alt { left: auto; right: .6rem; translate: none !important; transform: none; }
+@media (max-width: 640px) { /* phones have no margin for it: at base camp it shows, then gets out of the closing lines */
+  .read-trail.is-top:not(.is-moving) .read-trail-alt { animation: alt-rest 3.2s forwards; }
+  @keyframes alt-rest { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+}
 /* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
 html { touch-action: manipulation; }
 /* photo viewer (js/trail.js) */
