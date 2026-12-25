@@ -122,6 +122,24 @@ html.scenes .sky-veil { transition: opacity 1s cubic-bezier(.65, 0, .35, 1), bac
 html.scenes .alt-mark { transition: translate 1s cubic-bezier(.65, 0, .35, 1); }
 html.scenes .contact-grid { width: 100%; } /* flex column + margin:auto shrinks the grid to one row of cards, clipped on phones */
 html.scenes main > section.contact .foot { margin-top: auto; }
+/* short laptop screens (1366x768 and kin): tighter rhythm so a scene fits one screen instead of hiding its last row */
+@media (min-width: 900px) and (max-height: 880px) {
+  html.scenes main > section.is-scene:not(.hero) { padding-top: 5.6rem; padding-bottom: 1.6rem; }
+  html.scenes .section-head { margin-bottom: 2rem; }
+  html.scenes .trek { --th: clamp(130px, 13vw, 190px); margin-top: 1rem; }
+  html.scenes .notes { gap: 1.5rem; }
+  html.scenes .note { min-height: 180px; }
+  html.scenes .notes-all { margin-top: 1.2rem; }
+  html.scenes .contact-big { font-size: clamp(3.6rem, 9vw, 8rem); }
+  html.scenes .contact-grid { margin-top: 2.2rem; margin-bottom: 1.4rem; }
+}
+@media (min-width: 900px) and (max-height: 920px) { html.scenes .trek { margin-top: .5rem; } html.scenes #sky .section-head { margin-bottom: 2.2rem; } }
+@media (min-width: 900px) and (max-height: 740px) {
+  html.scenes main > section.is-scene:not(.hero) { padding-top: 5.2rem; }
+  html.scenes .letter { padding-block: 2rem; }
+  html.scenes .trek { --th: 120px; }
+  html.scenes .contact-big { font-size: clamp(3.4rem, 7vw, 6rem); }
+}
 /* the change: the old scene lifts and dissolves, the next rises in piece by piece */
 @keyframes sc-out { to { opacity: 0; translate: 0 calc(var(--dir, 1) * -5vh); filter: blur(6px); } }
 @keyframes sc-in { from { opacity: 0; translate: 0 calc(var(--dir, 1) * 11vh); filter: blur(10px); } }
@@ -162,6 +180,8 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 .altimeter.is-summit .alt-mark { animation: alt-summit 1.4s var(--ease); }
 @keyframes alt-summit { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--peach) 0%, transparent); } }
 @media (max-width: 1199px), (max-height: 620px), print { .altimeter { display: none; } }
+/* where the altimeter shows, scenes keep a gutter for its rail and vertical labels, so charts and cards never run under it */
+@media (min-width: 1200px) and (min-height: 621px) { html.scenes main > section:not(.hero) { padding-right: calc(var(--pad) + 2.4rem); } }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(9, 14, 25, .76), rgba(9, 14, 25, .4) 50%, transparent 84%);
