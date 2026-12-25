@@ -305,3 +305,5 @@ html { touch-action: manipulation; }
 
 /* 901–1100px: the full desktop nav (name, six links, toggle, résumé) fits without running off the right edge */
 @media (min-width: 901px) and (max-width: 1100px) { .nav { gap: 1.1rem; } .nav-links { gap: 1.05rem; } .nav-links a { letter-spacing: .1em; } }
+.nav-mark { min-width: 0; overflow: hidden; white-space: nowrap; }
+@media (max-width: 360px) { header.nav { padding-inline: .9rem; gap: .35rem; } } /* posts: the bar also holds the (hidden) link list, one gap more than the homepage */

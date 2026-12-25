@@ -1501,7 +1501,19 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   const facts = document.querySelector('main > .portfolio-facts'); // the career strip sits at the foot of the first scene
   if (facts) {
     scenes[0].append(facts);
-    new ResizeObserver(() => scenes[0].style.setProperty('--facts-h', facts.offsetHeight + 'px')).observe(facts);
+    const hero = scenes[0];
+    // large text (browser text scaling, a big default font) can outgrow the pinned hero: when the copy no longer fits
+    // above the strip, everything flows instead (as on short screens) and the hero scrolls like any tall scene
+    const fit = () => {
+      if (!hero.clientHeight) return; // not on screen
+      hero.classList.remove('hero-flow');
+      const pinned = getComputedStyle(facts).position === 'absolute'; // the short-screen layouts already flow
+      hero.classList.toggle('hero-flow', pinned && hero.scrollHeight > hero.clientHeight + 2);
+    };
+    new ResizeObserver(() => { hero.style.setProperty('--facts-h', facts.offsetHeight + 'px'); fit(); }).observe(facts);
+    new ResizeObserver(fit).observe(hero);
+    document.fonts?.ready.then(fit);
+    addEventListener('scenechange', (e) => { if (e.detail.i === 0) requestAnimationFrame(fit); });
   }
   // the pieces that animate in, in order (cards, entries and notes one by one)
   scenes.forEach((sc) => {
