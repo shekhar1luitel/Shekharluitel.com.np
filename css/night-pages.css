@@ -28,7 +28,7 @@ html, html[data-theme="dark"], html[data-theme="light"] {
   --text-secondary: #d9d4c8;
   --text-muted: #8d95a8;
   --accent-cyan: #ffd9b3;
-  --accent-emerald: #7ee2a8;
+  --accent-emerald: #ff9b5e; /* was mint: the card hover line and the copy toast now stay in the peach-to-ember palette */
   --accent-indigo: #ff9b5e;
   --accent-amber: #ffb98a;
   --glow-cyan: rgba(255, 217, 179, 0.12);
@@ -201,7 +201,7 @@ html.day, html.day[data-theme="dark"], html.day[data-theme="light"] {
   --bg-body: #efe9dd; --bg-surface: #f6f1e7; --bg-surface-elevated: #fbf8f2; --bg-card: rgba(251, 248, 242, .9);
   --border-subtle: rgba(29, 33, 36, .12); --border-active: rgba(180, 90, 30, .4);
   --text-primary: #1d2124; --text-secondary: #3a3f45; --text-muted: #5b6169;
-  --accent-cyan: #b45a1e; --accent-indigo: #d9772f; --accent-amber: #b45a1e; --glow-cyan: rgba(180, 90, 30, .1);
+  --accent-cyan: #b45a1e; --accent-indigo: #d9772f; --accent-emerald: #d9772f; --accent-amber: #b45a1e; --glow-cyan: rgba(180, 90, 30, .1);
   color-scheme: light;
 }
 html.day body { background: radial-gradient(ellipse 80% 40% at 80% -10%, rgba(217, 119, 47, .1), transparent 70%), #efe9dd; color: #1d2124; }
