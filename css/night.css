@@ -309,10 +309,10 @@ body:not(.sky-day) :is(.hero-meta, .hero-kicker) { text-shadow: 0 0 6px rgba(10,
 /* by day: dark ink with a paper halo (white text needed a heavy navy glow and still sat near 2.5:1 on the bright sky) */
 .sky-day .hero-meta { text-shadow: 0 0 6px rgba(255, 250, 240, .75), 0 0 14px rgba(255, 250, 240, .45); color: #16202c; }
 .sky-day #hero-clock { color: #16202c; }
-.sky-day .nav:not(.is-scrolled, .is-open) { background: linear-gradient(#172137db, #17213791); }
-.sky-day .nav:not(.is-scrolled) .nav-links a { color: #fff; }
-.sky-day .nav:not(.is-scrolled, .is-open) .nav-cv { color: #fff; border-color: rgba(255, 255, 255, .5); }
-.sky-day .nav:not(.is-scrolled) .nav-mark-l { color: #ffe3c4; }
+.sky-day .nav:not(.is-scrolled, .is-open, .off-sky) { background: linear-gradient(#172137db, #17213791); }
+.sky-day .nav:not(.is-scrolled, .off-sky) .nav-links a { color: #fff; }
+.sky-day .nav:not(.is-scrolled, .is-open, .off-sky) .nav-cv { color: #fff; border-color: rgba(255, 255, 255, .5); }
+.sky-day .nav:not(.is-scrolled, .off-sky) .nav-mark-l { color: #ffe3c4; }
 
 /* ---------- career highlights ---------- */
 .portfolio-facts {
@@ -823,9 +823,9 @@ html.day body { color: #1d2124; }
 html.day .grain { opacity: .035; }
 html.day .nav.is-scrolled { background: rgba(239, 233, 221, .85); }
 html.day .nav-links a:hover, html.day .nav-links a.is-active, html.day .nav-cv { color: #1d2124; }
-.sky-day .nav:not(.is-scrolled, .is-open) :is(.nav-cv, .nav-links a:hover, .nav-links a.is-active) { color: #fff; }
+.sky-day .nav:not(.is-scrolled, .is-open, .off-sky) :is(.nav-cv, .nav-links a:hover, .nav-links a.is-active) { color: #fff; }
 html.day .nav-burger span { background: #1d2124; }
-html.day .sky-day .nav:not(.is-scrolled, .is-open) .nav-burger span { background: #fff; }
+html.day .sky-day .nav:not(.is-scrolled, .is-open, .off-sky) .nav-burger span { background: #fff; }
 html.day .letter { background-color: #fbf8f2; box-shadow: 0 40px 90px -35px rgba(70, 45, 20, .35), 0 0 0 1px rgba(0, 0, 0, .04); }
 html.day .letter-wrap { background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(217, 119, 47, .1), transparent 70%); }
 html.day .hub-row > a::before { background: linear-gradient(90deg, rgba(180, 90, 30, .07), transparent); }
@@ -879,7 +879,7 @@ body.has-cheats .hero-meta { top: calc(6.2rem + 44px); }
 .letter-body code { font-family: var(--mono); font-size: .78em; }
 @media (max-width: 700px) { .letter-body { font-size: 1.08rem; line-height: 30px; } .letter-lead { font-size: 1.3rem; } }
 .letter-lead em { font-family: inherit; }
-.sky-day .nav:not(.is-scrolled, .is-open) .nav-mark { color: #fff; }
+.sky-day .nav:not(.is-scrolled, .is-open, .off-sky) .nav-mark { color: #fff; }
 .sky-day .nav.is-open:not(.is-scrolled) .nav-mark-l { color: var(--peach); }
 .nav-cv { white-space: nowrap; }
 @media (max-width: 420px) {
@@ -912,7 +912,7 @@ html.day .spider-thread { background: linear-gradient(rgba(29, 33, 36, .1), rgba
 @keyframes sp-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @media (prefers-reduced-motion: reduce) { .spider-bug .l, .spider-bug .eyes { animation: none; } }
 @media print { .spider { display: none; } }
-.sky-day .nav:not(.is-scrolled, .is-open) .mode-toggle [data-m="night"] { color: #fff !important; }
+.sky-day .nav:not(.is-scrolled, .is-open, .off-sky) .mode-toggle [data-m="night"] { color: #fff !important; }
 picture { display: contents; } picture > source { display: none; }
 html.day .portfolio-facts dt { color: #8d4c28; }
 .sky-day .hero-hint { color: #413c36; text-shadow: 0 0 8px rgba(255, 248, 236, .8); }
