@@ -134,12 +134,12 @@ html.scenes .hero .scene-cue { bottom: auto; top: calc(100% - var(--facts-h, 0px
 @media (max-width: 899px) { html.scenes .hero { padding-bottom: calc(6.2rem + var(--facts-h, 0px)); } html.scenes .hero .scene-cue { display: none; } }
 @media (min-width: 700px) and (max-width: 899px) and (min-height: 1000px) { html.scenes main > section.is-scene:not(.hero) { padding-top: 5.8rem; padding-bottom: 1.6rem; } } /* portrait tablets: work and stack fit whole instead of scrolling 20-30px */
 /* phone held sideways: no room to pin the facts under the hero copy, so they follow it and the hero scrolls inside like any tall scene */
-@media (max-height: 520px) and (orientation: landscape), (max-width: 899px) and (max-height: 600px) { /* + iPhone SE in Safari */
+@media (max-height: 520px) and (orientation: landscape), (max-width: 899px) and (max-height: 600px), (max-width: 359px) and (max-height: 780px) { /* + iPhone SE in Safari, 320px phones */
   html.scenes main > section.hero { align-items: start; align-content: start; padding-top: 9.8rem; padding-bottom: 1.6rem; } /* beats the facts-height padding JS sets */
   html.scenes .hero > .portfolio-facts { position: relative; margin: 2.2rem calc(-1 * var(--pad)) 0; }
   html.scenes .hero .scene-cue { display: none; }
 }
-@media (max-width: 899px) and (max-height: 720px) {
+@media (max-width: 899px) and (max-height: 720px), (max-width: 359px) and (max-height: 780px) {
   html.scenes .hero { padding-bottom: calc(1.6rem + var(--facts-h, 0px)); }
   /* most phones once the browser bars are counted (an iPhone leaves ~664px): no room for the sentence, so just the "what's live?" chip, under the clock, opening downward */
   html.scenes .hero-hint { top: 4.85rem; bottom: auto; right: var(--pad); left: auto; }
@@ -939,6 +939,7 @@ html { touch-action: manipulation; }
 .patro-h { color: var(--mist); }
 .patro-today { background: var(--peach); color: #0a0e16; border-radius: 4px; }
 @media (max-width: 359px) { .hero { padding-top: 10.2rem; } } /* the meta line wraps to 3 lines on the narrowest phones */
+@media (max-width: 359px) { .hero-actions { flex-wrap: nowrap; gap: .45rem; } .hero-link { padding: .55rem .7rem; gap: .4rem; font-size: .86rem; white-space: nowrap; } } /* both buttons on one line: wrapped, the second ran into the hint */
 .patro-fest { text-decoration: underline 2px var(--peach); text-underline-offset: 4px; cursor: help; }
 /* the terminal is always dark: keep the night palette inside it in day mode */
 html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --paper: #f4f1ea; --paper-2: #e9e3d6; --mist: #8d95a8; --line: rgba(244, 241, 234, .12); --peach: #ffd9b3; --ember: #ff9b5e; }
