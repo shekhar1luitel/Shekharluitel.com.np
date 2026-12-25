@@ -101,6 +101,27 @@ html.sky-stage .hero { background: none; }
 /* by day the sky glows faintly through the page: a shade deeper on the small accent/grey text keeps 4.5:1 over the mountains */
 html.day.sky-stage { --peach: #984a17; --mist: #555b63; }
 html.day.sky-stage .log-entry:nth-child(1) .log-year { --ink: #984a17; }
+/* titles rise word by word out of a mask (night.js adds .tw-ready only to titles below the fold) */
+.tw-ready .tw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .08em .14em; margin: 0 -.08em -.14em; }
+.tw-ready .tw-in { display: inline-block; transform: translateY(108%) rotate(4deg); transform-origin: 0 100%; opacity: 0; transition: transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .6s; }
+.tw-ready.tw-on .tw-in { transform: none; opacity: 1; }
+/* altimeter: a hair-thin rail at the right edge, camps as ticks, the reading climbs with you */
+.altimeter { position: fixed; right: clamp(.7rem, 1.4vw, 1.4rem); top: 22vh; bottom: 18vh; width: 14px; z-index: 40; pointer-events: none; color: var(--mist); opacity: 0; transform: translateX(10px); transition: opacity .6s, transform .8s var(--ease); --q: 0; }
+.altimeter.is-on { opacity: 1; transform: none; }
+.alt-rail { position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: linear-gradient(currentColor, transparent 140%); opacity: .35; }
+.alt-camp { position: absolute; left: 3px; width: 7px; height: 1px; top: calc((1 - var(--q)) * 100%); background: currentColor; opacity: .5; transition: width .4s var(--ease), opacity .4s; }
+.alt-camp.is-past { width: 9px; opacity: .9; color: var(--peach); }
+.alt-mark { position: absolute; left: 0; top: calc((1 - var(--q)) * 100%); width: 13px; height: 13px; margin-top: -6px; border-radius: 50%; border: 1px solid var(--peach); background: var(--night); box-shadow: 0 0 0 4px color-mix(in srgb, var(--peach) 14%, transparent); }
+.alt-mark::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--peach); }
+.alt-val, .alt-name { position: absolute; top: 50%; white-space: nowrap; font: 500 .62rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--peach); transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; }
+.alt-val { right: auto; left: -13px; color: var(--mist); }
+.alt-name { right: auto; left: -27px; }
+.alt-name.flip { animation: alt-flip .6s var(--ease); }
+@keyframes alt-flip { from { opacity: 0; translate: 0 8px; } }
+.alt-top { position: absolute; left: -2px; top: -1.6rem; font: 500 .55rem/1 var(--mono); letter-spacing: .12em; opacity: .55; }
+.altimeter.is-summit .alt-mark { animation: alt-summit 1.4s var(--ease); }
+@keyframes alt-summit { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--peach) 0%, transparent); } }
+@media (max-width: 1199px), (max-height: 620px), print { .altimeter { display: none; } }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(9, 14, 25, .76), rgba(9, 14, 25, .4) 50%, transparent 84%);

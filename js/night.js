@@ -1361,3 +1361,59 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   addEventListener('afterprint', setup);
   setup();
 })();
+
+// Homepage polish: section titles rise word by word out of a mask, and an altimeter at the right edge climbs
+// from the valley (Lalitpur ~1,350 m) to 8,848 m at "Say namaste", the sections as camps on the way up.
+(() => {
+  if (!document.documentElement.classList.contains('sky-stage') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // 1. titles: split into words (screen readers get the plain title through aria-label)
+  const titles = [...document.querySelectorAll('main .section-title')];
+  const split = (node, out) => {
+    [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const o = document.createElement('span'), i = document.createElement('span');
+          o.className = 'tw'; i.className = 'tw-in'; i.textContent = w; o.append(i); frag.append(o); out.push(i);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) split(c, out);
+    });
+  };
+  const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('tw-on'); tio.unobserve(e.target); } }), { threshold: 0.35 });
+  titles.forEach((h) => {
+    if (h.getBoundingClientRect().top < innerHeight * 0.85) return; // already on screen: leave it be
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    const words = []; split(h, words);
+    words.forEach((w, i) => { w.setAttribute('aria-hidden', 'true'); w.style.transitionDelay = `${i * 0.08}s`; });
+    h.classList.add('tw-ready'); tio.observe(h);
+  });
+
+  // 2. altimeter (decorative; desktop only, see CSS)
+  const camps = [...document.querySelectorAll('main > section[id]')].filter((s) => s.id !== 'hero');
+  const names = { work: 'work', letter: 'about', sky: 'stack', logbook: 'logbook', community: 'community', writing: 'writing', contact: 'summit' };
+  const LOW = 1350, TOP = 8848;
+  const alt = document.createElement('div'); alt.className = 'altimeter'; alt.setAttribute('aria-hidden', 'true');
+  alt.innerHTML = '<span class="alt-rail"></span>' + camps.map(() => '<i class="alt-camp"></i>').join('') +
+    '<span class="alt-mark"><b class="alt-val"></b><span class="alt-name"></span></span><span class="alt-top">8,848</span>';
+  document.body.append(alt);
+  const dots = [...alt.querySelectorAll('.alt-camp')], mark = alt.querySelector('.alt-mark'), val = alt.querySelector('.alt-val'), nm = alt.querySelector('.alt-name');
+  let raf = 0, lastCamp = '';
+  const place = () => {
+    raf = 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
+    alt.classList.toggle('is-on', scrollY > innerHeight * 0.55);
+    dots.forEach((d, i) => { const q = Math.min(1, Math.max(0, (camps[i].offsetTop - innerHeight * 0.4) / max)); d.style.setProperty('--q', q); d.classList.toggle('is-past', p >= q - 0.002); });
+    mark.style.setProperty('--q', p);
+    val.textContent = `${Math.round(LOW + p * (TOP - LOW)).toLocaleString('en-US')} m`;
+    let cur = camps[0];
+    camps.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) cur = s; });
+    const n = p > 0.995 ? 'summit' : names[cur.id] || cur.id;
+    if (n !== lastCamp) { lastCamp = n; nm.textContent = n; nm.classList.remove('flip'); void nm.offsetWidth; nm.classList.add('flip'); }
+    alt.classList.toggle('is-summit', p > 0.995);
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(place); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); q();
+})();
