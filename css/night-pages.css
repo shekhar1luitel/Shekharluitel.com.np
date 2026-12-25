@@ -302,3 +302,6 @@ html { touch-action: manipulation; }
 
 /* 320–360px phones: name, toggle, résumé and menu all fit on one line */
 @media (max-width: 360px) { .nav { gap: .45rem; } .nav-mark { font-size: 1.22rem; } .nav-cv { padding: .35rem .55rem; letter-spacing: .12em; } }
+
+/* 901–1100px: the full desktop nav (name, six links, toggle, résumé) fits without running off the right edge */
+@media (min-width: 901px) and (max-width: 1100px) { .nav { gap: 1.1rem; } .nav-links { gap: 1.05rem; } .nav-links a { letter-spacing: .1em; } }
