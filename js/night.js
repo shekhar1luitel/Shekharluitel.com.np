@@ -121,8 +121,9 @@
 
   /* ---------------- navigation and entry animations ---------------- */
   const nav = $('.nav');
-  const onScroll = () => nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // on the homepage the page never scrolls, a tall scene does: its own scroll counts too, so text never slides under a bare nav
+  const onScroll = () => nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40 || ($('main > section.is-scene')?.scrollTop || 0) > 40);
+  addEventListener('scroll', onScroll, { passive: true, capture: true }); addEventListener('scenechange', () => setTimeout(onScroll, 50)); onScroll();
 
   const burger = $('#nav-burger');
   const navLinks = $$('.nav-links a');
