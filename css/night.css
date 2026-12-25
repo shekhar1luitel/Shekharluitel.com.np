@@ -960,3 +960,4 @@ html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --pap
 }
 @media print { .project-card, .note, .log-entry, .pin, .letter, .portfolio-facts, .contact-grid { break-inside: avoid; } .section-head { break-after: avoid; } body:not(.page-hub) main > section + section { break-before: page; } }
 @media print { .hub-controls, .hub-arrow { display: none !important; } .hub-row { break-inside: avoid; } } /* search and filters do nothing on paper */
+@media (forced-colors: active) { .project-glyph { display: none; } } /* high-contrast mode forces the decorative watermark to full-strength text: drop it */
