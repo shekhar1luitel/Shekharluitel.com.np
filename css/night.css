@@ -129,6 +129,7 @@ html.scenes .hero > .portfolio-facts { position: absolute; left: 0; right: 0; bo
 html.scenes .hero-hint { bottom: calc(1.2rem + var(--facts-h, 0px)); }
 html.scenes .hero .scene-cue { bottom: auto; top: calc(100% - var(--facts-h, 0px) - 4.6rem); }
 @media (max-width: 899px) { html.scenes .hero { padding-bottom: calc(6.2rem + var(--facts-h, 0px)); } html.scenes .hero .scene-cue { display: none; } }
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 1000px) { html.scenes main > section.is-scene:not(.hero) { padding-top: 5.8rem; padding-bottom: 1.6rem; } } /* portrait tablets: work and stack fit whole instead of scrolling 20-30px */
 /* phone held sideways: no room to pin the facts under the hero copy, so they follow it and the hero scrolls inside like any tall scene */
 @media (max-height: 520px) and (orientation: landscape) {
   html.scenes main > section.hero { align-items: start; align-content: start; padding-bottom: 1.6rem; } /* beats the facts-height padding JS sets */
