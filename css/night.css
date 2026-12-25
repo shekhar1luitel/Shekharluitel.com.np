@@ -96,6 +96,7 @@ main > section[id] { scroll-margin-top: 5rem; }
 /* sky stage (night.js moves the canvas to <body>): the sky stays fixed behind the whole page */
 html.sky-stage .hero-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: -1; }
 html.sky-stage .hero { background: none; }
+html.sky-stage .hero::after { opacity: var(--hero-fog, 1); }
 .sky-veil { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: var(--night); opacity: 0; pointer-events: none; transition: background-color .6s; }
 @media print { html.sky-stage .hero-canvas, .sky-veil { display: none; } }
 /* by day the sky glows faintly through the page: a shade deeper on the small accent/grey text keeps 4.5:1 over the mountains */

@@ -1417,3 +1417,48 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   const q = () => { if (!raf) raf = requestAnimationFrame(place); };
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); q();
 })();
+
+// Scenes over the fixed sky: as you scroll, the hero's text dissolves where it stands (the name drifts apart)
+// and every later block fades, lifts and softens as it reaches the top, so the next content arrives into the
+// same sky instead of the page just sliding by. transform/opacity stay free for the reveal and pin code:
+// this uses the separate `translate` property and filter.
+(() => {
+  if (!document.documentElement.classList.contains('sky-stage') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = document.getElementById('hero'); if (!hero) return;
+  const copy = hero.querySelector('.hero-copy'), title = hero.querySelector('.hero-title'), side = [...hero.querySelectorAll('.hero-meta, .hero-hint')];
+  let first = null;
+  if (title && title.firstChild?.nodeType === 3) { first = document.createElement('span'); first.className = 'hero-first'; first.textContent = title.firstChild.textContent; title.firstChild.replaceWith(first); }
+  const last = title?.querySelector('em');
+  const soft = matchMedia('(min-width: 900px)').matches; // blur only where there's GPU headroom
+  const blocks = [...document.querySelectorAll('.portfolio-facts > *, #work .section-head, .letter, #sky .section-head, .trek, #logbook .section-head, .log-entry, #community .section-head, .board, #writing .section-head, .notes')];
+  const fx = (el, t, dy) => {
+    if (t <= 0) { if (el.style.translate) { el.style.translate = ''; el.style.filter = ''; el.style.visibility = ''; } return; }
+    el.style.visibility = t >= 1 ? 'hidden' : ''; // gone means gone: no invisible links over the next scene
+    el.style.translate = `0 ${dy.toFixed(1)}px`;
+    el.style.filter = `${soft ? `blur(${(t * 6).toFixed(2)}px) ` : ''}opacity(${(1 - t).toFixed(3)})`;
+  };
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const vh = innerHeight, y = scrollY, hh = hero.offsetHeight;
+    // hero: the copy counter-scrolls (stays nearly put) while it dissolves; "Shekhar" and "Luitel" part ways
+    const th = Math.min(1, Math.max(0, y / (hh * 0.42)));
+    const yc = Math.min(y, hh * 0.42);
+    if (copy) fx(copy, th, yc * 0.12);
+    side.forEach((el) => fx(el, Math.min(1, th * 1.4), 0));
+    hero.style.setProperty('--hero-fog', (1 - Math.min(1, y / (hh * 0.8))).toFixed(3)); // the readability wash fades with the text: no seam against the fixed sky
+    if (first && last) {
+      const s = th * th;
+      first.style.translate = s ? `${(-s * 9).toFixed(2)}vw 0` : ''; last.style.translate = s ? `${(s * 9).toFixed(2)}vw 0` : '';
+    }
+    // later blocks: start leaving when their bottom passes 40% of the screen, gone as it reaches the nav
+    blocks.forEach((el) => {
+      const b = el.getBoundingClientRect().bottom, t = Math.min(1, Math.max(0, (vh * 0.4 - b) / (vh * 0.32)));
+      fx(el, t, -t * 36);
+    });
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
+  addEventListener('beforeprint', () => [copy, first, last, ...side, ...blocks].forEach((el) => { if (el) { el.style.translate = ''; el.style.filter = ''; el.style.visibility = ''; } }));
+  run();
+})();
