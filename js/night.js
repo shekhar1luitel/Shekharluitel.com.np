@@ -1544,7 +1544,11 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   requestAnimationFrame(() => markMore(scenes[cur]));
   const go = (to, opts = {}) => {
     to = Math.max(0, Math.min(n - 1, to));
-    if (to === cur) return;
+    if (to === cur) { // already here (the skip link on the hero): still honour top and focus
+      if (opts.top) scenes[cur].scrollTop = 0;
+      if (opts.focus) (opts.focus === true ? scenes[cur] : opts.focus).focus({ preventScroll: true });
+      return;
+    }
     const from = scenes[cur], next = scenes[to], dir = to > cur ? 1 : -1;
     lockUntil = performance.now() + 1050;
     scenes.forEach((s) => s.classList.remove('sc-leave', 'sc-enter'));
