@@ -229,6 +229,26 @@
     let ctx, W, H, starSprite = null, twinklers = [], layered = [], stars = [], ridges = [], lights = [], shooters = [], drawn = [], current = null;
     let mx = 0, my = 0, smx = 0, smy = 0, hoverX = -999, hoverY = -999, running = false, t = 0;
 
+    // sky stage: the sky is fixed behind the whole homepage; a veil of the page colour fades in as you scroll
+    // (text stays readable, the sky still glows through) and the mountains slowly sink, so the page starts on
+    // the ground and ends among the stars. Without JS the canvas simply stays inside the hero.
+    let sink = 0, far = false, fc2 = 0;
+    const stage = !!cv.closest('.hero');
+    if (stage) {
+      const veil = document.createElement('div'); veil.className = 'sky-veil'; veil.setAttribute('aria-hidden', 'true');
+      document.body.prepend(cv); cv.after(veil);
+      document.documentElement.classList.add('sky-stage');
+      const onScroll = () => {
+        const vh = innerHeight, y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - vh);
+        // by day the veil goes thicker: small peach/grey text needs near-cream paper to keep 4.5:1 contrast
+        const top = document.documentElement.classList.contains('day') ? 0.95 : 0.8;
+        veil.style.opacity = (Math.max(0, Math.min(1, (y - vh * 0.3) / (vh * 0.7))) * top).toFixed(3);
+        sink = reduced ? 0 : Math.min(1, y / max);
+      };
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+      new MutationObserver(onScroll).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
     // midpoint displacement ridge, values in 0..1
     const ridge = (n, rough, seedAmp) => {
       const size = 2 ** n + 1, a = new Array(size).fill(0);
@@ -463,7 +483,7 @@
     let skip = false, lowRes = false, fc = 0, costs = [], costN = 0, lastT = 0, warm = 0;
     const frame = (once) => {
       if (!running && once !== true) return;
-      if (once !== true && skip && (fc++ & 1)) { requestAnimationFrame(frame); return; }
+      if (once !== true && ((skip && (fc++ & 1)) || (far && (fc2++ % 3)))) { requestAnimationFrame(frame); return; }
       const t0 = performance.now();
       t += 1 / 60;
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
@@ -500,7 +520,7 @@
       // sun — arcs from east (left) to west (right) across the day
       if (D > 0.02) {
         const p = Math.max(0, Math.min(1, (sky.h - 5.8) / 13.2)), lift = Math.sin(Math.PI * p);
-        const sx = W * (0.12 + 0.76 * p) + smx * 6, sy = H * (0.62 - (W < 700 ? 0.4 : 0.48) * lift) + smy * 4, sr = Math.max(22, Math.min(W, H) * 0.04);
+        const sx = W * (0.12 + 0.76 * p) + smx * 6, sy = H * (0.62 - (W < 700 ? 0.4 : 0.48) * lift) + smy * 4 - sink * H * 0.12, sr = Math.max(22, Math.min(W, H) * 0.04);
         const warm = 1 - Math.min(1, lift * 1.6);
         ctx.globalAlpha = Math.min(1, D * 1.4) * veil;
         const sg = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 9);
@@ -514,7 +534,7 @@
       // moon
       if (SA > 0.02) {
         ctx.globalAlpha = Math.min(1, SA * 1.2) * veil;
-        const mxp = W * (W < 900 ? 0.66 : W < 1200 ? 0.52 : 0.62) + smx * 8, myp = H * (W < 900 ? 0.31 : 0.22) + smy * 5, /* clear of the clock/weather label */ mr = Math.max(26, Math.min(W, H) * 0.045);
+        const mxp = W * (W < 900 ? 0.66 : W < 1200 ? 0.52 : 0.62) + smx * 8, myp = H * (W < 900 ? 0.31 : 0.22) + smy * 5 - sink * H * 0.12, /* clear of the clock/weather label */ mr = Math.max(26, Math.min(W, H) * 0.045);
         const glow = ctx.createRadialGradient(mxp, myp, mr * 0.5, mxp, myp, mr * 7);
         glow.addColorStop(0, 'rgba(255,217,179,.28)'); glow.addColorStop(1, 'rgba(255,217,179,0)');
         ctx.fillStyle = glow; ctx.fillRect(mxp - mr * 7, myp - mr * 7, mr * 14, mr * 14);
@@ -634,15 +654,15 @@
       // mountains
       const haze = wx && wx.aqi != null ? Math.max(0, Math.min(1, (wx.aqi - 60) / 140)) : 0;
       ridges.forEach((rg, ri) => {
-        const off = smx * rg.z * 40, n = 160;
+        const off = smx * rg.z * 40, n = 160, dn = sink * H * (0.35 + rg.z * 0.45);
         let minY = H;
         ctx.beginPath(); ctx.moveTo(-60, H);
         for (let i = 0; i <= n; i++) {
-          const fx = i / n, x = -60 + fx * (W + 120) + off, y = ridgeY(rg, fx) + smy * rg.z * 10;
+          const fx = i / n, x = -60 + fx * (W + 120) + off, y = ridgeY(rg, fx) + smy * rg.z * 10 + dn;
           minY = Math.min(minY, y); ctx.lineTo(x, y);
         }
         ctx.lineTo(W + 60, H); ctx.closePath();
-        const mg = ctx.createLinearGradient(0, minY, 0, H * rg.base + 20);
+        const mg = ctx.createLinearGradient(0, minY, 0, H * rg.base + 20 + dn);
         mg.addColorStop(0, ridgeCols[ri][0]); mg.addColorStop(1, ridgeCols[ri][1]);
         ctx.fillStyle = mg; ctx.fill();
         if (rg.snow) {
@@ -679,7 +699,7 @@
       if (LA > 0.02) {
         for (const l of lights) {
           const off = smx * l.ridge.z * 40;
-          const x = -60 + l.x * (W + 120) + off, y = ridgeY(l.ridge, l.x) + smy * 10 + l.dy;
+          const x = -60 + l.x * (W + 120) + off, y = ridgeY(l.ridge, l.x) + smy * 10 + l.dy + sink * H * (0.35 + l.ridge.z * 0.45);
           const a = LA * (0.55 + 0.45 * Math.sin(t * 1.3 + l.ph) * (Math.sin(t * 0.37 + l.ph * 3) > 0.92 ? 0 : 1));
           ctx.fillStyle = l.hue === 32 ? `rgba(255,196,140,${a})` : `rgba(190,220,255,${a * 0.8})`;
           ctx.fillRect(x, y, l.r, l.r);
@@ -784,7 +804,7 @@
     if (reduced) wxGo();
     if (!reduced) {
       let ready = false, seen = true;
-      visibleWatch(heroEl, (v) => { seen = v; const was = running; running = v && ready; if (running && !was) frame(); });
+      visibleWatch(heroEl, (v) => { far = stage && !v; if (stage) v = true; seen = v; const was = running; running = v && ready; if (running && !was) frame(); });
       const go = () => { ready = true; wxGo(); if (seen && !running) { running = true; frame(); } };
       const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 800));
       document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
