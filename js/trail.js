@@ -49,10 +49,13 @@
   b.type = 'button'; b.className = 'btn btn-sm btn-outline read-share';
   b.textContent = navigator.share ? 'Share ↗' : 'Copy link';
   like.parentNode.appendChild(b);
+  var said = document.createElement('span'); // the label change alone is not announced: a polite live region says it
+  said.setAttribute('role', 'status'); said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  like.parentNode.appendChild(said);
   var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
   b.addEventListener('click', function () {
     if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
-    var done = function () { b.textContent = 'link copied ✓'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
+    var done = function () { b.textContent = 'link copied ✓'; said.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; said.textContent = ''; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
     else prompt('Copy this link:', url);
   });
