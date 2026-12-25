@@ -134,9 +134,20 @@ html.scenes .hero .scene-cue { bottom: auto; top: calc(100% - var(--facts-h, 0px
 @media (max-height: 520px) and (orientation: landscape), (max-width: 899px) and (max-height: 600px) { /* + iPhone SE in Safari */
   html.scenes main > section.hero { align-items: start; align-content: start; padding-top: 9.8rem; padding-bottom: 1.6rem; } /* beats the facts-height padding JS sets */
   html.scenes .hero > .portfolio-facts { position: relative; margin: 2.2rem calc(-1 * var(--pad)) 0; }
-  html.scenes .hero-hint, html.scenes .hero .scene-cue { display: none; }
+  html.scenes .hero .scene-cue { display: none; }
 }
-@media (max-width: 899px) and (max-height: 720px) { html.scenes .hero-hint { display: none; } html.scenes .hero { padding-bottom: calc(1.6rem + var(--facts-h, 0px)); } }
+@media (max-width: 899px) and (max-height: 720px) {
+  html.scenes .hero { padding-bottom: calc(1.6rem + var(--facts-h, 0px)); }
+  /* most phones once the browser bars are counted (an iPhone leaves ~664px): no room for the sentence, so just the "what's live?" chip, under the clock, opening downward */
+  html.scenes .hero-hint { top: 4.85rem; bottom: auto; right: var(--pad); left: auto; }
+  html.scenes .hero-hint-btn { text-align: right; }
+  @media (max-width: 339px) { html.scenes .hero-hint { display: none; } } /* 320px: the chip would sit on the place name */
+  body.has-cheats .hero-hint { top: calc(4.85rem + 44px); }
+  html.scenes #hero-hint-text { display: none; }
+  html.scenes .hero-hint-more { margin-left: 0; }
+  html.scenes .hero-hint .sky-card { top: calc(100% + .6rem); bottom: auto; }
+}
+@media (max-width: 899px) and (max-height: 520px) and (orientation: landscape) { html.scenes .hero-hint .sky-card { top: -.3rem; right: calc(100% + .8rem); } } /* sideways: beside the chip, not off the bottom */
 html.scenes .sky-veil { transition: opacity 1s cubic-bezier(.65, 0, .35, 1), background-color .6s; }
 html.scenes .alt-mark { transition: translate 1s cubic-bezier(.65, 0, .35, 1); }
 html.scenes .contact-grid { width: 100%; } /* flex column + margin:auto shrinks the grid to one row of cards, clipped on phones */
