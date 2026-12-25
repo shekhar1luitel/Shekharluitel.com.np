@@ -1506,9 +1506,11 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     // above the strip, everything flows instead (as on short screens) and the hero scrolls like any tall scene
     const fit = () => {
       if (!hero.clientHeight) return; // not on screen
+      const st = hero.scrollTop; // measuring drops the class for a moment, which would clamp the reader's scroll
       hero.classList.remove('hero-flow');
       const pinned = getComputedStyle(facts).position === 'absolute'; // the short-screen layouts already flow
       hero.classList.toggle('hero-flow', pinned && hero.scrollHeight > hero.clientHeight + 2);
+      if (hero.scrollTop !== st) hero.scrollTop = st;
     };
     new ResizeObserver(() => { hero.style.setProperty('--facts-h', facts.offsetHeight + 'px'); fit(); }).observe(facts);
     new ResizeObserver(fit).observe(hero);
