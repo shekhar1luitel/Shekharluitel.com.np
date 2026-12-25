@@ -659,8 +659,8 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
 .hub-kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--peach); }
 .hub-feature h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; margin: .6rem 0 1rem; }
 .hub-feature p { color: var(--paper-2); margin: 0 0 1.4rem; max-width: 40rem; }
-.hub-read { font-family: var(--hand); font-size: 1.4rem; color: var(--peach); transition: letter-spacing .4s; }
-.hub-feature:hover .hub-read { letter-spacing: .04em; }
+.hub-read { font-family: var(--hand); font-size: 1.4rem; color: var(--peach); display: inline-block; transition: translate .4s var(--ease); }
+.hub-feature:is(:hover, :focus-visible) .hub-read { translate: 6px 0; }
 
 .hub-count { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mist); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .hub-count a:hover { color: var(--peach); }
