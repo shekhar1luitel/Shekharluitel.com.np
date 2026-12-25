@@ -716,7 +716,7 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
 .hub-when { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--mist); line-height: 1.7; text-transform: uppercase; }
 .hub-when > * { display: block; }
 .hub-main { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
-.hub-title { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.1; color: var(--paper); transition: color .3s; }
+.hub-title { margin: 0; font-weight: 400; font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.1; color: var(--paper); transition: color .3s; }
 .hub-row > a:hover .hub-title { color: var(--peach); }
 .hub-excerpt { color: var(--mist); font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hub-tags { font-family: var(--mono); font-size: .68rem; color: rgba(255,217,179,.75); letter-spacing: .04em; }
