@@ -6,6 +6,10 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // homepage "scenes": the page itself never scrolls; a wheel, swipe or key plays the move to the next section.
+  // Not with reduced motion (normal scrolling page) and never without JS.
+  const SCENES = !reduced && !!document.querySelector('main > section.hero');
+  document.documentElement.classList.toggle('scenes', SCENES); // index.html sets it in <head> so the first paint is already a scene
   const body = document.body;
   const rand = (a, b) => a + Math.random() * (b - a);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -232,7 +236,7 @@
     // sky stage: the sky is fixed behind the whole homepage; a veil of the page colour fades in as you scroll
     // (text stays readable, the sky still glows through) and the mountains slowly sink, so the page starts on
     // the ground and ends among the stars. Without JS the canvas simply stays inside the hero.
-    let sink = 0, far = false, fc2 = 0;
+    let sink = 0, sinkT = 0, far = false, fc2 = 0;
     const stage = !!cv.closest('.hero');
     if (stage) {
       const veil = document.createElement('div'); veil.className = 'sky-veil'; veil.setAttribute('aria-hidden', 'true');
@@ -242,10 +246,14 @@
         const vh = innerHeight, y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - vh);
         // by day the veil goes thicker: small peach/grey text needs near-cream paper to keep 4.5:1 contrast
         const top = document.documentElement.classList.contains('day') ? 0.95 : 0.8;
+        if (SCENES) { // scene mode: the veil and the climb follow the scene, not the (absent) page scroll
+          const sc = window.__scene || { i: 0, n: 1 };
+          veil.style.opacity = sc.i ? top : 0; sinkT = sc.n > 1 ? sc.i / (sc.n - 1) : 0; return;
+        }
         veil.style.opacity = (Math.max(0, Math.min(1, (y - vh * 0.3) / (vh * 0.7))) * top).toFixed(3);
-        sink = reduced ? 0 : Math.min(1, y / max);
+        sinkT = reduced ? 0 : Math.min(1, y / max); if (reduced) sink = 0;
       };
-      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); addEventListener('scenechange', onScroll); onScroll();
       new MutationObserver(onScroll).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
 
@@ -486,6 +494,7 @@
       if (once !== true && ((skip && (fc++ & 1)) || (far && (fc2++ % 3)))) { requestAnimationFrame(frame); return; }
       const t0 = performance.now();
       t += 1 / 60;
+      if (Math.abs(sinkT - sink) > 0.0005) sink += (sinkT - sink) * 0.045; // the camera eases up/down the mountain
       smx = lerp(smx, mx, 0.05); smy = lerp(smy, my, 0.05);
       // ease toward the target sky (smooth when switching presets)
       if (sky !== skyTarget) {
@@ -1310,7 +1319,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 // Only when the stage fits the screen; off for reduced motion, without JS (normal grid) and in print.
 (() => {
   const sec = document.querySelector('section.work'), grid = sec?.querySelector('.project-grid');
-  if (!sec || !grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!sec || !grid || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('scenes')) return;
   const cards = [...grid.querySelectorAll('.project-card')], n = cards.length;
   if (n < 2) return;
   const stage = document.createElement('div'); stage.className = 'work-stage';
@@ -1384,7 +1393,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   };
   const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('tw-on'); tio.unobserve(e.target); } }), { threshold: 0.35 });
   titles.forEach((h) => {
-    if (h.getBoundingClientRect().top < innerHeight * 0.85) return; // already on screen: leave it be
+    if (!document.documentElement.classList.contains('scenes') && h.getBoundingClientRect().top < innerHeight * 0.85) return; // already on screen: leave it be
     h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
     const words = []; split(h, words);
     words.forEach((w, i) => { w.setAttribute('aria-hidden', 'true'); w.style.transitionDelay = `${i * 0.08}s`; });
@@ -1403,19 +1412,20 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   let raf = 0, lastCamp = '';
   const place = () => {
     raf = 0;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
-    alt.classList.toggle('is-on', scrollY > innerHeight * 0.55);
-    dots.forEach((d, i) => { const q = Math.min(1, Math.max(0, (camps[i].offsetTop - innerHeight * 0.4) / max)); d.style.setProperty('--q', q); d.classList.toggle('is-past', p >= q - 0.002); });
+    const sc = window.__scene, scn = document.documentElement.classList.contains('scenes') && sc;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = scn ? sc.i / Math.max(1, sc.n - 1) : Math.min(1, scrollY / max);
+    alt.classList.toggle('is-on', scn ? sc.i > 0 : scrollY > innerHeight * 0.55);
+    dots.forEach((d, i) => { const q = scn ? (i + 1) / Math.max(1, sc.n - 1) : Math.min(1, Math.max(0, (camps[i].offsetTop - innerHeight * 0.4) / max)); d.style.setProperty('--q', q); d.classList.toggle('is-past', p >= q - 0.002); });
     mark.style.setProperty('--q', p);
     val.textContent = `${Math.round(LOW + p * (TOP - LOW)).toLocaleString('en-US')} m`;
     let cur = camps[0];
-    camps.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) cur = s; });
+    if (scn) cur = camps[sc.i - 1] || camps[0]; else camps.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) cur = s; });
     const n = p > 0.995 ? 'summit' : names[cur.id] || cur.id;
     if (n !== lastCamp) { lastCamp = n; nm.textContent = n; nm.classList.remove('flip'); void nm.offsetWidth; nm.classList.add('flip'); }
     alt.classList.toggle('is-summit', p > 0.995);
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(place); };
-  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); q();
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('scenechange', q); q();
 })();
 
 // Scenes over the fixed sky: as you scroll, the hero's text dissolves where it stands (the name drifts apart)
@@ -1424,7 +1434,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 // this uses the separate `translate` property and filter.
 (() => {
   if (!document.documentElement.classList.contains('sky-stage') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const hero = document.getElementById('hero'); if (!hero) return;
+  const hero = document.getElementById('hero'); if (!hero || document.documentElement.classList.contains('scenes')) return;
   const copy = hero.querySelector('.hero-copy'), title = hero.querySelector('.hero-title'), side = [...hero.querySelectorAll('.hero-meta, .hero-hint')];
   let first = null;
   if (title && title.firstChild?.nodeType === 3) { first = document.createElement('span'); first.className = 'hero-first'; first.textContent = title.firstChild.textContent; title.firstChild.replaceWith(first); }
@@ -1461,4 +1471,105 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
   addEventListener('beforeprint', () => [copy, first, last, ...side, ...blocks].forEach((el) => { if (el) { el.style.translate = ''; el.style.filter = ''; el.style.visibility = ''; } }));
   run();
+})();
+
+// Scene engine (homepage, html.scenes): every <main> section is a full-screen scene over the fixed sky. The page never
+// scrolls; wheel, swipe, arrow/Page keys and in-page links play the change: the old scene lifts away, the next rises in
+// piece by piece. A scene taller than the screen scrolls inside itself first, then the next gesture moves on.
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('scenes')) return;
+  const scenes = [...document.querySelectorAll('main > section[id]')], n = scenes.length;
+  if (n < 2) return;
+  const foot = document.querySelector('footer.foot'); if (foot) scenes[n - 1].append(foot); // the footer lives in the last scene
+  const facts = document.querySelector('main > .portfolio-facts'); // the career strip sits at the foot of the first scene
+  if (facts) {
+    scenes[0].append(facts);
+    new ResizeObserver(() => scenes[0].style.setProperty('--facts-h', facts.offsetHeight + 'px')).observe(facts);
+  }
+  // the pieces that animate in, in order (cards, entries and notes one by one)
+  scenes.forEach((sc) => {
+    let k = 0;
+    [...sc.children].forEach((c) => {
+      const parts = c.matches('.project-grid, .notes, .contact-grid, .log, .board') ? [...c.children] : [c];
+      parts.forEach((p) => { if (p.matches('canvas, script')) return; p.classList.add('sc-a'); p.style.setProperty('--k', Math.min(k++, 9)); });
+    });
+  });
+  const term = document.getElementById('term'), nav = document.querySelector('.nav');
+  const ids = scenes.map((s) => s.id);
+  let cur = Math.max(0, ids.indexOf(decodeURIComponent(location.hash.slice(1)))), lockUntil = 0, acc = 0, lastWheel = 0;
+  const announce = () => { window.__scene = { i: cur, n, id: ids[cur] }; dispatchEvent(new CustomEvent('scenechange', { detail: window.__scene })); };
+  scenes.forEach((s) => { if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '-1'); });
+  scenes[cur].classList.add('is-scene'); announce();
+  root.classList.add('scenes-ready');
+  const canScroll = (sc, dir) => dir > 0 ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2 : sc.scrollTop > 2;
+  const go = (to, opts = {}) => {
+    to = Math.max(0, Math.min(n - 1, to));
+    if (to === cur) return;
+    const from = scenes[cur], next = scenes[to], dir = to > cur ? 1 : -1;
+    lockUntil = performance.now() + 1050;
+    scenes.forEach((s) => s.classList.remove('sc-leave', 'sc-enter'));
+    root.style.setProperty('--dir', dir);
+    from.classList.add('sc-leave');
+    next.classList.add('is-scene', 'sc-enter');
+    next.scrollTop = dir > 0 || opts.top ? 0 : next.scrollHeight; // coming back up lands at the scene's end
+    cur = to; announce();
+    history.replaceState(history.state, '', to ? '#' + ids[to] : location.pathname + location.search);
+    setTimeout(() => { if (scenes[cur] !== from) from.classList.remove('is-scene', 'sc-leave'); }, 560);
+    setTimeout(() => next.classList.remove('sc-enter'), 1500);
+    if (opts.focus) setTimeout(() => (opts.focus === true ? next : opts.focus).focus({ preventScroll: true }), 600);
+  };
+  window.__sceneGo = go;
+  const busy = () => (term && !term.hidden) || nav?.classList.contains('is-open');
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || busy()) return;
+    const now = performance.now(), sc = scenes[cur];
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways: the community board
+    if (now < lockUntil) { lockUntil = Math.max(lockUntil, now + 140); e.preventDefault(); return; } // eat the trackpad's inertia tail
+    const dir = Math.sign(e.deltaY); if (!dir) return;
+    if (canScroll(sc, dir)) { acc = 0; return; } // tall scene: let it scroll inside first
+    e.preventDefault();
+    if (now - lastWheel > 220) acc = 0;
+    lastWheel = now; acc += e.deltaY;
+    if (Math.abs(acc) > 40) { acc = 0; go(cur + dir); }
+  }, { passive: false });
+  let ty = 0, tx = 0, edge = { up: false, down: false };
+  addEventListener('touchstart', (e) => {
+    const t = e.touches[0]; ty = t.clientY; tx = t.clientX;
+    const sc = scenes[cur]; edge = { down: !canScroll(sc, 1), up: !canScroll(sc, -1) };
+  }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (busy() || performance.now() < lockUntil) return;
+    const t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
+    if (Math.abs(dy) < 55 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+    if (dy > 0 && edge.down) go(cur + 1); else if (dy < 0 && edge.up) go(cur - 1);
+  }, { passive: true });
+  addEventListener('keydown', (e) => {
+    if (busy() || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+    const sc = scenes[cur], next = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey && document.activeElement?.tagName !== 'BUTTON'),
+      prev = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+    if (e.key === 'Home') { e.preventDefault(); go(0); return; }
+    if (e.key === 'End') { e.preventDefault(); go(n - 1); return; }
+    if (!next && !prev) return;
+    const dir = next ? 1 : -1;
+    e.preventDefault();
+    if (performance.now() < lockUntil) return;
+    if (canScroll(sc, dir)) sc.scrollBy({ top: dir * sc.clientHeight * (e.key.startsWith('Arrow') ? 0.25 : 0.85), behavior: 'smooth' });
+    else go(cur + dir);
+  });
+  // in-page links (nav, "Explore my work", skip link) play the scene change instead of jumping
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1)), el = id === 'top' ? scenes[0] : document.getElementById(id);
+    const sc = el && (scenes.includes(el) ? el : el.closest('main > section[id]')); if (!sc) return;
+    e.preventDefault();
+    go(scenes.indexOf(sc), { top: true, focus: e.detail === 0 ? true : false }); // keyboard activation moves focus into the scene
+  });
+  addEventListener('hashchange', () => { const i = ids.indexOf(decodeURIComponent(location.hash.slice(1))); if (i > -1) go(i, { top: true }); });
+  addEventListener('beforeprint', () => root.classList.remove('scenes'));
+  addEventListener('afterprint', () => root.classList.add('scenes'));
+  // first visit: a quiet nudge on the hero that the page moves by scrolling
+  const hint = document.createElement('div'); hint.className = 'scene-cue'; hint.setAttribute('aria-hidden', 'true'); hint.innerHTML = '<span>scroll</span><i></i>';
+  scenes[0].append(hint);
+  addEventListener('scenechange', () => hint.remove(), { once: true });
 })();
