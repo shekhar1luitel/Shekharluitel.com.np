@@ -1561,6 +1561,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   addEventListener('keydown', (e) => {
     if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || busy()) return;
     const list = tabbables(scenes[cur]), a = document.activeElement;
+    if (!e.shiftKey && !list.length && nav && a === tabbables(nav).pop()) { e.preventDefault(); scenes[cur].focus({ preventScroll: true }); return; } // past the nav into a scene with no links of its own
     const to = !e.shiftKey && (a === list[list.length - 1] || (!list.length && scenes[cur].contains(a))) ? cur + 1 : e.shiftKey && cur > 0 && (a === list[0] || a === scenes[cur]) ? cur - 1 : -1;
     if (to < 0 || to >= n) return;
     const fwd = to > cur;
