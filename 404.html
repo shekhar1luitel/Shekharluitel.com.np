@@ -39,6 +39,7 @@
     /* morning: the same trail at first light, so the day/night toggle means something here too */
     html.day .lost { background: linear-gradient(#e6dccb, #efe7da 55%, #f5eee3); color: #1d2124; --mist: #5d5850; --peach: #8d4c28; --line: rgba(29, 33, 36, .18); }
     html.day .lost-code { -webkit-text-stroke-color: rgba(141, 76, 40, .75); }
+    @media (max-height: 520px) { .lost { padding-bottom: 2rem; } .lost-code { font-size: min(28vw, 34vh); } } /* phone sideways: the way back stays on screen */
     html.day .lost-links a { background: rgba(251, 248, 242, .6); }
     html.day .lost-links a:first-child { background: #b45a1e; border-color: #b45a1e; color: #fbf8f2; }
     html.day .lost-links a:first-child:hover { color: #fbf8f2; }
