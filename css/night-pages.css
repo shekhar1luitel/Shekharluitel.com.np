@@ -290,3 +290,12 @@ html { touch-action: manipulation; }
 .photo-view img { max-width: min(96vw, 1200px); max-height: 82vh; width: auto; height: auto; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
 .photo-view-cap { margin: 0; padding: 0 1rem; max-width: 60ch; text-align: center; color: #e9e3d6; font-size: .9rem; }
 .photo-view-x { position: fixed; top: .8rem; right: .8rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244, 241, 234, .3); background: rgba(10, 14, 22, .7); color: #f4f1ea; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
+/* the full-screen menu on short phones: smaller words; sideways, two columns of three */
+@media (max-width: 900px) and (max-height: 640px) {
+  nav .nav-links { gap: .9rem; }
+  nav .nav-links a { font-size: 2rem; }
+}
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  nav .nav-links { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); justify-content: center; align-content: center; justify-items: start; gap: .7rem 4rem; padding-top: 3rem; }
+}
