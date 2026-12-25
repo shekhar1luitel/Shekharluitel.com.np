@@ -974,3 +974,4 @@ html.scenes .hero.hero-flow > .portfolio-facts { position: relative; margin: 2.2
 html.scenes .hero.hero-flow .scene-cue { display: none; }
 /* when the bar runs out of room (large text on a phone) the name gives way, never the menu button */
 .nav-mark { min-width: 0; overflow: hidden; white-space: nowrap; }
+main[tabindex="-1"]:focus { outline: 0; } /* skip-link target: focus moves for screen readers, no frame around the whole page */
