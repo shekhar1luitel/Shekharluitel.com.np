@@ -117,6 +117,7 @@ html.scenes .hero { --facts-h: 5.6rem; }
 @media (max-width: 899px) { html.scenes .hero { --facts-h: 11.5rem; } }
 html.scenes main > section.is-scene:not(.hero) { display: flex; flex-direction: column; justify-content: safe center; padding-top: max(6.5rem, 9dvh); padding-bottom: 3rem; }
 html.scenes main > section:focus { outline: 0; }
+html.scenes main > section > * { flex-shrink: 0; } /* a short screen scrolls the scene; it never squashes a piece (the community board shrank to 58px sideways on phones) */
 /* scrollbars in the house colours: thin, ink-on-paper by day, mist-on-night after dark (scenes, the community board, code) */
 html { color-scheme: dark; scrollbar-color: rgba(141, 149, 168, .45) transparent; }
 html.day { color-scheme: light; scrollbar-color: rgba(29, 33, 36, .28) transparent; }
