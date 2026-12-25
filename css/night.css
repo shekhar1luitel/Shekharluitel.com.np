@@ -68,7 +68,7 @@ main > section[id] { scroll-margin-top: 5rem; }
   padding: 1.1rem var(--pad);
   transition: background .4s, backdrop-filter .4s, padding .4s;
 }
-.nav.is-scrolled { background: rgba(10, 14, 22, .72); backdrop-filter: blur(12px); padding-block: .7rem; border-bottom: 1px solid var(--line); }
+.nav.is-scrolled { background: rgba(10, 14, 22, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-block: .7rem; border-bottom: 1px solid var(--line); }
 .nav-mark { font-family: var(--serif); font-size: 1.6rem; line-height: 1; display: flex; align-items: baseline; }
 .nav-mark { gap: .3em; }
 .nav-mark-s { letter-spacing: .01em; }
@@ -283,7 +283,7 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 .hero-hint-btn:focus-visible { outline: 2px solid var(--peach); outline-offset: 4px; border-radius: 4px; }
 .hero-hint-more { font: .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--peach); border-bottom: 1px dotted currentColor; margin-left: .4rem; white-space: nowrap; }
 .sky-card { position: absolute; right: 0; bottom: calc(100% + .7rem); width: min(330px, 86vw); padding: 1rem 1.1rem .85rem; pointer-events: auto; z-index: 5;
-  background: rgba(10, 14, 22, .92); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); backdrop-filter: blur(8px);
+  background: rgba(10, 14, 22, .92); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   color: #e3dece; text-shadow: none; font-family: var(--sans); text-align: left; }
 .sky-card-title { margin: 0 0 .6rem; font: 1.05rem var(--hand); color: #ffd9b3; }
 .sky-card dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: 0; }
@@ -610,7 +610,7 @@ section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); pa
 kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3px; padding: 0 .35em; color: var(--peach); }
 
 /* ---------- terminal ---------- */
-.term { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(5, 7, 12, .6); backdrop-filter: blur(4px); padding: 1rem; }
+.term { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(5, 7, 12, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); padding: 1rem; }
 .term[hidden] { display: none; }
 .term-box { width: min(720px, 100%); height: min(460px, 80vh); display: flex; flex-direction: column; background: #070a10; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); font-family: var(--mono); font-size: .85rem; animation: pop .35s var(--ease); }
 @keyframes pop { from { transform: translateY(20px) scale(.97); opacity: 0; } }
@@ -640,7 +640,7 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
   }
   .has-menu .nav-links a { font-family: var(--serif); font-size: 2.6rem; letter-spacing: 0; text-transform: none; color: var(--paper); }
   .nav.is-open .nav-links { opacity: 1; visibility: visible; }
-  .has-menu .nav.is-open { backdrop-filter: none; }
+  .has-menu .nav.is-open { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sky-day .nav.is-open .nav-links a { color: #1d2124; }
   html:not(.has-menu) body:not(.has-menu) .nav:has(#primary-nav) { position: relative; flex-wrap: wrap; }
   html:not(.has-menu) body:not(.has-menu) .nav:has(#primary-nav) nav { flex: 1 0 100%; order: 1; }
@@ -776,7 +776,7 @@ html.day .hub-tags { color: #8d4c28; } /* the night peach was 1.07:1 on cream: i
 .touch-only { display: none; }
 @media (pointer: coarse) {
   .term-fab { display: grid; place-items: center; position: fixed; right: 1rem; bottom: 1rem; z-index: 70; width: 48px; height: 48px; border-radius: 50%;
-    background: rgba(10, 14, 22, .85); backdrop-filter: blur(8px); border: 1px solid rgba(255, 217, 179, .45); color: var(--peach); font-family: var(--mono); font-size: .9rem;
+    background: rgba(10, 14, 22, .85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 217, 179, .45); color: var(--peach); font-family: var(--mono); font-size: .9rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
   .kb-only { display: none; }
   .touch-only { display: inline; }
