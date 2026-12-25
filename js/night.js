@@ -150,9 +150,13 @@
       }
     }));
     addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
-      setMenu(false);
-      burger.focus();
+      if (!nav.classList.contains('is-open')) return;
+      if (event.key === 'Escape') { setMenu(false); burger.focus(); return; }
+      if (event.key !== 'Tab') return;
+      // the open menu covers the page: Tab cycles inside it instead of wandering behind the overlay
+      const f = [...nav.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      const i = f.indexOf(document.activeElement);
+      if (f.length && (event.shiftKey ? i <= 0 : i < 0 || i === f.length - 1)) { event.preventDefault(); f[event.shiftKey ? f.length - 1 : 0].focus(); }
     });
     mobile.addEventListener('change', (event) => {
       if (!event.matches && nav.classList.contains('is-open')) setMenu(false);

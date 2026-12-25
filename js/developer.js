@@ -65,11 +65,20 @@
 
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+      if (!navMenu.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         navMenu.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
         mobileMenuBtn.classList.remove('is-open');
+        mobileMenuBtn.focus(); // back where the reader opened it
+        return;
       }
+      if (e.key !== 'Tab') return;
+      // the open menu covers the page: Tab cycles inside the nav instead of wandering behind the overlay
+      const bar = mobileMenuBtn.closest('nav, .nav, header') || navMenu.parentElement;
+      const f = [...bar.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      const i = f.indexOf(document.activeElement);
+      if (f.length && (e.shiftKey ? i <= 0 : i < 0 || i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     });
   }
 
