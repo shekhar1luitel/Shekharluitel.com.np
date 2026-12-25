@@ -87,3 +87,23 @@
 // printing: day palette (dark ink on light paper) and the FAQ answers opened; both undone afterwards
 window.addEventListener('beforeprint', function () { var r = document.documentElement; if (!r.classList.contains('day')) { r.classList.add('day'); r.dataset.printDay = '1'; } document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; d.dataset.printOpened = '1'; }); });
 window.addEventListener('afterprint', function () { var r = document.documentElement; if (r.dataset.printDay) { r.classList.remove('day'); delete r.dataset.printDay; } document.querySelectorAll('details[data-print-opened]').forEach(function (d) { d.open = false; delete d.dataset.printOpened; }); });
+
+// scroll reveal, same feel as the homepage: blocks below the fold fade and rise in as you reach them.
+// Anything already on screen at load is left alone (no flash, no late LCP); reduced motion and printing skip it.
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = '.article-body > h2, .article-body > h3, .article-body > p, .article-body > ul, .article-body > ol, .article-body > blockquote, .article-body > pre, .article-body > .code-box, ' +
+    '.article-body > figure, .photo-grid img, .ai-quick-summary, .faq-card, .timeline-card, .related-posts-section .blog-card';
+  var vh = innerHeight, els = [].filter.call(document.querySelectorAll(sel), function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    if (el.matches('.photo-grid img, .related-posts-section .blog-card')) el.style.transitionDelay = (i % 2) * 90 + 'ms';
+    io.observe(el);
+  });
+  window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('rv-in'); }); });
+})();
+

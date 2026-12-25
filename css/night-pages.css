@@ -255,6 +255,13 @@ html.day .code-box { background: #070a10 !important; border-color: #070a10 !impo
 html { touch-action: manipulation; }
 /* photo viewer (js/trail.js) */
 .photo-zoomable { cursor: zoom-in; }
+/* scroll reveal (trail.js adds .rv only to blocks below the fold) */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv:is(.rv-in, :focus-within) { opacity: 1; transform: none; }
+.photo-grid img.rv.rv-in:nth-child(odd) { transform: rotate(-.8deg); }
+.photo-grid img.rv.rv-in:nth-child(even) { transform: rotate(.8deg); }
+.photo-grid img.rv.rv-in:hover { transform: rotate(0) scale(1.02); }
+@media print { .rv { opacity: 1 !important; transform: none !important; } }
 /* same keyboard focus ring as the homepage (night.css) */
 .skip-link { position: fixed; top: .8rem; left: 1.2rem; z-index: 110; transform: translateY(-150%); background: #ffd9b3; color: #0a0e16 !important; padding: .55rem .95rem; border-radius: .3rem; text-decoration: none; }
 .skip-link:focus { transform: none; }
