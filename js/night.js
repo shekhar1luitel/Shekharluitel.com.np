@@ -1155,13 +1155,15 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     // phones: keep the terminal inside the part of the screen the keyboard leaves visible
     const vv = window.visualViewport;
     const fitVV = () => { if (!vv || term.hidden) return; term.style.top = vv.offsetTop + 'px'; term.style.height = vv.height + 'px'; term.style.bottom = 'auto'; };
+    let opener = null;
     const openT = () => {
+      opener = document.activeElement !== document.body ? document.activeElement : null; // focus goes back here on close
       term.hidden = false;
       if (vv) { vv.addEventListener('resize', fitVV); vv.addEventListener('scroll', fitVV); fitVV(); }
       if (!out.textContent) print(`${M('shekhar@nepal — tiny shell. type')} ${C('help')}${M(', or just ask something.')}`);
       setTimeout(() => input.focus(), 30);
     };
-    const close = () => { term.hidden = true; if (vv) { vv.removeEventListener('resize', fitVV); vv.removeEventListener('scroll', fitVV); } term.style.top = term.style.height = term.style.bottom = ''; };
+    const close = () => { term.hidden = true; if (vv) { vv.removeEventListener('resize', fitVV); vv.removeEventListener('scroll', fitVV); } term.style.top = term.style.height = term.style.bottom = ''; if (opener && opener.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true }); opener = null; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const raw = input.value.trim(); input.value = '';
