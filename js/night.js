@@ -1426,8 +1426,10 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   document.body.append(alt);
   const dots = [...alt.querySelectorAll('.alt-camp')], mark = alt.querySelector('.alt-mark'), val = alt.querySelector('.alt-val'), nm = alt.querySelector('.alt-name');
   let raf = 0, lastCamp = '';
+  const hidden = matchMedia('(max-width: 1199px), (max-height: 620px)'); // same query that hides it in CSS
   const place = () => {
     raf = 0;
+    if (hidden.matches) return; // nothing to draw, and the layout reads below would be paid for nothing
     const sc = window.__scene, scn = document.documentElement.classList.contains('scenes') && sc;
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = scn ? sc.i / Math.max(1, sc.n - 1) : Math.min(1, scrollY / max);
     alt.classList.toggle('is-on', scn ? sc.i > 0 : scrollY > innerHeight * 0.55);
@@ -1441,7 +1443,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     alt.classList.toggle('is-summit', p > 0.995);
   };
   const q = () => { if (!raf) raf = requestAnimationFrame(place); };
-  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('scenechange', q); q();
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('scenechange', q); hidden.addEventListener('change', q); q();
 })();
 
 // Scenes over the fixed sky: as you scroll, the hero's text dissolves where it stands (the name drifts apart)
