@@ -25,7 +25,8 @@
     if (p > 0.02 && !started && scrolled && firstP < 0.985) started = Date.now(); // the climb starts with real scrolling, not a restored position
     if (p >= 0.985 && !took && started) took = Date.now() - started < 30000 ? -1 : Math.max(1, Math.round((Date.now() - started) / 60000)); // -1: skimmed to the end, no claim
     alt.textContent = p >= 0.985 ? HIGH.toLocaleString('en-US') + ' m · base camp' + (took > 0 ? ' · ' + took + ' min climb' : '') : m.toLocaleString('en-US') + ' m';
-    alt.style.left = 'clamp(3.2rem, ' + (p * 100) + '%, calc(100% - 4.2rem))';
+    var W = bar.clientWidth, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; // moves on translate: no layout on scroll
+    alt.style.translate = Math.min(W - 4.2 * rem, Math.max(3.2 * rem, p * W)) + 'px 0';
     bar.classList.toggle('is-top', p >= 0.985);
   }
   function onScroll() {

@@ -219,7 +219,7 @@ picture { display: contents; } picture > source { display: none; }
 .read-trail { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 120; pointer-events: none;
   background: repeating-linear-gradient(90deg, rgba(244, 241, 234, .22) 0 2px, transparent 2px 7px); }
 .read-trail-fill { position: absolute; inset: 0; background: var(--peach); transform: scaleX(0); transform-origin: left; }
-.read-trail-alt { position: absolute; top: 76px; transform: translateX(-50%); padding: .28rem .55rem; border-radius: 99px; white-space: nowrap;
+.read-trail-alt { position: absolute; top: 76px; left: 0; transform: translateX(-50%); padding: .28rem .55rem; border-radius: 99px; white-space: nowrap;
   font: .62rem/1 var(--font-mono); letter-spacing: .08em; color: #0a0e16; background: var(--peach); box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
   opacity: 0; transition: opacity .4s; }
 .read-trail.is-moving .read-trail-alt, .read-trail.is-top .read-trail-alt { opacity: 1; }
@@ -250,7 +250,7 @@ html.day .read-trail-alt { color: #fbf8f2; }
 html.day .article-body pre code { color: #f2b27a; }
 /* the git-huddle post's .code-box blocks (cyan/green text) stay dark in day mode too */
 html.day .code-box { background: #070a10 !important; border-color: #070a10 !important; }
-.read-trail.is-top .read-trail-alt { left: auto !important; right: .6rem; transform: none; }
+.read-trail.is-top .read-trail-alt { left: auto; right: .6rem; translate: none !important; transform: none; }
 /* no double-tap zoom (tapping the sun/moon 5 times is a feature); pinch-zoom still works */
 html { touch-action: manipulation; }
 /* photo viewer (js/trail.js) */
