@@ -472,7 +472,7 @@ section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); pa
 .pin { position: relative; display: flex; flex-direction: column; transform: rotate(var(--r)); transition: transform .6s var(--ease), box-shadow .6s; }
 .pin.will-reveal { transform: translateY(40px) rotate(var(--r)); }
 .pin.will-reveal:is(.in, :focus) { transform: rotate(var(--r)); }
-.pin:hover, .pin.will-reveal.in:hover { transform: rotate(0) translateY(-8px) scale(1.02); z-index: 2; }
+.pin:hover, .pin.will-reveal.in:hover, .pin:focus-visible, .pin.will-reveal.in:focus-visible { transform: rotate(0) translateY(-8px) scale(1.02); z-index: 2; }
 .pin:nth-child(even) { margin-top: 3rem; }
 .pin--photo { background: #fff; padding: .7rem .7rem 1rem; box-shadow: 0 25px 50px -20px rgba(0, 0, 0, .85); color: var(--ink); }
 .pin--photo::before { content: ""; position: absolute; top: -10px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: rgba(255, 217, 179, .75); transform: rotate(-3deg); }
@@ -520,7 +520,7 @@ section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); pa
 .note:nth-child(4n) { --r: .9deg; background: #fbe9d4; }
 .note, .note.will-reveal:is(.in, :focus) { transform: rotate(var(--r)); }
 .note.will-reveal:not(.in, :focus) { transform: translateY(40px) rotate(var(--r)); }
-.note:hover, .note.will-reveal.in:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .8); }
+.note:hover, .note.will-reveal.in:hover, .note:focus-visible, .note.will-reveal.in:focus-visible { transform: rotate(0) translateY(-6px); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .8); }
 .note-meta { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #8a6a4f; }
 .note h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.15; margin: 0; }
 .note-pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb98a, #c4561a); box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
@@ -665,10 +665,12 @@ html.day .chip.is-on { background: #8d4c28; border-color: #8d4c28; }
 .hub-count { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mist); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .hub-count a:hover { color: var(--peach); }
 .hub-list { list-style: none; margin: 0; padding: 0; }
-.hub-row > a { position: relative; display: grid; grid-template-columns: 2.6rem 6.5rem 1fr 150px 2rem; gap: 1.6rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease); }
+.hub-row > a { position: relative; display: grid; grid-template-columns: 2.6rem 6.5rem 1fr 150px 2rem; gap: 1.6rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--line); }
 .hub-row > a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255,217,179,.07), transparent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-.hub-row > a:hover { padding-left: 1rem; }
-.hub-row > a:hover::before { transform: scaleX(1); }
+/* the nudge rides on translate: animating padding narrowed the title column and could re-wrap the title mid-hover */
+.hub-no, .hub-when, .hub-main { transition: translate .5s var(--ease); }
+.hub-row > a:is(:hover, :focus-visible) :is(.hub-no, .hub-when, .hub-main) { translate: 1rem 0; }
+.hub-row > a:is(:hover, :focus-visible)::before { transform: scaleX(1); }
 .hub-no { font-family: var(--mono); font-size: .75rem; color: var(--mist); }
 .hub-when { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--mist); line-height: 1.7; text-transform: uppercase; }
 .hub-when > * { display: block; }
