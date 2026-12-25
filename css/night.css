@@ -201,7 +201,7 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 #hero-clock { color: #ffd9b3; font-size: .9rem; }
 #hero-bs { display: block; font: 1rem/1.2 "Kalam", var(--hand); letter-spacing: 0; text-transform: none; color: #ffd9b3; opacity: .85; }
 #hero-bs:empty { display: none; }
-.sky-day #hero-bs { color: #fff; }
+.sky-day #hero-bs { color: #2a1a10; }
 .hero-copy { max-width: 58rem; pointer-events: none; }
 .hero-kicker {
   color: #ffd9b3; font-family: var(--mono); font-size: clamp(.68rem, 1.3vw, .8rem);
@@ -252,8 +252,9 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 .sky-day .hero-link { color: #24221e; background: #fffaf0; border-color: #9a7960; }
 .sky-day .hero-link--primary { color: #fffaf0; background: #773b15; border-color: #773b15; }
 .sky-day .hero-link:hover { color: #fffaf0; background: #512d19; border-color: #512d19; }
-.sky-day .hero-meta { text-shadow: 0 1px 2px rgba(23, 33, 55, .9), 0 0 10px rgba(23, 33, 55, .65); color: #fff; }
-.sky-day #hero-clock { color: #fff; }
+/* by day: dark ink with a paper halo (white text needed a heavy navy glow and still sat near 2.5:1 on the bright sky) */
+.sky-day .hero-meta { text-shadow: 0 0 6px rgba(255, 250, 240, .75), 0 0 14px rgba(255, 250, 240, .45); color: #16202c; }
+.sky-day #hero-clock { color: #16202c; }
 .sky-day .nav:not(.is-scrolled, .is-open) { background: linear-gradient(#172137db, #17213791); }
 .sky-day .nav:not(.is-scrolled) .nav-links a { color: #fff; }
 .sky-day .nav:not(.is-scrolled, .is-open) .nav-cv { color: #fff; border-color: rgba(255, 255, 255, .5); }
