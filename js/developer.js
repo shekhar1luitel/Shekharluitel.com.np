@@ -345,6 +345,7 @@ Current: Shipping high-availability core mobile APIs and enterprise platforms at
     const slug = btn.getAttribute('data-slug');
     if (!slug) return;
     const isLiked = localStorage.getItem('article_like_' + slug) === 'true';
+    btn.setAttribute('aria-pressed', String(isLiked)); // a toggle: screen readers hear liked / not liked
     if (isLiked) {
       btn.classList.add('liked');
       const label = btn.querySelector('.reaction-label');
@@ -355,6 +356,7 @@ Current: Shipping high-availability core mobile APIs and enterprise platforms at
       e.preventDefault();
       e.stopPropagation();
       const currentlyLiked = btn.classList.contains('liked');
+      btn.setAttribute('aria-pressed', String(!currentlyLiked));
       if (currentlyLiked) {
         btn.classList.remove('liked');
         localStorage.removeItem('article_like_' + slug);
