@@ -126,7 +126,8 @@
     nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40 || ((window.__scene && document.getElementById(window.__scene.id))?.scrollTop || 0) > 40);
     nav.classList.toggle('off-sky', !!window.__scene && window.__scene.i > 0); // the sky-coloured nav belongs to the hero; other scenes have paper behind it
   };
-  addEventListener('scroll', onScroll, { passive: true, capture: true }); addEventListener('scenechange', () => setTimeout(onScroll, 50)); onScroll();
+  let navRaf = 0; // scroll events from any scene arrive many per frame: read layout once per frame
+  addEventListener('scroll', () => { if (!navRaf) navRaf = requestAnimationFrame(() => { navRaf = 0; onScroll(); }); }, { passive: true, capture: true }); addEventListener('scenechange', () => setTimeout(onScroll, 50)); onScroll();
 
   const burger = $('#nav-burger');
   const navLinks = $$('.nav-links a');
@@ -1537,7 +1538,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
   const canScroll = (sc, dir) => dir > 0 ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2 : sc.scrollTop > 2;
   // a scene taller than the screen fades out at its foot while there's more below, so "keep scrolling" is visible
   const markMore = (sc) => sc.classList.toggle('has-more', canScroll(sc, 1));
-  scenes.forEach((sc) => sc.addEventListener('scroll', () => markMore(sc), { passive: true }));
+  scenes.forEach((sc) => { let r = 0; sc.addEventListener('scroll', () => { if (!r) r = requestAnimationFrame(() => { r = 0; markMore(sc); }); }, { passive: true }); }); // once per frame
   addEventListener('resize', () => markMore(scenes[cur]));
   addEventListener('scenechange', () => { const sc = scenes[cur]; setTimeout(() => markMore(sc), 1550); }); // after the entrance: pieces still sliding in add overflow
   requestAnimationFrame(() => markMore(scenes[cur]));
