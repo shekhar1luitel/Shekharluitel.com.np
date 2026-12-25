@@ -952,14 +952,17 @@ html.day .term { --night: #0a0e16; --night-2: #0f1522; --night-3: #161d2d; --pap
 
 /* 901–1100px: the full desktop nav (name, six links, toggle, résumé) fits without running off the right edge */
 @media (min-width: 901px) and (max-width: 1100px) { .nav { gap: 1.1rem; } .nav-links { gap: 1.05rem; } .nav-links a { letter-spacing: .1em; } }
-@media print { .skip-link { display: none !important; } } /* fixed, so it printed at the foot of every page */
-@media print { /* paper has no scroll to trigger entrances: everything shows in place, and the fixed chrome stays off the page */
+/* ---------- print ----------
+   night.js drops html.scenes on beforeprint, so nothing here may rely on it. Paper has no scroll to trigger
+   entrances: every piece shows in place, the fixed chrome stays off the page, and blocks never split. */
+@media print {
   .will-reveal, .tw-ready .tw-in, .sc-a { opacity: 1 !important; transform: none !important; translate: none !important; filter: none !important; animation: none !important; transition: none !important; }
-  .nav, .altimeter, .hero-hint, .swipe-hint, .sky-veil, .grain { display: none !important; }
+  .skip-link, .nav, .altimeter, .hero-hint, .swipe-hint, .sky-veil, .grain, .hub-controls, .hub-arrow { display: none !important; }
   html.scenes main > section { -webkit-mask-image: none !important; mask-image: none !important; }
+  .project-card, .note, .log-entry, .pin, .letter, .portfolio-facts, .contact-grid, .hub-row { break-inside: avoid; }
+  .section-head { break-after: avoid; }
+  body:not(.page-hub) main > section + section { break-before: page; } /* one homepage section per sheet */
 }
-@media print { .project-card, .note, .log-entry, .pin, .letter, .portfolio-facts, .contact-grid { break-inside: avoid; } .section-head { break-after: avoid; } body:not(.page-hub) main > section + section { break-before: page; } }
-@media print { .hub-controls, .hub-arrow { display: none !important; } .hub-row { break-inside: avoid; } } /* search and filters do nothing on paper */
 @media (forced-colors: active) { .project-glyph { display: none; } } /* high-contrast mode forces the decorative watermark to full-strength text: drop it */
 /* hero-flow (set by night.js when large text outgrows the pinned hero): meta, copy, hint and facts in one column that scrolls */
 html.scenes main > section.hero.hero-flow { align-items: stretch; align-content: start; justify-content: flex-start; padding-top: 5.6rem; padding-bottom: 1.6rem; }
