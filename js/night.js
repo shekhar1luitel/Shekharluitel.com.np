@@ -467,7 +467,7 @@
       $('#sky-card-list').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     };
     if (card && cardBtn) {
-      const set = (open) => { card.hidden = !open; cardBtn.setAttribute('aria-expanded', String(open)); if (open) fillCard(); };
+      const set = (open) => { card.hidden = !open; cardBtn.setAttribute('aria-expanded', String(open)); if (open) { fillCard(); if (card.closest('.hero-flow')) requestAnimationFrame(() => card.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })); } }; // flowing hero: bring the card fully into view
       cardBtn.addEventListener('click', (e) => { e.stopPropagation(); set(card.hidden); });
       document.addEventListener('click', (e) => { if (!card.hidden && !card.contains(e.target)) set(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); cardBtn.focus(); } });

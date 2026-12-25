@@ -969,7 +969,7 @@ html.scenes main > section.hero.hero-flow { align-items: stretch; align-content:
 html.scenes .hero.hero-flow > .hero-meta { position: relative; inset: auto; margin: 0 0 .9rem; text-align: left; }
 html.scenes .hero.hero-flow > .hero-hint { position: relative; inset: auto; margin-top: 1.4rem; }
 html.scenes .hero.hero-flow .hero-hint-btn { text-align: left; }
-html.scenes .hero.hero-flow .hero-hint .sky-card { top: calc(100% + .6rem); bottom: auto; left: 0; right: auto; }
+html.scenes .hero.hero-flow .hero-hint .sky-card { top: calc(100% + .6rem); bottom: auto; left: 0; right: auto; max-height: calc(100svh - 6.5rem); overflow-y: auto; } /* never taller than the screen */
 html.scenes .hero.hero-flow > .portfolio-facts { position: relative; margin: 2.2rem calc(-1 * var(--pad)) 0; }
 html.scenes .hero.hero-flow .scene-cue { display: none; }
 /* when the bar runs out of room (large text on a phone) the name gives way, never the menu button */
