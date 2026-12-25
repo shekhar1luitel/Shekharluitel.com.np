@@ -1284,3 +1284,60 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     navigator.clipboard.writeText(addr).then(() => window.__toast?.(`copied ${addr}`), () => {});
   });
 })();
+
+// "Selected work" holds still while you scroll: the first card is already down, the others fly in one by one,
+// then the page carries on. Desktop: each card lands in its column. Phone: they stack like a deck.
+// Only when the stage fits the screen; off for reduced motion, without JS (normal grid) and in print.
+(() => {
+  const sec = document.querySelector('section.work'), grid = sec?.querySelector('.project-grid');
+  if (!sec || !grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...grid.querySelectorAll('.project-card')], n = cards.length;
+  if (n < 2) return;
+  const stage = document.createElement('div'); stage.className = 'work-stage';
+  while (sec.firstChild) stage.appendChild(sec.firstChild);
+  sec.appendChild(stage);
+  const SPAN = n - 1 + 0.4; // card flights, plus a short hold at the end
+  const ease = (x) => 1 - (1 - x) ** 3, clamp = (x) => Math.max(0, Math.min(1, x));
+  let on = false, deck = false, raf = 0;
+  const prog = () => { const total = sec.offsetHeight - innerHeight; return total > 0 ? clamp(-sec.getBoundingClientRect().top / total) : 1; };
+  const paint = () => {
+    raf = 0;
+    if (!on) return;
+    const k = prog() * SPAN + 1, e = cards.map((_, i) => ease(clamp(k - i)));
+    cards.forEach((c, i) => {
+      const t = e[i];
+      if (deck) {
+        const depth = e.slice(i + 1).reduce((a, b) => a + b, 0); // cards landed on top of this one
+        c.style.transform = `translate3d(${(1 - t) * 115}vw, ${(1 - t) * 6 - depth * 14}px, 0) rotate(${(1 - t) * 14 + (i % 2 ? 1.2 : -1.2)}deg) scale(${1 - depth * 0.05})`;
+        c.style.opacity = t < 0.02 ? 0 : 1; c.style.zIndex = i + 1;
+      } else if (t >= 1) { c.style.transform = ''; c.style.opacity = ''; c.classList.remove('is-flying'); }
+      else {
+        c.classList.add('is-flying');
+        c.style.transform = `translate3d(${(1 - t) * (i - 1) * 18}vw, ${(1 - t) * 75}vh, 0) rotate(${(1 - t) * (i % 2 ? 10 : -10)}deg)`;
+        c.style.opacity = Math.min(1, t * 1.6);
+      }
+    });
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const setup = () => {
+    const want = innerHeight >= 600, wantDeck = innerWidth < 900;
+    if (want !== on || wantDeck !== deck) {
+      on = want; deck = wantDeck;
+      sec.classList.toggle('work--pin', on); sec.classList.toggle('work--deck', on && deck);
+      sec.style.setProperty('--pin-span', SPAN);
+      if (!on || !deck) cards.forEach((c) => { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.classList.remove('is-flying'); });
+    }
+    queue();
+  };
+  // keyboard: tabbing into a card that hasn't arrived scrolls until it has
+  cards.forEach((c, i) => c.addEventListener('focusin', () => {
+    if (!on) return;
+    const need = Math.max(0, i - 1 + 1) / SPAN, total = sec.offsetHeight - innerHeight;
+    if (prog() < need) scrollTo({ top: sec.offsetTop + total * need + 2, behavior: 'instant' });
+  }));
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', setup);
+  addEventListener('beforeprint', () => { sec.classList.remove('work--pin', 'work--deck'); cards.forEach((c) => { c.style.transform = ''; c.style.opacity = ''; }); on = false; });
+  addEventListener('afterprint', setup);
+  setup();
+})();

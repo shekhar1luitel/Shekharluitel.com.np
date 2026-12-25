@@ -360,6 +360,13 @@ section.work { padding-block: clamp(3.8rem, 7vw, 6rem); }
 html.day .project-card { box-shadow: 0 25px 50px -22px rgba(60, 40, 20, .45), inset 0 -2px rgba(90, 60, 20, .12); }
 html.day .project-card:hover { box-shadow: 0 32px 60px -22px rgba(60, 40, 20, .55), inset 0 -2px rgba(90, 60, 20, .12); }
 @media (prefers-reduced-motion: reduce) { .project-card, .project-card:hover { transform: none; } }
+/* pinned "Selected work" (night.js): the stage sticks while scrolling the extra height, cards fly in */
+section.work.work--pin { height: calc(100svh + var(--pin-span, 2.4) * 60svh); padding-block: 0; }
+.work--pin .work-stage { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 4.5rem 2rem; box-sizing: border-box; overflow: hidden; }
+.work--pin .project-card.is-flying { transition: none; will-change: transform, opacity; }
+.work--deck .project-grid { display: grid; grid-template-columns: 1fr; grid-template-areas: "deck"; row-gap: 0; padding-top: 1.2rem; }
+.work--deck .project-card { grid-area: deck; transition: none; will-change: transform; max-height: calc(100svh - 15rem); overflow: auto; }
+@media print { section.work.work--pin { height: auto; } .work--pin .work-stage { position: static; min-height: 0; } }
 @media (min-width: 901px) {
   .project-grid:not(:has(details[open])) { align-items: stretch; }
   .project-card { min-height: 22rem; }
