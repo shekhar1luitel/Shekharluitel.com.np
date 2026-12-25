@@ -1554,6 +1554,19 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
     if (Math.abs(dy) < 55 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
     if (dy > 0 && edge.down) go(cur + 1); else if (dy < 0 && edge.up) go(cur - 1);
   }, { passive: true });
+  // Tab walks on through the scenes: past a scene's last control it opens the next scene at its first (Shift+Tab mirrors it)
+  const tabbables = (sc) => [...sc.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('details:not([open]) > :not(summary)'));
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || busy()) return;
+    const list = tabbables(scenes[cur]), a = document.activeElement;
+    const to = !e.shiftKey && (a === list[list.length - 1] || (!list.length && scenes[cur].contains(a))) ? cur + 1 : e.shiftKey && cur > 0 && (a === list[0] || a === scenes[cur]) ? cur - 1 : -1;
+    if (to < 0 || to >= n) return;
+    const fwd = to > cur;
+    e.preventDefault(); go(to, { top: fwd });
+    const t = tabbables(scenes[to]), el = fwd ? t[0] : t[t.length - 1], r = el?.getBoundingClientRect();
+    (r && r.top < innerHeight - 40 && r.bottom > 0 ? el : scenes[to]).focus({ preventScroll: true }); // below the fold: land on the scene, the next Tab scrolls to it
+  });
   addEventListener('keydown', (e) => {
     if (busy() || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
     const sc = scenes[cur], next = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey && document.activeElement?.tagName !== 'BUTTON'),
