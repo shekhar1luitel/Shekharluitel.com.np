@@ -122,7 +122,7 @@
   /* ---------------- navigation and entry animations ---------------- */
   const nav = $('.nav');
   // on the homepage the page never scrolls, a tall scene does: its own scroll counts too, so text never slides under a bare nav
-  const onScroll = () => nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40 || ($('main > section.is-scene')?.scrollTop || 0) > 40);
+  const onScroll = () => nav.classList.toggle('is-scrolled', body.classList.contains('page-hub') || scrollY > 40 || ((window.__scene && document.getElementById(window.__scene.id))?.scrollTop || 0) > 40);
   addEventListener('scroll', onScroll, { passive: true, capture: true }); addEventListener('scenechange', () => setTimeout(onScroll, 50)); onScroll();
 
   const burger = $('#nav-burger');
