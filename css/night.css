@@ -649,7 +649,7 @@ kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 3p
 .hub-note { color: var(--peach); font-size: 1.5rem; margin: .8rem 0 2.4rem; transform: rotate(-1.5deg); transform-origin: left; }
 .hub-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
 .hub-search { flex: 1 1 320px; max-width: 520px; display: flex; align-items: center; gap: .7rem; border-bottom: 1px solid rgba(244,241,234,.3); padding: .5rem 0; transition: border-color .3s; }
-.hub-search:focus-within { border-color: var(--peach); }
+.hub-search:focus-within { border-color: var(--peach); box-shadow: 0 1px 0 var(--peach); } /* 2px of peach: a focus mark you can see, no layout change */
 .hub-search span { color: var(--peach); font-size: 1.3rem; }
 .hub-search input { flex: 1; background: none; border: 0; outline: 0; color: var(--paper); font-family: var(--serif); font-style: italic; font-size: 1.35rem; }
 .hub-search input::placeholder { color: var(--mist); opacity: .7; }
