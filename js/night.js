@@ -5,11 +5,18 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('one-page'));
   // homepage "scenes": the page itself never scrolls; a wheel, swipe or key plays the move to the next section.
   // Not with reduced motion (normal scrolling page) and never without JS.
-  const SCENES = !reduced && !!document.querySelector('main > section.hero');
+  const SCENES = !reduced && !document.documentElement.classList.contains('one-page') && !!document.querySelector('main > section.hero');
   document.documentElement.classList.toggle('scenes', SCENES); // index.html sets it in <head> so the first paint is already a scene
+  // "Read as one page" (second skip link): the scenes show one section at a time, so the rest is out of reach for
+  // screen readers' reading and heading keys; one-page mode is the plain scrolling layout reduced motion gets
+  const onePage = document.getElementById('onepage-link');
+  if (onePage) {
+    if (document.documentElement.classList.contains('one-page')) { onePage.href = '/?onepage=0'; onePage.textContent = 'Back to scenes'; }
+    else if (!SCENES) onePage.hidden = true; // already one page (reduced motion): nothing to offer
+  }
   const body = document.body;
   const rand = (a, b) => a + Math.random() * (b - a);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -1336,7 +1343,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 // Only when the stage fits the screen; off for reduced motion, without JS (normal grid) and in print.
 (() => {
   const sec = document.querySelector('section.work'), grid = sec?.querySelector('.project-grid');
-  if (!sec || !grid || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('scenes')) return;
+  if (!sec || !grid || (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('one-page')) || document.documentElement.classList.contains('scenes')) return;
   const cards = [...grid.querySelectorAll('.project-card')], n = cards.length;
   if (n < 2) return;
   const stage = document.createElement('div'); stage.className = 'work-stage';
@@ -1391,7 +1398,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 // Homepage polish: section titles rise word by word out of a mask, and an altimeter at the right edge climbs
 // from the valley (Lalitpur ~1,350 m) to 8,848 m at "Say namaste", the sections as camps on the way up.
 (() => {
-  if (!document.documentElement.classList.contains('sky-stage') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!document.documentElement.classList.contains('sky-stage') || (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('one-page'))) return;
   // 1. titles: split into words (screen readers get the plain title through aria-label)
   const titles = [...document.querySelectorAll('main .section-title')];
   const split = (node, out) => {
@@ -1452,7 +1459,7 @@ ${C('↑ the cheat bar is now pinned to the top of the page. ✕ hides it.')}`; 
 // same sky instead of the page just sliding by. transform/opacity stay free for the reveal and pin code:
 // this uses the separate `translate` property and filter.
 (() => {
-  if (!document.documentElement.classList.contains('sky-stage') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!document.documentElement.classList.contains('sky-stage') || (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('one-page'))) return;
   const hero = document.getElementById('hero'); if (!hero || document.documentElement.classList.contains('scenes')) return;
   const copy = hero.querySelector('.hero-copy'), title = hero.querySelector('.hero-title'), side = [...hero.querySelectorAll('.hero-meta, .hero-hint')];
   let first = null;

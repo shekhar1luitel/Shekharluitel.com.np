@@ -6,7 +6,10 @@
   <meta charset="utf-8">
   <meta name="theme-color" content="#0a0e16">
   <script src="/js/mode.js?v=10"></script>
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('scenes');</script>
+  <script>(function () { var r = document.documentElement, q = location.search, one = /[?&]onepage=1/.test(q);
+    try { if (/[?&]onepage=0/.test(q)) localStorage.removeItem('onepage'); else if (one) localStorage.setItem('onepage', '1'); one = localStorage.getItem('onepage') === '1'; } catch (e) {}
+    if (/[?&]onepage=/.test(q)) { var u = new URL(location.href); u.searchParams.delete('onepage'); history.replaceState(null, '', u.pathname + u.search + u.hash); } // keep the address clean
+    if (one) r.classList.add('one-page'); else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('scenes'); })();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shekhar Luitel · Backend & Full Stack Developer, Nepal</title>
   
@@ -115,6 +118,7 @@
 <body>
   <script>if (document.documentElement.classList.contains('day')) document.body.classList.add('sky-day'); /* day styles from the first paint; night.js keeps it in step */</script>
   <a class="skip-link" href="#top">Skip to content</a>
+  <a class="skip-link" href="/?onepage=1" id="onepage-link" rel="nofollow">Read as one page</a>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Nav -->
