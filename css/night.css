@@ -295,6 +295,8 @@ html.scenes main > section.contact .foot { margin-top: auto; }
 .sky-day .hero-link { color: #24221e; background: #fffaf0; border-color: #9a7960; }
 .sky-day .hero-link--primary { color: #fffaf0; background: #773b15; border-color: #773b15; }
 .sky-day .hero-link:hover { color: #fffaf0; background: #512d19; border-color: #512d19; }
+/* by night, dawn and dusk: the small labels get a faint dark halo, so a bright sun or glow behind them can't take them under 4.5:1 */
+body:not(.sky-day) :is(.hero-meta, .hero-kicker) { text-shadow: 0 0 6px rgba(10, 14, 22, .7), 0 0 14px rgba(10, 14, 22, .4); }
 /* by day: dark ink with a paper halo (white text needed a heavy navy glow and still sat near 2.5:1 on the bright sky) */
 .sky-day .hero-meta { text-shadow: 0 0 6px rgba(255, 250, 240, .75), 0 0 14px rgba(255, 250, 240, .45); color: #16202c; }
 .sky-day #hero-clock { color: #16202c; }
