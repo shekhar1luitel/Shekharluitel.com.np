@@ -129,6 +129,8 @@ html.scenes .hero > .portfolio-facts { position: absolute; left: 0; right: 0; bo
 html.scenes .hero-hint { bottom: calc(1.2rem + var(--facts-h, 0px)); }
 html.scenes .hero .scene-cue { bottom: auto; top: calc(100% - var(--facts-h, 0px) - 4.6rem); }
 @media (min-width: 900px) and (max-width: 1365px) { html.scenes .hero .scene-cue { top: calc(100% - var(--facts-h, 0px) - 6.8rem); } } /* the hint line is wide enough here to run under the cue: lift the cue above it */
+@media (min-width: 900px) and (max-width: 1365px) and (max-height: 600px) { html.scenes .hero .scene-cue { display: none; } } /* too short for a cue between the lede and the hint */
+@media (min-width: 900px) and (max-width: 959px) and (max-height: 660px) { #hero-hint-text { display: none; } } /* narrow and short: the chip alone, as on short phones, so the line never tucks under the buttons */
 @media (max-width: 899px) { html.scenes .hero { padding-bottom: calc(6.2rem + var(--facts-h, 0px)); } html.scenes .hero .scene-cue { display: none; } }
 @media (min-width: 700px) and (max-width: 899px) and (min-height: 1000px) { html.scenes main > section.is-scene:not(.hero) { padding-top: 5.8rem; padding-bottom: 1.6rem; } } /* portrait tablets: work and stack fit whole instead of scrolling 20-30px */
 /* phone held sideways: no room to pin the facts under the hero copy, so they follow it and the hero scrolls inside like any tall scene */
