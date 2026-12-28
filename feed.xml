@@ -5,10 +5,20 @@
     <link>https://shekharluitel.com.np/blog/</link>
     <description>Technical publications on Atlassian community events, AI-driven DevOps, Linux workstation craft, and high-concurrency backend architecture by Shekhar Luitel.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:00:00 +0545</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0545</lastBuildDate>
     <atom:link href="https://shekharluitel.com.np/feed.xml" rel="self" type="application/rss+xml" />
     <managingEditor>shekharluitelofficial@gmail.com (Shekhar Luitel)</managingEditor>
     <webMaster>shekharluitelofficial@gmail.com (Shekhar Luitel)</webMaster>
+
+    <item>
+      <title>Volunteering at ACE Lalitpur: Jira + Rovo — Search, Chat and Agents for Product Teams</title>
+      <link>https://shekharluitel.com.np/blog/jira-rovo-search-chat-agents-ace-lalitpur/</link>
+      <guid isPermaLink="true">https://shekharluitel.com.np/blog/jira-rovo-search-chat-agents-ace-lalitpur/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0545</pubDate>
+      <category>Atlassian Community</category>
+      <description><![CDATA[Notes from volunteering at the ACE Lalitpur session “Jira + Rovo: Search, Chat and Agents for Product Teams”: how Rovo Search, Chat and Agents help product teams find information, cut routine work and collaborate in Jira.]]></description>
+      <media:content url="https://shekharluitel.com.np/images/og-jira-rovo-search-chat-agents-ace-lalitpur.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
+    </item>
 
     <item>
       <title>Beyond Time Zones: Building a Smarter System of Work for Global Teams</title>

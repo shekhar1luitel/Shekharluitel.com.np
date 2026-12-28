@@ -81,3 +81,9 @@
 - Published: December 2026
 - Category: Atlassian Community
 - Summary: Notes from the Atlassian Community Kathmandu session with Sumira Shrestha on how distributed teams can work across time zones through better communication, documentation, ownership, handoffs and visibility.
+
+### 10. Volunteering at ACE Lalitpur: Jira + Rovo — Search, Chat and Agents for Product Teams
+- URL: https://shekharluitel.com.np/blog/jira-rovo-search-chat-agents-ace-lalitpur/
+- Published: December 2026
+- Category: Atlassian Community
+- Summary: Notes from volunteering at the ACE Lalitpur session “Jira + Rovo: Search, Chat and Agents for Product Teams”: how Rovo Search, Chat and Agents help product teams find information, cut routine work and collaborate in Jira.
